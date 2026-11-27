@@ -1,6 +1,6 @@
 {
   "name": "frentes",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Liga um agente do Frentes ao Codex: ele lê as tarefas atribuídas a ele, comenta, cria subtarefas e devolve o trabalho ao dono para revisão.",
   "author": {
     "name": "Frentes"

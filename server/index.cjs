@@ -97398,6 +97398,11 @@ async function resolveProgram(provider, d) {
   const name5 = provider === "openai" ? "codex" : "claude";
   const found = findOnPath(name5, d);
   if (found) return found;
+  const fresh = await d.freshPath?.().catch(() => null);
+  if (fresh) {
+    const again = findOnPath(name5, { ...d, env: { ...d.env, PATH: fresh, Path: void 0 } });
+    if (again) return again;
+  }
   if (provider === "openai" && d.platform === "win32") {
     const exe = codexInAppPackage(await d.codexAppLocation().catch(() => null));
     if (exe && d.exists(exe)) return exe;
@@ -97417,16 +97422,19 @@ function resolveTerminal(d) {
   return null;
 }
 var ProgramCache = class {
-  constructor(resolve, retryMs = 5 * 6e4) {
+  constructor(resolve, retryMs = 5 * 6e4, exists = () => true) {
     this.resolve = resolve;
     this.retryMs = retryMs;
+    this.exists = exists;
   }
   resolve;
   retryMs;
+  exists;
   found = /* @__PURE__ */ new Map();
   async get(provider, now) {
     const cur = this.found.get(provider);
-    if (cur && (cur.path || now - cur.at < this.retryMs)) return cur.path;
+    if (cur?.path && this.exists(cur.path)) return cur.path;
+    if (cur && !cur.path && now - cur.at < this.retryMs) return null;
     const p = await this.resolve(provider);
     this.found.set(provider, { path: p, at: now });
     return p;
@@ -98026,6 +98034,24 @@ function processCommandLine(pid) {
   });
 }
 var realProbe = { alive: processAlive2, commandLine: processCommandLine };
+function freshWindowsPath() {
+  if (process.platform !== "win32") return Promise.resolve(null);
+  return new Promise((resolve) => {
+    let out = "";
+    const cmd = "[Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')";
+    const child = (0, import_node_child_process2.spawn)("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", cmd], {
+      windowsHide: true,
+      stdio: ["ignore", "pipe", "ignore"]
+    });
+    const timer = setTimeout(() => child.kill(), 15e3);
+    child.stdout.on("data", (d) => out += d);
+    child.on("error", () => resolve(null));
+    child.on("close", () => {
+      clearTimeout(timer);
+      resolve(out.trim() || null);
+    });
+  });
+}
 function codexAppLocation() {
   return new Promise((resolve) => {
     let out = "";
@@ -98158,7 +98184,7 @@ var Plantao = class {
     this.r = r;
     this.status = status;
     const deps = { platform: r.platform, env: process.env, exists: fileExists };
-    this.programs = new ProgramCache((p) => resolveProgram(p, { ...deps, codexAppLocation }));
+    this.programs = new ProgramCache((p) => resolveProgram(p, { ...deps, codexAppLocation, freshPath: freshWindowsPath }), void 0, fileExists);
     this.terminal = resolveTerminal(deps);
   }
   r;
@@ -99111,7 +99137,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.1";
+var VERSION = "0.6.2";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
