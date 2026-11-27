@@ -56,10 +56,52 @@ Claude não precisa refazer nada: essas opções continuam valendo. Agentes novo
 A chave é o acesso do agente ao Frentes. Não é uma chave de IA: quem roda o modelo é o seu Claude ou o seu Codex,
 com a sua assinatura. Você pode revogar o agente no Frentes a qualquer momento, e a chave para de funcionar na hora.
 
+## Modo automático
+
+Sem o modo automático, um agente só trabalha quando você abre uma conversa e pede "veja minhas tarefas do Frentes".
+Com ele, um programa pequeno do Frentes fica de plantão no seu computador, sem janela, e **só abre uma janela de
+terminal, com o Claude Code ou o Codex, na hora em que um agente tem trabalho**:
+
+- quando você atribui uma tarefa ao agente;
+- quando você responde a uma pergunta dele;
+- quando você comenta numa tarefa em que ele participa (ele lê e responde; só volta a trabalhar se você pedir).
+
+Nada que outra pessoa faça abre janela. Cada agente tem a opção "Trabalha sozinho" no Frentes (tela Agentes →
+Editar); agentes novos já vêm com ela ligada. Uma janela por projeto do Frentes por vez, na ordem de chegada;
+projetos diferentes andam ao mesmo tempo. A janela fica aberta quando o agente termina: quem fecha é você.
+
+**Permissões:** valem as que você já configurou no Claude Code e no Codex. O plantão não passa nenhuma opção de
+permissão, sandbox ou aprovação aos programas. Se o programa pedir aprovação, a janela espera você; no Claude Code,
+o agente avisa na tarefa ("Aguardando você") por um gancho do plugin, e o estado volta a "Agente trabalhando" quando
+você aprova. No Codex o mesmo aviso usa o gancho `PermissionRequest`, que o Codex só roda depois que você revisa e
+confia nos ganchos do plugin.
+
+**Ligar:** o Frentes mostra o comando em Agentes → "Como ligar". Antes, abra ao menos uma vez uma conversa do
+Claude Code ou do Codex com o plugin 0.6.0 ou mais novo: é quando a cópia do programa do plantão é criada em
+`~/.frentes/bin/frentes.cjs`. O comando chama essa cópia com `plantao ligar`:
+
+- no Windows, cria o atalho "Frentes" na pasta Inicializar (aparece em Gerenciador de Tarefas → Aplicativos de
+  inicialização, onde você pode desativar) e mostra o ícone do Frentes na área de notificação, com "Abrir o
+  Frentes", "Ver o diário" e "Sair" ("Sair" encerra até o próximo início do Windows);
+- no macOS, cria um LaunchAgent do usuário; no Linux, uma entrada de início automático. Nesses sistemas não há
+  ícone por enquanto; o plantão funciona igual.
+
+**Desligar:** `plantao desligar` (o Frentes mostra o comando) tira o início automático e encerra o plantão.
+`plantao estado` diz se ele está ligado, quais agentes atende e o que há na fila.
+
+**Diário:** `~/.frentes/plantao.log` diz o que o plantão viu, que janela abriu e por que não abriu outra.
+
+O plantão não chama nenhum modelo de IA nem envia nada além do que o conector já envia: ele usa as mesmas chaves de
+`~/.frentes/agent.json` e grava no agente só um sinal de presença ("de plantão em <computador>"), que o Frentes
+mostra na tela Agentes. Quem conectou um agente pelas opções antigas "Chave do agente 1/2" do plugin no Claude: na
+primeira conversa com a versão 0.6.0, a chave é guardada também em `~/.frentes/agent.json`, para o plantão enxergar.
+
 ## O que o plugin traz
 
 - **Conector `frentes`:** um programa que roda no seu computador enquanto o Claude Code ou o Codex está aberto.
 - **Habilidade `tarefas`:** ensina o programa de IA a trabalhar como agente do Frentes.
+- **Ganchos do modo automático:** só nas janelas abertas pelo plantão, avisam na tarefa quando o programa espera a
+  sua aprovação. Em conversas normais eles saem na hora, sem fazer nada.
 
 ## Ferramentas do conector
 
@@ -99,14 +141,19 @@ Não existe ferramenta para excluir, mover ou concluir uma tarefa principal.
   apagar, ele avisa e tenta de novo na próxima vez que o programa de IA abrir. Depois de apagar a conta, ele tira a
   chave desse agente de `~/.frentes/agent.json`; se ela estava numa opção antiga do plugin no Claude, só avisa que
   pode ser removida.
-- **Arquivos:** o conector lê e grava um único arquivo, `~/.frentes/agent.json`, com as chaves dos agentes e qual
+- **Arquivos:** fora do modo automático, o conector lê e grava um único arquivo, `~/.frentes/agent.json`, com as chaves dos agentes e qual
   pasta do seu computador corresponde a cada projeto do Frentes. Ele só grava ali quando você informa a pasta, quando
   conecta um agente pelo subcomando `conectar` ou quando tira a chave de um agente revogado. Ele não lê nem altera
   seus arquivos de trabalho; quem faz isso é o programa de IA, com as permissões que você deu a ele.
 - **Dados que o agente vê:** os projetos em que você o colocou e as tarefas atribuídas a ele. Com vários agentes, cada
   um continua vendo só o que é dele. Comentários de outras
   pessoas ficam ocultos, a menos que você ligue essa opção no agente.
-- **O plugin não tem** ganchos, comandos em segundo plano nem código que rode fora do conector.
+- **Arquivos do modo automático** (só se você ligar o plantão): a cópia do programa e o ícone em
+  `~/.frentes/bin/`, o estado da fila em `~/.frentes/plantao-estado.json`, a instância em execução em
+  `~/.frentes/plantao.json`, o diário em `~/.frentes/plantao.log` e os roteiros das janelas em
+  `~/.frentes/sessoes/`. No Windows, o atalho "Frentes" na pasta Inicializar.
+- **Em segundo plano** só roda o plantão, e só se você o ligar. Os ganchos rodam dentro do Claude Code e do Codex e
+  nunca pedem, mudam ou contornam permissão.
 
 ## Código
 

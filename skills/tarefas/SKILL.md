@@ -13,6 +13,12 @@ sozinhas (a resposta diz "como <agente>"); só informe `agente` quando a ferrame
 tarefa, siga as instruções e a autonomia **do agente daquela tarefa**, que estão em `minhas_instrucoes`. O modelo
 anotado no agente é uma intenção do dono: a conversa continua usando o modelo dela.
 
+**Modo automático.** Quando a sessão foi aberta pelo plantão do Frentes, o pedido inicial começa com "Modo
+automático do Frentes" e já diz qual agente você é e qual tarefa atender. Faça só essa tarefa: chame
+`minhas_instrucoes` e `ler_tarefa` dela e siga as regras abaixo. Se o motivo for uma mensagem do dono, leia e
+responda com `comentar`, e só volte a trabalhar se ele pedir. Ao perguntar ao dono ou devolver a tarefa, pare: não
+pegue outra tarefa nesta sessão.
+
 ## Ordem de trabalho
 
 1. **Comece por `minhas_instrucoes`.** Ela diz quem você é, quem é o dono, as instruções dele e o nível de

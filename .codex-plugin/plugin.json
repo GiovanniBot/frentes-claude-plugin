@@ -1,6 +1,6 @@
 {
   "name": "frentes",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Liga um agente do Frentes ao Codex: ele lê as tarefas atribuídas a ele, comenta, cria subtarefas e devolve o trabalho ao dono para revisão.",
   "author": {
     "name": "Frentes"
@@ -11,6 +11,7 @@
   "keywords": ["frentes", "tarefas", "projetos", "agentes"],
   "skills": "./skills/",
   "mcpServers": "./codex.mcp.json",
+  "hooks": "./hooks/codex.json",
   "interface": {
     "displayName": "Frentes",
     "shortDescription": "Agentes nas tarefas do Frentes",
