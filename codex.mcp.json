@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "frentes": {
+      "command": "node",
+      "args": ["./server/index.cjs"],
+      "cwd": ".",
+      "startup_timeout_sec": 30
+    }
+  }
+}

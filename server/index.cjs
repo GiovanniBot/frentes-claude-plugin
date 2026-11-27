@@ -56583,6 +56583,74 @@ var StdioServerTransport = class {
 var import_promises = require("node:fs/promises");
 var import_node_os = require("node:os");
 var import_node_path = __toESM(require("node:path"), 1);
+
+// src/keys.ts
+var KEY_PREFIX = "frentes-agent:";
+var KeyError = class extends Error {
+};
+function decodeAgentKey(key) {
+  const trimmed = key.trim();
+  if (!trimmed.startsWith(KEY_PREFIX)) {
+    throw new KeyError(`A chave do agente deve come\xE7ar com "${KEY_PREFIX}". Copie a chave inteira de novo no Frentes.`);
+  }
+  const encoded = trimmed.slice(KEY_PREFIX.length);
+  if (!/^[A-Za-z0-9_-]+={0,2}$/.test(encoded)) {
+    throw new KeyError("A chave do agente est\xE1 corrompida (caracteres inv\xE1lidos). Copie a chave inteira de novo no Frentes.");
+  }
+  let data;
+  try {
+    data = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8"));
+  } catch {
+    throw new KeyError("A chave do agente est\xE1 corrompida (n\xE3o foi poss\xEDvel decodific\xE1-la). Copie a chave inteira de novo no Frentes.");
+  }
+  const obj = data ?? {};
+  if (obj.v !== 1) throw new KeyError("Esta vers\xE3o da chave do agente n\xE3o \xE9 suportada por este conector. Atualize o conector.");
+  const fb = obj.firebase ?? {};
+  const str = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
+  const email3 = str(obj.email);
+  const password = typeof obj.password === "string" && obj.password ? obj.password : null;
+  const apiKey = str(fb.apiKey);
+  const projectId = str(fb.projectId);
+  const appId = str(fb.appId);
+  const authDomain = str(fb.authDomain) ?? (projectId ? `${projectId}.firebaseapp.com` : null);
+  if (!email3 || !password || !apiKey || !projectId || !appId || !authDomain) {
+    throw new KeyError("A chave do agente est\xE1 incompleta. Copie a chave inteira de novo no Frentes.");
+  }
+  return { v: 1, email: email3, password, firebase: { apiKey, authDomain, projectId, appId } };
+}
+var ENV_KEYS = [
+  { name: "CLAUDE_PLUGIN_OPTION_AGENT_KEY_1", label: 'op\xE7\xE3o "Chave do agente 1" do plugin no Claude' },
+  { name: "CLAUDE_PLUGIN_OPTION_AGENT_KEY_2", label: 'op\xE7\xE3o "Chave do agente 2" do plugin no Claude' },
+  { name: "FRENTES_AGENT_KEY", label: "vari\xE1vel de ambiente FRENTES_AGENT_KEY" }
+];
+function keySources(env, file2, filePath) {
+  const sources = ENV_KEYS.map((e) => ({ label: e.label, value: env[e.name] }));
+  sources.push({ label: `campo "key" de ${filePath}`, value: file2.key });
+  if (Array.isArray(file2.keys)) {
+    file2.keys.forEach((v, i) => sources.push({ label: `item ${i + 1} do campo "keys" de ${filePath}`, value: v }));
+  }
+  return sources;
+}
+function collectKeys(sources) {
+  const keys = [];
+  const warnings = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const s of sources) {
+    if (typeof s.value !== "string") continue;
+    const key = s.value.trim();
+    if (!key.startsWith(KEY_PREFIX) || seen.has(key)) continue;
+    seen.add(key);
+    try {
+      keys.push({ key, parsed: decodeAgentKey(key), label: s.label });
+    } catch (e) {
+      const why = e instanceof KeyError ? e.message : "A chave do agente \xE9 inv\xE1lida.";
+      warnings.push(`A chave (${s.label}) n\xE3o p\xF4de ser usada. ${why}`);
+    }
+  }
+  return { keys, warnings };
+}
+
+// src/config.ts
 function configPath() {
   return import_node_path.default.join((0, import_node_os.homedir)(), ".frentes", "agent.json");
 }
@@ -56615,6 +56683,20 @@ async function readConfig(file2 = configPath()) {
   const keys = Array.isArray(obj.keys) ? obj.keys.filter((k) => typeof k === "string") : void 0;
   return { ...typeof obj.key === "string" ? { key: obj.key } : {}, ...keys ? { keys } : {}, folders };
 }
+async function readRaw(file2, what) {
+  try {
+    const parsed = JSON.parse(await (0, import_promises.readFile)(file2, "utf8"));
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+    return {};
+  } catch (e) {
+    if (e.code === "ENOENT") return {};
+    throw new ConfigError(`O arquivo ${file2} n\xE3o p\xF4de ser lido como JSON; corrija-o antes de ${what}.`);
+  }
+}
+async function writeRaw(file2, data) {
+  await (0, import_promises.mkdir)(import_node_path.default.dirname(file2), { recursive: true });
+  await (0, import_promises.writeFile)(file2, JSON.stringify(data, null, 2) + "\n", { encoding: "utf8", mode: 384 });
+}
 async function setProjectFolder(projectId, folder, file2 = configPath()) {
   const resolved = import_node_path.default.resolve(folder);
   let info;
@@ -56624,20 +56706,53 @@ async function setProjectFolder(projectId, folder, file2 = configPath()) {
     throw new ConfigError(`A pasta "${resolved}" n\xE3o existe.`);
   }
   if (!info.isDirectory()) throw new ConfigError(`"${resolved}" n\xE3o \xE9 uma pasta.`);
-  let raw = {};
-  try {
-    const parsed = JSON.parse(await (0, import_promises.readFile)(file2, "utf8"));
-    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) raw = parsed;
-  } catch (e) {
-    if (e.code !== "ENOENT") {
-      throw new ConfigError(`O arquivo ${file2} n\xE3o p\xF4de ser lido como JSON; corrija-o antes de gravar a pasta.`);
-    }
-  }
+  const raw = await readRaw(file2, "gravar a pasta");
   const folders = raw.folders && typeof raw.folders === "object" && !Array.isArray(raw.folders) ? { ...raw.folders } : {};
   folders[projectId] = resolved;
-  await (0, import_promises.mkdir)(import_node_path.default.dirname(file2), { recursive: true });
-  await (0, import_promises.writeFile)(file2, JSON.stringify({ ...raw, folders }, null, 2) + "\n", { encoding: "utf8", mode: 384 });
+  await writeRaw(file2, { ...raw, folders });
   return resolved;
+}
+function keyEmail(key) {
+  try {
+    return decodeAgentKey(key).email;
+  } catch {
+    return null;
+  }
+}
+function keyList(raw) {
+  return (Array.isArray(raw.keys) ? raw.keys : []).filter((v) => typeof v === "string" && v.trim() !== "");
+}
+async function setAgentKey(key, file2 = configPath()) {
+  const trimmed = key.trim();
+  let email3;
+  try {
+    email3 = decodeAgentKey(trimmed).email;
+  } catch (e) {
+    throw new ConfigError(e instanceof KeyError ? e.message : "A chave do agente \xE9 inv\xE1lida.");
+  }
+  const raw = await readRaw(file2, "gravar a chave");
+  const keys = keyList(raw);
+  const same = keys.findIndex((k) => keyEmail(k) === email3);
+  if (same >= 0) keys[same] = trimmed;
+  else keys.push(trimmed);
+  await writeRaw(file2, { ...raw, keys });
+}
+async function removeAgentKey(key, file2 = configPath()) {
+  const trimmed = key.trim();
+  let raw;
+  try {
+    raw = await readRaw(file2, "remover a chave");
+  } catch {
+    return false;
+  }
+  const inList = Array.isArray(raw.keys) && raw.keys.some((k) => typeof k === "string" && k.trim() === trimmed);
+  const inOld = typeof raw.key === "string" && raw.key.trim() === trimmed;
+  if (!inList && !inOld) return false;
+  const next = { ...raw };
+  if (inList) next.keys = keyList(raw).filter((k) => k.trim() !== trimmed);
+  if (inOld) delete next.key;
+  await writeRaw(file2, next);
+  return true;
 }
 
 // src/acting.ts
@@ -95265,75 +95380,14 @@ function writeBatch(firestore) {
 }
 registerFirestore("node");
 
-// src/keys.ts
-var KEY_PREFIX = "frentes-agent:";
-var KeyError = class extends Error {
-};
-function decodeAgentKey(key) {
-  const trimmed = key.trim();
-  if (!trimmed.startsWith(KEY_PREFIX)) {
-    throw new KeyError(`A chave do agente deve come\xE7ar com "${KEY_PREFIX}". Copie a chave inteira de novo no Frentes.`);
-  }
-  const encoded = trimmed.slice(KEY_PREFIX.length);
-  if (!/^[A-Za-z0-9_-]+={0,2}$/.test(encoded)) {
-    throw new KeyError("A chave do agente est\xE1 corrompida (caracteres inv\xE1lidos). Copie a chave inteira de novo no Frentes.");
-  }
-  let data;
-  try {
-    data = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8"));
-  } catch {
-    throw new KeyError("A chave do agente est\xE1 corrompida (n\xE3o foi poss\xEDvel decodific\xE1-la). Copie a chave inteira de novo no Frentes.");
-  }
-  const obj = data ?? {};
-  if (obj.v !== 1) throw new KeyError("Esta vers\xE3o da chave do agente n\xE3o \xE9 suportada por este conector. Atualize o conector.");
-  const fb = obj.firebase ?? {};
-  const str = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
-  const email3 = str(obj.email);
-  const password = typeof obj.password === "string" && obj.password ? obj.password : null;
-  const apiKey = str(fb.apiKey);
-  const projectId = str(fb.projectId);
-  const appId = str(fb.appId);
-  const authDomain = str(fb.authDomain) ?? (projectId ? `${projectId}.firebaseapp.com` : null);
-  if (!email3 || !password || !apiKey || !projectId || !appId || !authDomain) {
-    throw new KeyError("A chave do agente est\xE1 incompleta. Copie a chave inteira de novo no Frentes.");
-  }
-  return { v: 1, email: email3, password, firebase: { apiKey, authDomain, projectId, appId } };
-}
-var ENV_KEYS = [
-  { name: "CLAUDE_PLUGIN_OPTION_AGENT_KEY_1", label: 'op\xE7\xE3o "Chave do agente 1" do plugin' },
-  { name: "CLAUDE_PLUGIN_OPTION_AGENT_KEY_2", label: 'op\xE7\xE3o "Chave do agente 2" do plugin' },
-  { name: "FRENTES_AGENT_KEY", label: "vari\xE1vel de ambiente FRENTES_AGENT_KEY" }
-];
-function keySources(env, file2, filePath) {
-  const sources = ENV_KEYS.map((e) => ({ label: e.label, value: env[e.name] }));
-  sources.push({ label: `campo "key" de ${filePath}`, value: file2.key });
-  if (Array.isArray(file2.keys)) {
-    file2.keys.forEach((v, i) => sources.push({ label: `item ${i + 1} do campo "keys" de ${filePath}`, value: v }));
-  }
-  return sources;
-}
-function collectKeys(sources) {
-  const keys = [];
-  const warnings = [];
-  const seen = /* @__PURE__ */ new Set();
-  for (const s of sources) {
-    if (typeof s.value !== "string") continue;
-    const key = s.value.trim();
-    if (!key.startsWith(KEY_PREFIX) || seen.has(key)) continue;
-    seen.add(key);
-    try {
-      keys.push({ key, parsed: decodeAgentKey(key), label: s.label });
-    } catch (e) {
-      const why = e instanceof KeyError ? e.message : "A chave do agente \xE9 inv\xE1lida.";
-      warnings.push(`A chave (${s.label}) n\xE3o p\xF4de ser usada. ${why}`);
-    }
-  }
-  return { keys, warnings };
-}
-
 // src/revocation.ts
 function shouldDeleteRevokedAccount(c) {
   return c.loginOk === true && c.docFromServer === true && c.docExists === true && c.revoked === true && c.uidMatches === true;
+}
+function deletedAgentText(name5, removedFromFile, label, filePath) {
+  const base = `O agente "${name5}" foi revogado pelo dono. A conta de acesso dele foi apagada e a chave n\xE3o funciona mais`;
+  if (removedFromFile) return `${base}; ela foi tirada de ${filePath}.`;
+  return `${base} e pode ser removida (${label}).`;
 }
 
 // src/session.ts
@@ -95347,9 +95401,8 @@ function notConfigured() {
   return [
     "A chave do agente n\xE3o est\xE1 configurada neste computador.",
     "Pe\xE7a ao dono a chave do agente (ela \xE9 gerada no Frentes, quando o dono registra o agente) e configure de um destes jeitos:",
-    "- rode no terminal o comando que o Frentes mostra ao criar o agente (ele grava a chave no plugin do Frentes) e reinicie o Claude Code; ou",
-    "- defina a vari\xE1vel de ambiente FRENTES_AGENT_KEY com a chave; ou",
-    `- grave {"keys": ["<chave>"]} no arquivo ${configPath()}.`,
+    `- rode no terminal o comando "Conecte este agente" que o Frentes mostra ao criar o agente (no Claude Code e no Codex \xE9 o mesmo; ele grava a chave em ${configPath()}) e abra uma conversa nova; ou`,
+    `- acrescente a chave \xE0 lista "keys" do arquivo ${configPath()}, ou defina a vari\xE1vel de ambiente FRENTES_AGENT_KEY com a chave.`,
     "Depois chame a ferramenta de novo. N\xE3o pe\xE7a a senha do agente nem tente entrar de outro jeito."
   ].join("\n");
 }
@@ -95360,7 +95413,7 @@ function authMessage(code) {
     case "auth/user-not-found":
     case "auth/invalid-email":
       return {
-        error: "O Frentes recusou esta chave: ela n\xE3o funciona mais (agente revogado ou chave errada). Remova-a do plugin; se ainda precisar do agente, pe\xE7a ao dono uma chave nova.",
+        error: "O Frentes recusou esta chave: ela n\xE3o funciona mais (agente revogado ou chave errada). Remova-a de onde ela est\xE1 gravada (o arquivo ~/.frentes/agent.json ou, na forma antiga, a op\xE7\xE3o do plugin no Claude); se ainda precisar do agente, pe\xE7a ao dono uma chave nova.",
         retry: false
       };
     case "auth/user-disabled":
@@ -95397,8 +95450,8 @@ function dropStale(keys) {
     });
   }
 }
-function deletedProblem(name5) {
-  const text = `O agente "${name5}" foi revogado pelo dono. A conta de acesso dele foi apagada; a chave n\xE3o funciona mais e pode ser removida do plugin.`;
+function deletedProblem(d) {
+  const text = deletedAgentText(d.name, d.removedFromFile, d.label, configPath());
   return { warning: text, message: `${text} N\xE3o fa\xE7a mais nada no Frentes como esse agente; avise o usu\xE1rio.` };
 }
 async function deleteRevokedAccount(k, login, uid, db, auth) {
@@ -95426,7 +95479,7 @@ async function deleteRevokedAccount(k, login, uid, db, auth) {
     log(`n\xE3o foi poss\xEDvel apagar a conta do agente revogado (${code}); tenta de novo na pr\xF3xima inicializa\xE7\xE3o`);
     return {
       deleted: false,
-      note: `N\xE3o foi poss\xEDvel apagar a conta de acesso dele agora (${code}); o conector tenta de novo quando o Claude Code for reiniciado.`
+      note: `N\xE3o foi poss\xEDvel apagar a conta de acesso dele agora (${code}); o conector tenta de novo quando o programa de IA (Claude Code ou Codex) for reiniciado.`
     };
   }
   log("conta de acesso do agente revogado apagada");
@@ -95438,8 +95491,8 @@ async function deleteRevokedAccount(k, login, uid, db, auth) {
   return { deleted: true };
 }
 async function openAgent(k) {
-  const deletedName = deletedAccounts.get(k.key);
-  if (deletedName !== void 0) return deletedProblem(deletedName);
+  const deleted = deletedAccounts.get(k.key);
+  if (deleted !== void 0) return deletedProblem(deleted);
   let login = logins.get(k.key);
   if (!login) {
     login = startLogin(k);
@@ -95479,12 +95532,15 @@ async function openAgent(k) {
       removal = await pending;
     }
     if (removal.deleted) {
-      deletedAccounts.set(k.key, agent.name);
-      return deletedProblem(agent.name);
+      const removedFromFile = await removeAgentKey(k.key).catch(() => false);
+      if (removedFromFile) log("chave do agente revogado tirada do arquivo local");
+      const d = { name: agent.name, removedFromFile, label: k.label };
+      deletedAccounts.set(k.key, d);
+      return deletedProblem(d);
     }
     const note = removal.note ? ` ${removal.note}` : "";
     return {
-      warning: `O agente "${agent.name}" foi revogado pelo dono (${agent.ownerName}); a chave dele (${k.label}) pode ser removida.${note}`,
+      warning: `O agente "${agent.name}" foi revogado pelo dono (${agent.ownerName}); a chave dele (${k.label}) pode ser removida de l\xE1.${note}`,
       message: `O acesso do agente "${agent.name}" foi revogado pelo dono (${agent.ownerName}). N\xE3o fa\xE7a mais nada no Frentes como esse agente; avise o usu\xE1rio.${note}`
     };
   }
@@ -96663,7 +96719,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var server = new McpServer({ name: "frentes", version: "0.4.1" });
+var server = new McpServer({ name: "frentes", version: "0.5.0" });
 server.registerTool(
   "minhas_instrucoes",
   {
@@ -96741,7 +96797,7 @@ server.registerTool(
     description: 'Avisa o dono que voc\xEA come\xE7ou a trabalhar numa tarefa: a tarefa passa a mostrar "Agente trabalhando" e ganha um registro dizendo onde voc\xEA est\xE1 trabalhando. Chame antes de trabalhar em qualquer tarefa. S\xF3 vale para tarefa principal atribu\xEDda a voc\xEA pelo dono e com descri\xE7\xE3o; sem descri\xE7\xE3o, use `perguntar_ao_dono`.',
     inputSchema: {
       taskId: id("Id da tarefa principal."),
-      onde: external_exports.string().trim().max(300).optional().describe('Opcional. Onde voc\xEA est\xE1 trabalhando, em poucas palavras (ex.: a pasta do projeto, ou "nesta conversa do Claude").'),
+      onde: external_exports.string().trim().max(300).optional().describe('Opcional. Onde voc\xEA est\xE1 trabalhando, em poucas palavras (ex.: a pasta do projeto, ou "nesta conversa").'),
       agente: agentParam(AGENTE_TAREFA)
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true }
@@ -96855,8 +96911,27 @@ async function main() {
   await server.connect(transport);
   log3("pronto (stdio)");
 }
+async function connect(keyArg) {
+  const key = keyArg ?? process.env.FRENTES_AGENT_KEY;
+  if (!key?.trim()) {
+    console.error("Use: conectar <chave>. Sem a chave no comando, ela \xE9 lida da vari\xE1vel FRENTES_AGENT_KEY.");
+    return 1;
+  }
+  try {
+    await setAgentKey(key);
+  } catch (e) {
+    console.error(e instanceof ConfigError ? e.message : `N\xE3o foi poss\xEDvel gravar a chave: ${e.message}`);
+    return 1;
+  }
+  process.stdout.write("Agente conectado neste computador. Abra uma conversa nova para ele valer.\n");
+  return 0;
+}
 process.on("unhandledRejection", (e) => log3("promessa rejeitada:", e instanceof Error ? e.message : e));
-main().catch((e) => {
-  log3("falha ao iniciar:", e instanceof Error ? e.message : e);
-  process.exit(1);
-});
+if (process.argv[2] === "conectar") {
+  void connect(process.argv[3]).then((code) => process.exit(code));
+} else {
+  main().catch((e) => {
+    log3("falha ao iniciar:", e instanceof Error ? e.message : e);
+    process.exit(1);
+  });
+}

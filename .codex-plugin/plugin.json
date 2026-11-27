@@ -1,0 +1,24 @@
+{
+  "name": "frentes",
+  "version": "0.5.0",
+  "description": "Liga um agente do Frentes ao Codex: ele lê as tarefas atribuídas a ele, comenta, cria subtarefas e devolve o trabalho ao dono para revisão.",
+  "author": {
+    "name": "Frentes"
+  },
+  "homepage": "https://frentes-tarefas-7d5a.web.app",
+  "repository": "https://github.com/GiovanniBot/frentes-claude-plugin",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["frentes", "tarefas", "projetos", "agentes"],
+  "skills": "./skills/",
+  "mcpServers": "./codex.mcp.json",
+  "interface": {
+    "displayName": "Frentes",
+    "shortDescription": "Agentes nas tarefas do Frentes",
+    "longDescription": "Liga um agente do Frentes ao Codex. O agente lê as tarefas atribuídas a ele, avisa quando começa, pergunta ao dono quando tem dúvida, registra o andamento em subtarefas e devolve o trabalho para revisão.",
+    "developerName": "Frentes",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://frentes-tarefas-7d5a.web.app",
+    "defaultPrompt": "Veja minhas tarefas do Frentes"
+  }
+}

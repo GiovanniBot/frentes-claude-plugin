@@ -31,7 +31,7 @@ anotado no agente é uma intenção do dono: a conversa continua usando o modelo
    grave com **`definir_pasta_do_projeto`**. Nunca adivinhe nem procure uma pasta no disco. Tarefa que não precisa
    de arquivos (escrever, pesquisar) é feita sem pasta.
 6. **Antes de trabalhar, chame `comecar_tarefa`**, dizendo em `onde` onde vai trabalhar (a pasta do projeto, ou
-   "nesta conversa do Claude"). A tarefa passa a mostrar "Agente trabalhando" para o dono. Se quiser, comente em
+   "nesta conversa"). A tarefa passa a mostrar "Agente trabalhando" para o dono. Se quiser, comente em
    seguida o que entendeu e o que pretende fazer.
 7. Em trabalho com vários passos, registre o andamento com **`criar_subtarefa`** e **`concluir_subtarefa`**.
 8. **Se precisar perguntar algo, use `perguntar_ao_dono`** e pare de trabalhar nessa tarefa. Ela passa a mostrar

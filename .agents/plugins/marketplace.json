@@ -1,0 +1,19 @@
+{
+  "name": "frentes",
+  "interface": {
+    "displayName": "Frentes"
+  },
+  "plugins": [
+    {
+      "name": "frentes",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

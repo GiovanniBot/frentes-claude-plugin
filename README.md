@@ -1,39 +1,65 @@
-# Frentes para o Claude
+# Frentes para o Claude e o Codex
 
-Liga um agente do [Frentes](https://frentes-tarefas-7d5a.web.app) ao Claude. O Frentes é um aplicativo de tarefas e
-projetos. Com este plugin, um agente criado por você no Frentes lê as tarefas atribuídas a ele, comenta, cria
-subtarefas e devolve o trabalho para você revisar. Ele não conclui a tarefa principal e não exclui nada.
+Liga agentes do [Frentes](https://frentes-tarefas-7d5a.web.app) ao Claude Code ou ao Codex. O Frentes é um aplicativo
+de tarefas e projetos. Com este plugin, um agente criado por você no Frentes lê as tarefas atribuídas a ele, comenta,
+cria subtarefas e devolve o trabalho para você revisar. Ele não conclui a tarefa principal e não exclui nada.
+
+O mesmo plugin, com o mesmo conector e a mesma habilidade, serve aos dois programas. Um agente é uma identidade só,
+com as mesmas regras, em qualquer um deles.
 
 ## Como usar
 
 1. Entre no Frentes com uma conta do Google (é gratuito), abra o menu da conta, entre em **Agentes** e crie um
-   agente. A tela mostra um comando com a chave do agente dentro.
-2. Rode esse comando no terminal do seu computador e reinicie o Claude Code. Ele tem esta forma (o `N` é 1 ou 2,
-   conforme o agente):
+   agente. A tela mostra a chave do agente e os comandos para conectá-lo, com abas para o Claude e o Codex.
+2. Instale o plugin no programa que você usa (uma vez por computador; veja abaixo).
+3. Conecte o agente: rode no terminal o comando "Conecte este agente" que o Frentes mostra. Ele precisa do Node.js e
+   grava a chave do agente no arquivo `~/.frentes/agent.json` deste computador, sem mexer nos outros agentes já
+   conectados. É o mesmo comando para o Claude e o Codex: se você já conectou o agente por um, não precisa repetir
+   no outro. A forma dele é:
 
    ```
-   claude plugin install frentes --marketplace GiovanniBot/frentes-claude-plugin; echo '{"agent_key_N":"<chave>"}' | claude plugin configure frentes@frentes --values-stdin
+   node -e "try{const f=require('fs'), … console.log('Agente conectado neste computador.')}catch(x){…}"
    ```
 
-   O comando instala o plugin (se ele já estiver instalado, só avisa) e grava a chave na opção do agente.
-   Você também pode colar a chave à mão nas opções do plugin ("Chave do agente 1" ou "Chave do agente 2").
-3. No Frentes, coloque o agente num projeto e atribua uma tarefa a ele.
-4. Numa conversa com o Claude, peça: "veja minhas tarefas do Frentes".
+4. No Frentes, coloque o agente num projeto e atribua uma tarefa a ele.
+5. Numa conversa nova, peça: "veja minhas tarefas do Frentes".
 
-### Dois agentes
+### Instalar no Claude Code
 
-Cada pessoa pode ter até dois agentes no Frentes, e os dois ficam conectados ao mesmo tempo: o primeiro usa a opção
-"Chave do agente 1", o segundo a "Chave do agente 2", e conectar um não desconecta o outro. Numa conversa, cada
-tarefa é tratada como o agente responsável por ela, com as instruções e a autonomia dele, sem você precisar escolher.
-Um agente revogado é ignorado, com um aviso, e o outro continua funcionando.
+```
+claude plugin install frentes --marketplace GiovanniBot/frentes-claude-plugin
+```
 
-A chave é o acesso do agente ao Frentes. Não é uma chave de IA: quem roda o modelo é o seu Claude, com a sua
-assinatura. Você pode revogar o agente no Frentes a qualquer momento, e a chave para de funcionar na hora.
+Depois, reinicie o Claude Code.
+
+### Instalar no Codex
+
+```
+codex plugin marketplace add GiovanniBot/frentes-claude-plugin
+codex plugin add frentes@frentes
+```
+
+O Codex não tem opções de plugin para colar a chave; ela vem só do arquivo `~/.frentes/agent.json`, gravado pelo
+comando "Conecte este agente" do passo 3.
+
+### Vários agentes
+
+Você pode criar quantos agentes quiser, com modelos da Anthropic ou da OpenAI, e todos ficam conectados ao mesmo
+tempo: cada um tem a sua chave na lista `keys` de `~/.frentes/agent.json`, e conectar um não desconecta os outros
+(conectar de novo o mesmo agente só troca a chave dele). Numa conversa, cada tarefa é tratada como o agente
+responsável por ela, com as instruções e a autonomia dele, sem você precisar escolher. Um agente revogado é
+ignorado, com um aviso, e os outros continuam funcionando.
+
+Quem conectou agentes antes da versão 0.5.0 pelas opções "Chave do agente 1" e "Chave do agente 2" do plugin no
+Claude não precisa refazer nada: essas opções continuam valendo. Agentes novos usam o comando do Frentes.
+
+A chave é o acesso do agente ao Frentes. Não é uma chave de IA: quem roda o modelo é o seu Claude ou o seu Codex,
+com a sua assinatura. Você pode revogar o agente no Frentes a qualquer momento, e a chave para de funcionar na hora.
 
 ## O que o plugin traz
 
-- **Conector `frentes`:** um programa que roda no seu computador enquanto o Claude está aberto.
-- **Habilidade `tarefas`:** ensina o Claude a trabalhar como agente do Frentes.
+- **Conector `frentes`:** um programa que roda no seu computador enquanto o Claude Code ou o Codex está aberto.
+- **Habilidade `tarefas`:** ensina o programa de IA a trabalhar como agente do Frentes.
 
 ## Ferramentas do conector
 
@@ -60,21 +86,24 @@ Não existe ferramenta para excluir, mover ou concluir uma tarefa principal.
 - **Rede:** o conector fala somente com os serviços do Google Firebase do projeto Frentes (login e banco de dados),
   para ler e gravar tarefas, subtarefas, comentários e os avisos na sua caixa de entrada. Ele não envia nada para
   nenhum outro lugar.
-- **Chaves:** até duas (uma por agente), gravadas nas opções do plugin, guardadas pelo Claude no cofre de
-  credenciais do sistema e entregues ao conector como variáveis de ambiente (`CLAUDE_PLUGIN_OPTION_AGENT_KEY_1` e
-  `_2`). O conector também aceita a variável `FRENTES_AGENT_KEY` e chaves no arquivo `~/.frentes/agent.json` (campos
-  `key` ou `keys`), para quem configurou à mão. O plugin não lê nenhuma outra credencial do seu computador.
+- **Chaves:** uma por agente, na lista `keys` do arquivo `~/.frentes/agent.json`, gravada pelo comando de
+  conectar do Frentes, com permissão só para o seu usuário onde o sistema permite. O conector também aceita as
+  opções antigas do plugin no Claude (guardadas pelo Claude no cofre de credenciais do sistema e entregues como
+  `CLAUDE_PLUGIN_OPTION_AGENT_KEY_1` e `_2`), a variável `FRENTES_AGENT_KEY` e o campo antigo `key` do arquivo. O
+  plugin não lê nenhuma outra credencial do seu computador.
 - **Login:** para cada chave, o conector entra no Frentes com a conta própria do agente e confere, a cada uso, se o
   agente continua ativo.
 - **Agente revogado:** quando o conector confirma no servidor do Frentes que um agente foi revogado pelo dono, ele
   apaga a conta de acesso (login) desse agente, para que a chave deixe de funcionar de vez. Só a conta de login é
   apagada: o registro do agente, os comentários e o histórico das tarefas continuam no Frentes. Se não der para
-  apagar, ele avisa e tenta de novo na próxima vez que o Claude Code abrir.
-- **Arquivos:** o conector lê e grava um único arquivo, `~/.frentes/agent.json`, onde guarda qual pasta do seu
-  computador corresponde a cada projeto do Frentes (e, se você preferir, as chaves). Ele só grava ali quando você
-  informa a pasta. Ele não lê nem
-  altera seus arquivos de trabalho; quem faz isso é o Claude, com as permissões que você deu a ele.
-- **Dados que o agente vê:** os projetos em que você o colocou e as tarefas atribuídas a ele. Com dois agentes, cada
+  apagar, ele avisa e tenta de novo na próxima vez que o programa de IA abrir. Depois de apagar a conta, ele tira a
+  chave desse agente de `~/.frentes/agent.json`; se ela estava numa opção antiga do plugin no Claude, só avisa que
+  pode ser removida.
+- **Arquivos:** o conector lê e grava um único arquivo, `~/.frentes/agent.json`, com as chaves dos agentes e qual
+  pasta do seu computador corresponde a cada projeto do Frentes. Ele só grava ali quando você informa a pasta, quando
+  conecta um agente pelo subcomando `conectar` ou quando tira a chave de um agente revogado. Ele não lê nem altera
+  seus arquivos de trabalho; quem faz isso é o programa de IA, com as permissões que você deu a ele.
+- **Dados que o agente vê:** os projetos em que você o colocou e as tarefas atribuídas a ele. Com vários agentes, cada
   um continua vendo só o que é dele. Comentários de outras
   pessoas ficam ocultos, a menos que você ligue essa opção no agente.
 - **O plugin não tem** ganchos, comandos em segundo plano nem código que rode fora do conector.
