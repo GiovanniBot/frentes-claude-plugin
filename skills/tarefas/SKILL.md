@@ -17,7 +17,10 @@ anotado no agente é uma intenção do dono: a conversa continua usando o modelo
 automático do Frentes" e já diz qual agente você é e qual tarefa atender. Faça só essa tarefa: chame
 `minhas_instrucoes` e `ler_tarefa` dela e siga as regras abaixo. Se o motivo for uma mensagem do dono, leia e
 responda com `comentar`, e só volte a trabalhar se ele pedir. Ao perguntar ao dono ou devolver a tarefa, pare: não
-pegue outra tarefa nesta sessão.
+pegue outra tarefa nesta sessão. Depois de perguntar ou devolver, a sessão fica aberta esperando o próximo chamado
+da mesma tarefa. Se chegar um "Chamado do plantão do Frentes", trate como um novo pedido do modo automático para a
+mesma tarefa: leia a tarefa de novo com `ler_tarefa`, responda ao dono com `comentar` e só volte a trabalhar se ele
+pedir.
 
 ## Ordem de trabalho
 

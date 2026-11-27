@@ -1,17 +1,31 @@
 'use strict'
 /**
- * Gancho do modo automático do Frentes (DP-036). Quando o Claude Code ou o Codex
- * vai pedir aprovação ao dono numa janela aberta pelo plantão, o agente avisa na
- * tarefa ("Aguardando você"); depois que uma ferramenta roda, o estado volta a
- * "Agente trabalhando". Só avisa: não pede, muda nem contorna permissão nenhuma
- * e não escreve nada na saída.
+ * Ganchos do modo automático do Frentes (DP-036), só em janelas abertas pelo
+ * plantão. Em conversas normais (sem FRENTES_AUTO=1) sai na hora, sem carregar
+ * o conector nem escrever nada.
  *
- * Em conversas normais (sem FRENTES_AUTO=1) sai na hora, sem carregar o conector.
+ * - Sem opção: o Claude Code ou o Codex vai pedir aprovação ao dono; o agente
+ *   avisa na tarefa ("Aguardando você").
+ * - `--retomou`: depois que uma ferramenta roda, o estado volta a "Agente trabalhando".
+ * - `--aguardar` (gancho Stop do Claude Code, com asyncRewake): o agente terminou
+ *   a vez; o vigia espera um chamado do plantão para a mesma tarefa e, quando
+ *   chega, sai com código 2 e o pedido no stderr, o que acorda a mesma conversa.
+ *
+ * Só avisam e esperam: não pedem, mudam nem contornam permissão nenhuma, e
+ * nunca escrevem no stdout.
  */
 if (process.env.FRENTES_AUTO === '1') {
   const path = require('path')
-  const resumed = process.argv.slice(1).some((a) => a === '--retomou' || a === 'retomou')
+  const args = process.argv.slice(1)
   const server = path.join(__dirname, '..', 'server', 'index.cjs')
-  process.argv = [process.argv[0], server, 'avisar-espera', ...(resumed ? ['--retomou'] : [])]
-  require(server)
+  if (args.includes('--aguardar')) {
+    if (process.env.FRENTES_TASK_ID && process.env.FRENTES_AGENT_ID) {
+      process.argv = [process.argv[0], server, 'aguardar-chamado']
+      require(server)
+    }
+  } else {
+    const resumed = args.some((a) => a === '--retomou' || a === 'retomou')
+    process.argv = [process.argv[0], server, 'avisar-espera', ...(resumed ? ['--retomou'] : [])]
+    require(server)
+  }
 }
