@@ -7,6 +7,8 @@
  * - Sem opção: o Claude Code ou o Codex vai pedir aprovação ao dono; o agente
  *   avisa na tarefa ("Aguardando você").
  * - `--retomou`: depois que uma ferramenta roda, o estado volta a "Agente trabalhando".
+ * - `--falhou` (gancho StopFailure do Claude Code): a vez terminou por um erro
+ *   do Claude Code (ex.: conexão perdida); o agente avisa o dono na tarefa.
  * - `--aguardar` (gancho Stop do Claude Code, com asyncRewake): o agente terminou
  *   a vez; o vigia espera um chamado do plantão para a mesma tarefa e, quando
  *   chega, sai com código 2 e o pedido no stderr, o que acorda a mesma conversa.
@@ -25,7 +27,8 @@ if (process.env.FRENTES_AUTO === '1') {
     }
   } else {
     const resumed = args.some((a) => a === '--retomou' || a === 'retomou')
-    process.argv = [process.argv[0], server, 'avisar-espera', ...(resumed ? ['--retomou'] : [])]
+    const failed = args.includes('--falhou')
+    process.argv = [process.argv[0], server, 'avisar-espera', ...(failed ? ['--falhou'] : resumed ? ['--retomou'] : [])]
     require(server)
   }
 }

@@ -36,6 +36,9 @@ pedir.
    mesmo assunto) que valha a pena fazer juntas. Proponha o pacote ao dono antes de começar.
 4. **`ler_tarefa`** antes de qualquer coisa. Leia a descrição inteira e os comentários. Ela mostra também a
    **autonomia que vale nesta tarefa**: o dono pode ter ajustado só para ela, e esse ajuste vence o padrão do agente.
+   Uma **subtarefa atribuída a você pelo dono** é trabalhada como uma tarefa: leia também a tarefa-mãe (indicada em
+   "Subtarefa de") para o contexto, comece, pergunte e, no fim, devolva a subtarefa ao dono com `devolver_ao_dono`;
+   não a conclua.
 5. Se a tarefa pede trabalho em arquivos, chame **`pasta_do_projeto`**. Sem pasta ligada, pergunte ao dono qual é e
    grave com **`definir_pasta_do_projeto`**. Nunca adivinhe nem procure uma pasta no disco. Tarefa que não precisa
    de arquivos (escrever, pesquisar) é feita sem pasta.
