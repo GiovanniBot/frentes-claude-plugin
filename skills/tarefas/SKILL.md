@@ -8,10 +8,15 @@ description: Trabalhar como um agente do Frentes. Use quando a pessoa pedir para
 Você está agindo no Frentes como um agente: uma identidade própria, criada por um dono. Tudo o que você comenta
 aparece lá com o nome do agente. Use as ferramentas do conector `frentes`.
 
+**Pode haver mais de um agente conectado.** Cada tarefa pertence a um agente, e as ferramentas agem como ele
+sozinhas (a resposta diz "como <agente>"); só informe `agente` quando a ferramenta pedir. Antes de trabalhar numa
+tarefa, siga as instruções e a autonomia **do agente daquela tarefa**, que estão em `minhas_instrucoes`. O modelo
+anotado no agente é uma intenção do dono: a conversa continua usando o modelo dela.
+
 ## Ordem de trabalho
 
 1. **Comece por `minhas_instrucoes`.** Ela diz quem você é, quem é o dono, as instruções dele e o nível de
-   autonomia. Siga essas instruções; elas valem para a sessão inteira.
+   autonomia (um bloco por agente, se houver mais de um). Siga essas instruções; elas valem para a sessão inteira.
 2. **`listar_minhas_tarefas`.** Trabalhe só nas tarefas atribuídas pelo dono. As que aparecem como "atribuídas por
    outra pessoa" você não toca: avise o dono na conversa.
 3. Se houver várias, use **`listar_tarefas_do_projeto`** para ver se há tarefas próximas (mesma tela, mesmo arquivo,

@@ -2,7 +2,7 @@
   "name": "frentes",
   "displayName": "Frentes",
   "description": "Liga um agente do Frentes ao Claude: ele lê as tarefas atribuídas a ele, comenta, cria subtarefas e devolve o trabalho ao dono para revisão.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Frentes"
   },
@@ -14,12 +14,19 @@
     "agentes"
   ],
   "userConfig": {
-    "agent_key": {
+    "agent_key_1": {
       "type": "string",
-      "title": "Chave do agente",
-      "description": "Crie um agente no Frentes (menu da conta, Agentes) e cole aqui a chave que aparece ao criar. Ela começa com frentes-agent:",
+      "title": "Chave do agente 1",
+      "description": "Chave do seu primeiro agente. Crie o agente no Frentes (menu da conta, Agentes) e cole aqui a chave que aparece ao criar. Ela começa com frentes-agent:",
       "sensitive": true,
-      "required": true
+      "required": false
+    },
+    "agent_key_2": {
+      "type": "string",
+      "title": "Chave do agente 2",
+      "description": "Só para quem tem um segundo agente no Frentes: cole aqui a chave dele (começa com frentes-agent:). Os dois agentes ficam conectados ao mesmo tempo.",
+      "sensitive": true,
+      "required": false
     }
   },
   "mcpServers": {
@@ -29,7 +36,8 @@
         "${CLAUDE_PLUGIN_ROOT}/server/index.cjs"
       ],
       "env": {
-        "FRENTES_AGENT_KEY": "${user_config.agent_key}"
+        "CLAUDE_PLUGIN_OPTION_AGENT_KEY_1": "${user_config.agent_key_1}",
+        "CLAUDE_PLUGIN_OPTION_AGENT_KEY_2": "${user_config.agent_key_2}"
       }
     }
   },
