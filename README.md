@@ -45,6 +45,11 @@ Escrita: `comecar_tarefa`, `comentar`, `perguntar_ao_dono`, `criar_subtarefa`, `
 São 12 ferramentas. `comecar_tarefa`, `perguntar_ao_dono` e `devolver_ao_dono` também mostram para você, na tarefa,
 de quem é a vez: "Agente trabalhando", "Aguardando você" ou "Em revisão".
 
+`listar_minhas_tarefas` lê as tarefas atribuídas ao agente e também as em que ele participa sem ser o responsável,
+como as que ele já devolveu. Quando você comenta numa delas, a tarefa aparece no topo da lista, em "O dono falou com
+você": o agente lê e responde, mas só volta a trabalhar numa tarefa devolvida se você pedir. Comentário de outra
+pessoa não chama o agente.
+
 Não existe ferramenta para excluir, mover ou concluir uma tarefa principal.
 
 ## O que ele faz no seu computador e para onde envia dados
