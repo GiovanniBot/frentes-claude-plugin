@@ -95638,6 +95638,10 @@ function resolveFields(fieldValues, customFields) {
   }
   return out;
 }
+function resolveTags(tagIds, tags) {
+  const byId2 = new Map((tags ?? []).map((t) => [t.id, t.name]));
+  return (tagIds ?? []).flatMap((id2) => byId2.has(id2) ? [byId2.get(id2)] : []);
+}
 function formatDates(startDate, dueDate) {
   if (startDate && dueDate) return `de ${startDate} at\xE9 ${dueDate}`;
   if (dueDate) return `entrega ${dueDate}`;
@@ -95654,6 +95658,10 @@ function indent(text, prefix = "    ") {
 }
 
 // src/tiptap.ts
+function imageRefText(node2) {
+  const n = node2.attrs?.n;
+  return `[imagem ${typeof n === "number" || typeof n === "string" ? n : "?"}]`;
+}
 function mentionText(node2, opts = {}) {
   const label = typeof node2.attrs?.label === "string" ? node2.attrs.label.trim() : "";
   const self2 = !!opts.selfId && node2.attrs?.id === opts.selfId;
@@ -95669,6 +95677,10 @@ function inlineToMarkdown(nodes, opts) {
     }
     if (n.type === "mention") {
       out += mentionText(n, opts);
+      continue;
+    }
+    if (n.type === "imageRef") {
+      out += imageRefText(n);
       continue;
     }
     if (n.type !== "text") {
@@ -95723,6 +95735,8 @@ function blockToMarkdown(node2, opts) {
       return "---";
     case "mention":
       return mentionText(node2, opts);
+    case "imageRef":
+      return imageRefText(node2);
     default:
       return node2.content ? blocksToMarkdown(node2.content, opts) : node2.text ?? "";
   }
@@ -95744,6 +95758,7 @@ function inlinePlain(nodes) {
   for (const n of nodes ?? []) {
     if (n.type === "hardBreak") out += " ";
     else if (n.type === "mention") out += mentionText(n);
+    else if (n.type === "imageRef") out += imageRefText(n);
     else if (n.type === "text") out += n.text ?? "";
     else out += inlinePlain(n.content);
   }
@@ -95752,6 +95767,7 @@ function inlinePlain(nodes) {
 function blockPlain(node2) {
   if (node2.type === "paragraph" || node2.type === "heading") return inlinePlain(node2.content);
   if (node2.type === "mention") return mentionText(node2);
+  if (node2.type === "imageRef") return imageRefText(node2);
   if (node2.type === "text") return node2.text ?? "";
   if (node2.type === "codeBlock") return (node2.content ?? []).map((c) => c.text ?? "").join("");
   return (node2.content ?? []).map(blockPlain).join(" ");
@@ -96335,13 +96351,14 @@ async function listProjectTasks(ctx, projectId) {
 async function readTask(ctx, taskId) {
   const task = await getTask(ctx, taskId);
   const lookup = new Lookup(ctx);
-  const [location, assignee, activity, subs, frente, parent] = await Promise.all([
+  const [location, assignee, activity, subs, frente, parent, project] = await Promise.all([
     lookup.location(task),
     lookup.person(task.projectId, task.assigneeId),
     getActivity(ctx, task.id),
     getSubtasks(ctx, task),
     task.projectId && task.frenteId ? lookup.frente(task.projectId, task.frenteId) : null,
-    task.parentTaskId ? getTask(ctx, task.parentTaskId).catch(() => null) : null
+    task.parentTaskId ? getTask(ctx, task.parentTaskId).catch(() => null) : null,
+    task.projectId && task.tagIds?.length ? lookup.project(task.projectId) : null
   ]);
   const out = [`# ${task.name || "(sem nome)"}`, "", `- id: ${task.id}`];
   if (task.parentTaskId) {
@@ -96358,6 +96375,8 @@ async function readTask(ctx, taskId) {
   );
   const fields = resolveFields(task.fieldValues, frente?.customFields);
   if (fields.length) out.push(`- Campos: ${fields.map((f) => `${f.name}: ${f.value}`).join("; ")}`);
+  const tags = resolveTags(task.tagIds, project?.tags);
+  if (tags.length) out.push(`- Tags: ${tags.join(", ")}`);
   out.push("", "## Descri\xE7\xE3o");
   out.push(
     hasDescription(task) ? tiptapToMarkdown(task.description, { selfId: ctx.uid }) : "(sem descri\xE7\xE3o \u2014 pergunte ao dono, com `perguntar_ao_dono`, o que deve ser feito antes de come\xE7ar)"
@@ -96644,7 +96663,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var server = new McpServer({ name: "frentes", version: "0.4.0" });
+var server = new McpServer({ name: "frentes", version: "0.4.1" });
 server.registerTool(
   "minhas_instrucoes",
   {
