@@ -1,0 +1,12 @@
+Copyright (c) 2026 Frentes. Todos os direitos reservados.
+
+É permitido instalar e usar este plugin, sem custo, para conectar o Claude ao
+Frentes. Não é permitido redistribuir, modificar para redistribuição ou vender
+este plugin ou partes dele sem autorização por escrito do autor.
+
+O código de terceiros incluído em server/index.cjs (Model Context Protocol
+SDK, Firebase JavaScript SDK e zod) continua sob as licenças de seus autores.
+
+ESTE SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA
+OU IMPLÍCITA. EM NENHUM CASO O AUTOR SERÁ RESPONSÁVEL POR QUALQUER DANO
+DECORRENTE DO USO DESTE SOFTWARE.

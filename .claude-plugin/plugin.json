@@ -1,0 +1,38 @@
+{
+  "name": "frentes",
+  "displayName": "Frentes",
+  "description": "Liga um agente do Frentes ao Claude: ele lê as tarefas atribuídas a ele, comenta, cria subtarefas e devolve o trabalho ao dono para revisão.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Frentes"
+  },
+  "homepage": "https://frentes-tarefas-7d5a.web.app",
+  "keywords": [
+    "frentes",
+    "tarefas",
+    "projetos",
+    "agentes"
+  ],
+  "userConfig": {
+    "agent_key": {
+      "type": "string",
+      "title": "Chave do agente",
+      "description": "Crie um agente no Frentes (menu da conta, Agentes) e cole aqui a chave que aparece ao criar. Ela começa com frentes-agent:",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "frentes": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/index.cjs"
+      ],
+      "env": {
+        "FRENTES_AGENT_KEY": "${user_config.agent_key}"
+      }
+    }
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": "https://github.com/GiovanniBot/frentes-claude-plugin"
+}

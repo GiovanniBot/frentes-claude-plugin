@@ -1,0 +1,14 @@
+{
+  "name": "frentes",
+  "description": "Plugin oficial do Frentes para o Claude.",
+  "owner": {
+    "name": "Frentes"
+  },
+  "plugins": [
+    {
+      "name": "frentes",
+      "source": "./",
+      "description": "Liga um agente do Frentes ao Claude para ele trabalhar nas tarefas atribuídas a ele."
+    }
+  ]
+}
