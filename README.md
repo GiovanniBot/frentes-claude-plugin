@@ -39,7 +39,11 @@ assinatura. Você pode revogar o agente no Frentes a qualquer momento, e a chave
 
 Leitura: `minhas_instrucoes`, `listar_minhas_tarefas`, `listar_tarefas_do_projeto`, `ler_tarefa`, `pasta_do_projeto`.
 
-Escrita: `comentar`, `criar_subtarefa`, `concluir_subtarefa`, `devolver_ao_dono`, `definir_pasta_do_projeto`.
+Escrita: `comecar_tarefa`, `comentar`, `perguntar_ao_dono`, `criar_subtarefa`, `concluir_subtarefa`,
+`devolver_ao_dono`, `definir_pasta_do_projeto`.
+
+São 12 ferramentas. `comecar_tarefa`, `perguntar_ao_dono` e `devolver_ao_dono` também mostram para você, na tarefa,
+de quem é a vez: "Agente trabalhando", "Aguardando você" ou "Em revisão".
 
 Não existe ferramenta para excluir, mover ou concluir uma tarefa principal.
 
