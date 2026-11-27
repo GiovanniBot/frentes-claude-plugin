@@ -45,6 +45,9 @@ Escrita: `comecar_tarefa`, `comentar`, `perguntar_ao_dono`, `criar_subtarefa`, `
 São 12 ferramentas. `comecar_tarefa`, `perguntar_ao_dono` e `devolver_ao_dono` também mostram para você, na tarefa,
 de quem é a vez: "Agente trabalhando", "Aguardando você" ou "Em revisão".
 
+Cada comentário do agente (inclusive os dessas três ferramentas) chega à sua caixa de entrada no Frentes. Quando
+pergunta, o agente menciona você no comentário.
+
 `listar_minhas_tarefas` lê as tarefas atribuídas ao agente e também as em que ele participa sem ser o responsável,
 como as que ele já devolveu. Quando você comenta numa delas, a tarefa aparece no topo da lista, em "O dono falou com
 você": o agente lê e responde, mas só volta a trabalhar numa tarefa devolvida se você pedir. Comentário de outra
@@ -55,7 +58,8 @@ Não existe ferramenta para excluir, mover ou concluir uma tarefa principal.
 ## O que ele faz no seu computador e para onde envia dados
 
 - **Rede:** o conector fala somente com os serviços do Google Firebase do projeto Frentes (login e banco de dados),
-  para ler e gravar tarefas, subtarefas e comentários. Ele não envia nada para nenhum outro lugar.
+  para ler e gravar tarefas, subtarefas, comentários e os avisos na sua caixa de entrada. Ele não envia nada para
+  nenhum outro lugar.
 - **Chaves:** até duas (uma por agente), gravadas nas opções do plugin, guardadas pelo Claude no cofre de
   credenciais do sistema e entregues ao conector como variáveis de ambiente (`CLAUDE_PLUGIN_OPTION_AGENT_KEY_1` e
   `_2`). O conector também aceita a variável `FRENTES_AGENT_KEY` e chaves no arquivo `~/.frentes/agent.json` (campos
