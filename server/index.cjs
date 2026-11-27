@@ -96935,7 +96935,14 @@ function readSessionRecords(v) {
     if (!r || typeof r !== "object") continue;
     if (r.provider !== "anthropic" && r.provider !== "openai") continue;
     if (typeof r.folder !== "string" || typeof r.script !== "string" || typeof r.openedAt !== "number") continue;
-    out[k] = { provider: r.provider, sessionId: isUuid(r.sessionId) ? r.sessionId : null, folder: r.folder, script: r.script, openedAt: r.openedAt };
+    out[k] = {
+      provider: r.provider,
+      sessionId: isUuid(r.sessionId) ? r.sessionId : null,
+      folder: r.folder,
+      script: r.script,
+      openedAt: r.openedAt,
+      ...typeof r.closedAt === "number" ? { closedAt: r.closedAt } : {}
+    };
   }
   return out;
 }
@@ -96952,8 +96959,17 @@ function samePath(a, b) {
   const norm = (s) => /^[A-Za-z]:[\\/]/.test(s) ? import_node_path2.default.win32.normalize(s).toLowerCase() : import_node_path2.default.posix.normalize(s);
   return norm(a) === norm(b);
 }
-function pruneSessions(sessions, now, isDone, maxAgeMs = 30 * 864e5) {
-  return Object.fromEntries(Object.entries(sessions).filter(([k, r]) => now - r.openedAt < maxAgeMs && !isDone(k)));
+function pruneSessions(sessions, now, maxAgeMs = 30 * 864e5) {
+  return Object.fromEntries(Object.entries(sessions).filter(([, r]) => now - Math.max(r.openedAt, r.closedAt ?? 0) < maxAgeMs));
+}
+function windowsToClose(sessions, fateOf, active) {
+  const out = [];
+  for (const [key, r] of Object.entries(sessions)) {
+    if (r.closedAt !== void 0 || active.has(key)) continue;
+    const fate = fateOf(key);
+    if (fate === "concluida" || fate === "excluida") out.push({ key, script: r.script, why: fate });
+  }
+  return out;
 }
 function claudeProjectDirName(folder) {
   return folder.replace(/[^A-Za-z0-9]/g, "-");
@@ -98120,6 +98136,7 @@ var TICK_MS = 15e3;
 var BEAT_MS = 2 * 6e4;
 var REFRESH_MS = 5 * 6e4;
 var UPDATE_CHECK_MS = 3 * 6e4;
+var CLOSE_CHECK_MS = 3 * 6e4;
 function heartbeat(now, host, version7, issue2, stopped = null) {
   return { at: now, host: host.slice(0, 100), version: version7, issue: issue2, stopped };
 }
@@ -98320,6 +98337,7 @@ var Plantao = class {
   lastStallCheck = 0;
   windowWatch = /* @__PURE__ */ new Map();
   stallWarned = /* @__PURE__ */ new Set();
+  lastCloseCheck = 0;
   terminal = null;
   timers = [];
   launching = 0;
@@ -98477,7 +98495,7 @@ var Plantao = class {
     for (const { item: item2, why } of res.released) await this.onRelease(item2, why);
     const pruned = pruneHandled(res.state, pending, now);
     changed ||= Object.keys(pruned.handled).length !== Object.keys(res.state.handled).length;
-    const sessions = pruneSessions(this.state.sessions, now, (key) => this.taskDone(key));
+    const sessions = pruneSessions(this.state.sessions, now);
     changed ||= Object.keys(sessions).length !== Object.keys(this.state.sessions).length;
     this.state = { ...this.state, queue: pruned, sessions };
     if (changed) await this.saveState();
@@ -98485,16 +98503,74 @@ var Plantao = class {
     if (res.open.length) await this.saveState();
     this.status.waitingWindows = await this.countWaitingWindows();
     await this.checkStalls(now);
+    await this.closeFinishedWindows(now);
     this.status.queue = [
       ...Object.values(this.state.queue.active).map((s) => ({ ...this.queueRow(s.item), state: "aberta", since: s.openedAt })),
       ...res.waiting.map((i) => ({ ...this.queueRow(i), state: "esperando", since: i.eventAt }))
     ];
     this.writeStatusSoon();
   }
-  /** A tarefa de `<agentId>/<taskId>` está concluída? (só sabe das tarefas dos agentes atendidos) */
-  taskDone(key) {
-    const [aid, tid] = key.split("/");
-    return this.watches.get(aid)?.task(tid)?.completed === true;
+  /**
+   * Fecha as janelas das tarefas concluídas ou excluídas (passo lento, a cada
+   * `CLOSE_CHECK_MS`). O plantão sabe pela escuta das tarefas do agente (inclui
+   * as em que ele participa: depois de devolvida, a tarefa fica com o dono e o
+   * agente continua colaborador); tarefa que sumiu da escuta é lida uma vez,
+   * só se a janela dela ainda está aberta. Leitura que falha conta como "não sei".
+   */
+  async closeFinishedWindows(now) {
+    if (now - this.lastCloseCheck < CLOSE_CHECK_MS) return;
+    this.lastCloseCheck = now;
+    const open2 = Object.entries(this.state.sessions).filter(([, r]) => r.closedAt === void 0);
+    if (!open2.length) return;
+    const active = /* @__PURE__ */ new Set([...Object.values(this.state.queue.active).map((s) => taskKey(s.item)), ...this.calls.keys()]);
+    const fates = /* @__PURE__ */ new Map();
+    let rows;
+    for (const [key, rec] of open2) {
+      if (active.has(key)) continue;
+      const [aid, tid] = key.split("/");
+      const w = this.watches.get(aid);
+      if (!w || !w.ready) {
+        fates.set(key, "nao_sei");
+        continue;
+      }
+      const t = w.task(tid);
+      if (t) {
+        fates.set(key, t.completed ? "concluida" : "aberta");
+        continue;
+      }
+      if (rows === void 0) rows = await this.listSessionRows();
+      if (!rows || !sessionProcesses(rows, rec.script, process.pid).length) {
+        fates.set(key, "nao_sei");
+        continue;
+      }
+      fates.set(key, await this.readFate(w, tid));
+    }
+    for (const c of windowsToClose(this.state.sessions, (k) => fates.get(k) ?? "nao_sei", active)) {
+      const [aid, tid] = c.key.split("/");
+      const name5 = this.watches.get(aid)?.agent.name ?? aid;
+      const closed = await this.killWindow(c.script);
+      const files = watchFiles(this.r.paths, aid, tid);
+      await (0, import_promises5.rm)(files.presence, { force: true }).catch(() => {
+      });
+      await (0, import_promises5.rm)(signalFile(this.r.paths, aid, tid), { force: true }).catch(() => {
+      });
+      const rec = this.state.sessions[c.key];
+      if (rec) this.state.sessions = { ...this.state.sessions, [c.key]: { ...rec, closedAt: Date.now() } };
+      const done = c.why === "concluida" ? "o dono concluiu a tarefa" : "a tarefa foi exclu\xEDda";
+      if (closed === null) await this.r.log(`${name5} \xB7 tarefa ${tid}: ${done}, mas n\xE3o consegui fechar a janela dela (n\xE3o consegui listar os processos).`);
+      else await this.r.log(`${name5} \xB7 tarefa ${tid}: ${done}; ${closed ? "fechei a janela dela" : "a janela dela j\xE1 estava fechada"}.`);
+    }
+    await this.saveState();
+  }
+  /** Lê a tarefa uma vez: concluída, aberta, excluída (não existe), ou "não sei" (erro, sem permissão). */
+  async readFate(w, taskId) {
+    try {
+      const s = await getDoc(doc(w.ctx.db, "tasks", taskId));
+      if (!s.exists()) return "excluida";
+      return s.data().completed === true ? "concluida" : "aberta";
+    } catch {
+      return "nao_sei";
+    }
   }
   /** Confere o login do programa (com cache) e avisa no diário, uma vez, o login por chave de API (DP-009). */
   async checkLogin(provider, program, now) {
@@ -98667,29 +98743,39 @@ var Plantao = class {
   /** Fecha a janela que rodava o roteiro `script` (só as que o próprio plantão abriu). Falha só vai ao diário. */
   async closeWindow(script, agentName, taskId) {
     try {
-      const win = this.r.platform === "win32";
-      const rows = await this.listSessionRows();
-      if (!rows) throw new Error("n\xE3o consegui listar os processos");
-      const found = sessionProcesses(rows, script, process.pid);
-      if (!found.length) return;
-      const ownGroup = rows.find((x) => x.pid === process.pid)?.pgid;
-      let closed = 0;
-      for (const p of found) {
-        if (win) closed += await killTree(p.pid) ? 1 : 0;
-        else {
-          try {
-            if (p.pgid && p.pgid !== ownGroup) process.kill(-p.pgid, "SIGTERM");
-            else process.kill(p.pid, "SIGTERM");
-            closed++;
-          } catch {
-          }
-        }
-      }
+      const closed = await this.killWindow(script);
+      if (closed === null) throw new Error("n\xE3o consegui listar os processos");
+      if (closed < 0) return;
       const what = closed ? "fechei a janela anterior desta tarefa" : "n\xE3o consegui fechar a janela anterior desta tarefa";
       await this.r.log(`${agentName} \xB7 tarefa ${taskId}: ${what} (${script}).`);
     } catch (e) {
       await this.r.log(`${agentName} \xB7 tarefa ${taskId}: n\xE3o consegui fechar a janela anterior desta tarefa (${e.message}).`);
     }
+  }
+  /**
+   * Encerra os processos da janela que roda o roteiro `script`. Devolve quantos
+   * fechou, -1 se a janela já não existia, null se não deu para listar os processos.
+   */
+  async killWindow(script) {
+    const win = this.r.platform === "win32";
+    const rows = await this.listSessionRows();
+    if (!rows) return null;
+    const found = sessionProcesses(rows, script, process.pid);
+    if (!found.length) return -1;
+    const ownGroup = rows.find((x) => x.pid === process.pid)?.pgid;
+    let closed = 0;
+    for (const p of found) {
+      if (win) closed += await killTree(p.pid) ? 1 : 0;
+      else {
+        try {
+          if (p.pgid && p.pgid !== ownGroup) process.kill(-p.pgid, "SIGTERM");
+          else process.kill(p.pid, "SIGTERM");
+          closed++;
+        } catch {
+        }
+      }
+    }
+    return closed;
   }
   /**
    * Uma janela por tarefa: se a janela desta tarefa ainda está aberta esperando
@@ -99351,7 +99437,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.3";
+var VERSION = "0.6.4";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
