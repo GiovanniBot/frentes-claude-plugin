@@ -96896,13 +96896,16 @@ async function commitNotifyingOwner(ctx, task, notice, what, write) {
     }
   }
 }
-async function commentWithState(ctx, task, body, status, kind, what) {
+function commentActivityDoc(authorId, body, createdAt, mark = {}) {
+  return { type: "comment", authorId, body, createdAt, ...mark.ask ? { ask: mark.ask } : {} };
+}
+async function commentWithState(ctx, task, body, status, kind, what, mark = {}) {
   const now = Date.now();
   const agentState = { agentId: ctx.uid, status, at: now };
   await commitNotifyingOwner(ctx, task, { kind, body, createdAt: now }, what, (batch, notify) => {
     const collaboratorIds = notify ? withCollaborators(task, ctx.uid, ctx.agent.ownerId) : withCollaborators(task, ctx.uid);
     batch.update(doc(tasksCol(ctx), task.id), { ...collaboratorIds ? { collaboratorIds } : {}, agentState, updatedAt: now });
-    batch.set(doc(activityCol(ctx, task.id)), { type: "comment", authorId: ctx.uid, body, createdAt: now });
+    batch.set(doc(activityCol(ctx, task.id)), commentActivityDoc(ctx.uid, body, now, mark));
   });
   return now;
 }
@@ -96944,10 +96947,10 @@ async function startTask(ctx, taskId, where3) {
   );
   return `Tarefa [${task.id}] ${task.name} marcada como "Agente trabalhando", com o registro de onde voc\xEA est\xE1 trabalhando. ${autonomyLine(task, ctx.agent)}`;
 }
-async function waitForOwner(ctx, task, markdown, what) {
+async function waitForOwner(ctx, task, markdown, what, mark = {}) {
   const ownerName = await ownerMemberName(ctx, task);
   const body = ownerName ? withLeadingMention(markdownToTiptap(markdown), ctx.agent.ownerId, ownerName) : markdownToTiptap(markdown);
-  return commentWithState(ctx, task, body, "waiting", "agent_waiting", what);
+  return commentWithState(ctx, task, body, "waiting", "agent_waiting", what, mark);
 }
 async function askOwner(ctx, taskId, question) {
   if (!question.trim()) throw new ToolError("A pergunta est\xE1 vazia.");
@@ -97523,14 +97526,58 @@ function inputSummary(input2) {
   }
   return parts.length ? `, com ${parts.join("; ")}` : "";
 }
+function joinNames(names) {
+  return names.length <= 1 ? names[0] ?? "" : `${names.slice(0, -1).join(", ")} e ${names[names.length - 1]}`;
+}
+function patchFiles(patch) {
+  const out = [];
+  for (const line of String(patch ?? "").split(/\r?\n/)) {
+    const m = /^\*\*\* (Add File|Update File|Delete File|Move to): (.+)$/.exec(line);
+    if (!m) continue;
+    const path12 = m[2].trim();
+    if (!path12) continue;
+    if (m[1] === "Move to") {
+      const last = out[out.length - 1];
+      if (last && last.action === "update") last.path = path12;
+      else out.push({ path: path12, action: "update" });
+      continue;
+    }
+    const action = m[1] === "Add File" ? "add" : m[1] === "Delete File" ? "delete" : "update";
+    if (!out.some((f) => f.path === path12)) out.push({ path: path12, action });
+  }
+  return out;
+}
+var PATCH_VERB = { add: "criar", update: "alterar", delete: "apagar" };
+var PATCH_NAMES_MAX = 5;
 function permissionWhat(p) {
   const { tool, input: input2 } = p;
   const where3 = (v) => lit(str(v) ?? str(p.cwd) ?? "a pasta de trabalho", 300);
   switch (tool) {
     case "Bash": {
       const desc = str(input2.description)?.trim().replace(/[\s.;:!]+$/, "");
+      const net = desc && /^network-access\s+/.exec(desc);
+      if (desc && net) {
+        const target = desc.slice(net[0].length).trim();
+        return `acessar a internet${target ? ` (${lit(target, 200)})` : ""} para rodar este comando: ${code(input2.command, 300)}`;
+      }
       const host = cleanText(p.host, 60);
       return `rodar este comando ${host ? `no computador ${lit(host, 60)}` : "no seu computador"}: ${code(input2.command, 300)}${desc ? `, para ${lit(desc, 200)}` : ""}`;
+    }
+    case "apply_patch": {
+      const files = patchFiles(input2.command);
+      if (!files.length) return `alterar arquivos em ${where3(null)}`;
+      if (files.length === 1) return `${PATCH_VERB[files[0].action]} o arquivo ${lit(files[0].path, 300)}`;
+      const names = files.slice(0, PATCH_NAMES_MAX).map((f) => lit(f.path, 120));
+      const more = files.length - names.length;
+      return `alterar ${files.length} arquivos: ${more > 0 ? `${names.join(", ")} e mais ${more}` : joinNames(names)}`;
+    }
+    case "write_stdin": {
+      const host = cleanText(p.host, 60);
+      return `digitar num programa que j\xE1 est\xE1 rodando ${host ? `no computador ${lit(host, 60)}` : "no seu computador"}`;
+    }
+    case "request_permissions": {
+      const reason = str(input2.reason)?.trim().replace(/[\s.;:!]+$/, "");
+      return `ter mais acesso no computador${reason ? `, para ${lit(reason, 200)}` : ""}`;
     }
     case "Read":
       return `ler arquivos em ${where3(input2.file_path)}`;
@@ -98374,6 +98421,7 @@ function withoutAllowAll(s, key) {
   else delete permissions[key];
   return { ...s, permissions };
 }
+var PERMISSION_MARK = { ask: "permission" };
 var HOOK_TIMEOUT_MS = 864e5;
 var REPLY_WAIT_MS = HOOK_TIMEOUT_MS - 12e4;
 function parsePermissionInput(stdin) {
@@ -98393,10 +98441,15 @@ async function pedirPermissao(d) {
   const key = `${s.agentId}/${s.taskId}`;
   const who = `tarefa ${s.taskId}`;
   let askedAt = null;
+  const warnIfCodex = async () => {
+    if (d.program !== "codex") return;
+    await d.warnWindow().catch((e) => d.log(`${who}: n\xE3o consegui avisar na tarefa que o pedido ficou na janela (${e.message}).`));
+  };
   try {
     const req = parsePermissionInput(await d.stdin().catch(() => ""));
     if (!req) {
       await d.log(`${who}: pedido de permiss\xE3o sem entrada leg\xEDvel; deixei o pedido na janela.`);
+      await warnIfCodex();
       return 0;
     }
     const state = await readState(d.paths.state);
@@ -98406,7 +98459,7 @@ async function pedirPermissao(d) {
       return 0;
     }
     const filePath = typeof req.input.file_path === "string" ? req.input.file_path : null;
-    const fileExists2 = req.tool === "Write" && filePath ? await d.fileExists(filePath).catch(() => void 0) : void 0;
+    const fileExists2 = d.program === "claude" && req.tool === "Write" && filePath ? await d.fileExists(filePath).catch(() => void 0) : void 0;
     const what = { tool: req.tool, input: req.input, host: d.host, cwd: req.cwd, fileExists: fileExists2 };
     const task = await d.openTask(s.agentId, s.taskId);
     const name5 = `${task.agentName} \xB7 ${who}`;
@@ -98434,18 +98487,28 @@ async function pedirPermissao(d) {
   } catch (e) {
     if (askedAt !== null) {
       const at = askedAt;
+      const codex = d.program === "codex";
       await updateState(d.paths.state, (st) => {
+        let next = st;
         const cur = st.permissions[key];
-        if (cur?.pending?.askedAt !== at) return st;
-        const { pending: _gone, ...rest } = cur;
-        const permissions = { ...st.permissions };
-        if (Object.keys(rest).length) permissions[key] = rest;
-        else delete permissions[key];
-        return { ...st, permissions };
+        if (cur?.pending?.askedAt === at) {
+          const { pending: _gone, ...rest } = cur;
+          const permissions = { ...st.permissions };
+          if (Object.keys(rest).length) permissions[key] = rest;
+          else delete permissions[key];
+          next = { ...next, permissions };
+        }
+        if (codex && st.waits[key] === at) {
+          const waits = { ...st.waits };
+          delete waits[key];
+          next = { ...next, waits };
+        }
+        return next;
       }).catch(() => {
       });
     }
     await d.log(`${who}: pedido de permiss\xE3o sem resposta pela tarefa (${e.message}); deixei o pedido na janela.`);
+    await warnIfCodex();
   }
   return 0;
 }
@@ -98498,14 +98561,17 @@ async function realOpenTask(agentId, taskId) {
   if (task.completed || task.assigneeId !== ctx.uid) throw new Error("a tarefa n\xE3o est\xE1 com o agente");
   return {
     agentName: ctx.agent.name,
-    ask: (markdown) => waitForOwner(ctx, task, markdown, "pedir permiss\xE3o ao dono"),
+    ask: (markdown) => waitForOwner(ctx, task, markdown, "pedir permiss\xE3o ao dono", PERMISSION_MARK),
     waitReply: (after, ms) => waitOwnerReply(ctx, taskId, after, ms),
     resume: (askedAt) => resumeFromWait(ctx, taskId, askedAt)
   };
 }
-function realPermissionDeps(home = (0, import_node_os4.homedir)()) {
+function realPermissionDeps(home = (0, import_node_os4.homedir)(), program = "claude") {
   const paths = frentesPaths(home);
   return {
+    program,
+    warnWindow: () => avisarEspera([], process.env, home).then(() => {
+    }),
     env: process.env,
     paths,
     host: (0, import_node_os4.hostname)(),
@@ -100203,7 +100269,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.9";
+var VERSION = "0.6.10";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
@@ -100494,7 +100560,8 @@ if (command === "conectar") {
     () => process.exit(0)
   );
 } else if (command === "pedir-permissao") {
-  void pedirPermissao(realPermissionDeps((0, import_node_os7.homedir)())).then(
+  const program = process.argv.slice(3).includes("--codex") ? "codex" : "claude";
+  void pedirPermissao(realPermissionDeps((0, import_node_os7.homedir)(), program)).then(
     (code18) => process.exit(code18),
     () => process.exit(0)
   );

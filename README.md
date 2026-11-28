@@ -71,14 +71,16 @@ Editar); agentes novos já vêm com ela ligada. Uma janela por projeto do Frente
 projetos diferentes andam ao mesmo tempo. A janela fica aberta quando o agente termina: quem fecha é você.
 
 **Permissões:** valem as que você já configurou no Claude Code e no Codex. O plantão não passa nenhuma opção de
-permissão, sandbox ou aprovação aos programas. No Claude Code, quando o programa vai pedir uma permissão, o agente
+permissão, sandbox ou aprovação aos programas. Quando o programa vai pedir uma permissão, o agente
 pergunta na própria tarefa ("Aguardando você"), em linguagem simples, e você responde no comentário de qualquer
 lugar: "sim" libera aquele pedido, "sim para tudo" libera os próximos até o agente devolver a tarefa, "não" recusa (o
 texto que vier junto vai para o agente como orientação); o que não for claramente um sim conta como não. Só vale a
 sua resposta, como dono do agente. Se a pergunta não puder ser feita pela tarefa, a janela espera você e o agente
 avisa na tarefa que a confirmação só dá para responder lá. Nada é gravado nas configurações de permissão do Claude
-Code. No Codex, por enquanto, o gancho `PermissionRequest` só avisa (o Codex só o roda depois que você revisa e
-confia nos ganchos do plugin).
+Code nem do Codex. O Codex usa o mesmo caminho, com duas diferenças: enquanto o agente espera a sua resposta na
+tarefa, a janela do Codex não mostra o pedido; ela só mostra se a pergunta pela tarefa não der certo, e então o
+agente avisa na tarefa que agora é preciso responder lá. E o Codex só roda os ganchos do plugin depois que você os
+revisa e confia neles (em `/hooks`), de novo a cada versão nova do plugin; até lá, o pedido aparece só na janela.
 
 **Ligar:** o Frentes mostra o comando em Agentes → "Como ligar". Antes, abra ao menos uma vez uma conversa do
 Claude Code ou do Codex com o plugin 0.6.0 ou mais novo: é quando a cópia do programa do plantão é criada em
