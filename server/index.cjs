@@ -56588,7 +56588,7 @@ var StdioServerTransport = class {
 };
 
 // src/index.ts
-var import_node_os7 = require("node:os");
+var import_node_os8 = require("node:os");
 
 // src/config.ts
 var import_promises = require("node:fs/promises");
@@ -97080,7 +97080,7 @@ async function returnToOwner(ctx, taskId, summary) {
 var import_node_child_process3 = require("node:child_process");
 var import_node_fs2 = require("node:fs");
 var import_promises8 = require("node:fs/promises");
-var import_node_os6 = require("node:os");
+var import_node_os7 = require("node:os");
 
 // src/plantao/files.ts
 var import_promises3 = require("node:fs/promises");
@@ -97371,6 +97371,25 @@ async function runningPlantao(status, probe, selfPid) {
   const cmd = await probe.commandLine(status.pid).catch(() => null);
   return cmd === null ? true : isPlantaoCommandLine(cmd);
 }
+function readBlocked(v) {
+  if (!Array.isArray(v)) return void 0;
+  const out = [];
+  for (const raw of v) {
+    if (!raw || typeof raw !== "object") continue;
+    const r = raw;
+    if (typeof r.tool !== "string" || typeof r.sig !== "string" || num(r.deniedAt) === void 0) continue;
+    out.push({
+      tool: r.tool,
+      sig: r.sig,
+      what: typeof r.what === "string" ? r.what : "",
+      reason: typeof r.reason === "string" ? r.reason : "",
+      deniedAt: num(r.deniedAt),
+      ...num(r.usedAt) !== void 0 ? { usedAt: num(r.usedAt) } : {},
+      ...num(r.allowedAt) !== void 0 ? { allowedAt: num(r.allowedAt) } : {}
+    });
+  }
+  return out.length ? out : void 0;
+}
 var num = (v) => typeof v === "number" && Number.isFinite(v) ? v : void 0;
 function readPermissionMarks(v) {
   if (!v || typeof v !== "object" || Array.isArray(v)) return {};
@@ -97383,6 +97402,8 @@ function readPermissionMarks(v) {
     if (p && typeof p === "object" && num(p.askedAt) !== void 0 && num(p.pid) !== void 0) mark.pending = { askedAt: num(p.askedAt), pid: num(p.pid) };
     if (num(r.allSince) !== void 0) mark.allSince = num(r.allSince);
     if (num(r.answeredAt) !== void 0) mark.answeredAt = num(r.answeredAt);
+    const blocked = readBlocked(r.blocked);
+    if (blocked) mark.blocked = blocked;
     if (Object.keys(mark).length) out[k] = mark;
   }
   return out;
@@ -97457,10 +97478,10 @@ function frentesPaths(home, platform = process.platform) {
 
 // src/plantao/run.ts
 var import_node_child_process2 = require("node:child_process");
-var import_node_crypto2 = require("node:crypto");
+var import_node_crypto3 = require("node:crypto");
 var import_node_fs = require("node:fs");
 var import_promises7 = require("node:fs/promises");
-var import_node_os5 = require("node:os");
+var import_node_os6 = require("node:os");
 var import_node_path10 = __toESM(require("node:path"), 1);
 var import_node_readline = require("node:readline");
 
@@ -97612,12 +97633,19 @@ function permissionWhat(p) {
   }
   return mcpLabel(tool) ?? `usar a ferramenta ${lit(tool.replace(/[_-]+/g, " "), 60)}${inputSummary(input2)}`;
 }
+function blockedText(reason, command2) {
+  const r = reason.toLowerCase();
+  const why = r.includes("irreversible") ? " porque achou que ela pode apagar algo sem volta" : r.includes("destructive") || r.includes("unwanted") ? " porque achou que ela pode mudar ou apagar algo de um jeito dif\xEDcil de desfazer" : "";
+  const effect = /\b(deploy|publish|release)\b/i.test(command2) ? " Pelo comando, isso deve publicar algo na internet (por exemplo, colocar o site no ar)." : /\bgit\s+push\b/i.test(command2) ? " Pelo comando, isso envia as mudan\xE7as para o reposit\xF3rio na internet." : "";
+  return `O Claude Code, o programa em que eu rodo, barrou esta a\xE7\xE3o sozinho por seguran\xE7a${why}.${effect} Se voc\xEA permitir, eu fa\xE7o exatamente isso agora, uma vez.`;
+}
 function permissionQuestion(p) {
   return [
     "Preciso da sua permiss\xE3o para continuar.",
     "",
     `Quero ${permissionWhat(p)}.`,
     "",
+    ...p.blocked ? [blockedText(p.blocked.reason, typeof p.input.command === "string" ? p.input.command : ""), ""] : [],
     "Responda **sim** para permitir, **sim para tudo** para eu n\xE3o perguntar de novo nesta tarefa, ou **n\xE3o** para recusar (se quiser, diga o que devo fazer no lugar)."
   ].join("\n");
 }
@@ -97906,6 +97934,10 @@ var ProgramCache = class {
 
 // src/plantao/permission.ts
 var import_promises5 = require("node:fs/promises");
+var import_node_os5 = require("node:os");
+
+// src/plantao/blocked.ts
+var import_node_crypto = require("node:crypto");
 var import_node_os4 = require("node:os");
 
 // src/plantao/vigia.ts
@@ -98383,6 +98415,148 @@ function receiptState(t, waitMs = RECEIPT_WAIT_MS) {
   return t.elapsedMs >= waitMs ? "plano_b" : "esperar";
 }
 
+// src/plantao/blocked.ts
+var BLOCK_VALID_MS = 10 * 6e4;
+function stable(v) {
+  if (Array.isArray(v)) return `[${v.map(stable).join(",")}]`;
+  if (v && typeof v === "object") {
+    const o = v;
+    return `{${Object.keys(o).filter((k) => o[k] !== void 0).sort().map((k) => `${JSON.stringify(k)}:${stable(o[k])}`).join(",")}}`;
+  }
+  return JSON.stringify(v) ?? "null";
+}
+function actionSignature(tool, input2) {
+  const core = tool === "Bash" ? { command: typeof input2.command === "string" ? input2.command.trim() : input2.command } : { ...input2, description: void 0 };
+  return (0, import_node_crypto.createHash)("sha256").update(`${tool}
+${stable(core)}`).digest("hex").slice(0, 32);
+}
+function noVerdict(reason) {
+  return /^Auto mode could not evaluate this action/i.test(reason.trim()) || /Classifier unavailable/i.test(reason);
+}
+var lastTouch = (b) => Math.max(b.deniedAt, b.usedAt ?? 0, b.allowedAt ?? 0);
+function pruneBlocked(list, now) {
+  return (list ?? []).filter((b) => now - lastTouch(b) < BLOCK_VALID_MS);
+}
+function decideDenied(existing, now) {
+  if (!existing || now - lastTouch(existing) >= BLOCK_VALID_MS) return "retry";
+  return "desistir";
+}
+function withDenial(list, b, now) {
+  return [...pruneBlocked(list, now).filter((x) => !(x.tool === b.tool && x.sig === b.sig)), b];
+}
+function preToolAsk(list, tool, sig, now) {
+  return (list ?? []).findIndex((b) => b.tool === tool && b.sig === sig && b.usedAt === void 0 && now - b.deniedAt < BLOCK_VALID_MS);
+}
+function blockedRequest(list, tool, sig, now) {
+  return (list ?? []).find((b) => b.tool === tool && b.sig === sig && b.usedAt !== void 0 && b.allowedAt === void 0 && now - b.usedAt < BLOCK_VALID_MS);
+}
+function updateBlocked(s, key, fn) {
+  const cur = s.permissions[key] ?? {};
+  const list = fn(cur.blocked);
+  const { blocked: _old, ...rest } = cur;
+  const mark = list.length ? { ...rest, blocked: list } : rest;
+  const permissions = { ...s.permissions };
+  if (Object.keys(mark).length) permissions[key] = mark;
+  else delete permissions[key];
+  return { ...s, permissions };
+}
+function retryJson() {
+  return JSON.stringify({ hookSpecificOutput: { hookEventName: "PermissionDenied", retry: true } });
+}
+var ASK_REASON = "O Claude Code barrou esta a\xE7\xE3o por seguran\xE7a; o agente est\xE1 perguntando ao dono pela tarefa do Frentes.";
+function askJson() {
+  return JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "ask", permissionDecisionReason: ASK_REASON } });
+}
+function whatOf(tool, input2) {
+  const v = input2.command ?? input2.file_path ?? input2.url ?? input2.path;
+  return oneLine(typeof v === "string" ? `${tool}: ${v}` : tool, 300);
+}
+function readReason(stdin) {
+  try {
+    const r = JSON.parse(stdin).reason;
+    return typeof r === "string" ? oneLine(r, 300) : "";
+  } catch {
+    return "";
+  }
+}
+async function permissaoNegada(d) {
+  const s = autoSession(d.env);
+  if (!s) return 0;
+  const key = `${s.agentId}/${s.taskId}`;
+  try {
+    const raw = await d.stdin().catch(() => "");
+    const req = parsePermissionInput(raw);
+    if (!req) return 0;
+    const reason = readReason(raw);
+    const what = whatOf(req.tool, req.input);
+    if (noVerdict(reason)) {
+      await d.log(`tarefa ${s.taskId}: o Claude Code barrou "${what}" sem veredito (${reason}); n\xE3o d\xE1 para perguntar ao dono por esta a\xE7\xE3o.`);
+      return 0;
+    }
+    const now = d.now();
+    const sig = actionSignature(req.tool, req.input);
+    const state = await readState(d.paths.state);
+    const existing = (state.permissions[key]?.blocked ?? []).find((b) => b.tool === req.tool && b.sig === sig);
+    if (decideDenied(existing, now) === "desistir") {
+      await updateState(d.paths.state, (st) => updateBlocked(st, key, (l) => pruneBlocked(l, now).filter((b) => !(b.tool === req.tool && b.sig === sig))));
+      await d.log(`tarefa ${s.taskId}: o Claude Code barrou de novo "${what}" (${reason || "sem motivo"}); n\xE3o pedi outra tentativa, para n\xE3o entrar em la\xE7o.`);
+      return 0;
+    }
+    const entry = { tool: req.tool, sig, what, reason, deniedAt: now };
+    await updateState(d.paths.state, (st) => updateBlocked(st, key, (l) => withDenial(l, entry, now)));
+    await d.log(`tarefa ${s.taskId}: o Claude Code barrou "${what}" (${reason || "sem motivo"}); pedi ao agente para tentar de novo, e a nova tentativa vira pergunta ao dono.`);
+    await d.stdout(retryJson());
+  } catch (e) {
+    await d.log(`tarefa ${s.taskId}: falha ao anotar a a\xE7\xE3o barrada pelo Claude Code (${e.message}).`).catch(() => {
+    });
+  }
+  return 0;
+}
+async function antesDaFerramenta(d) {
+  const s = autoSession(d.env);
+  if (!s) return 0;
+  const key = `${s.agentId}/${s.taskId}`;
+  try {
+    const state = await readState(d.paths.state);
+    const list = state.permissions[key]?.blocked;
+    if (!list?.length) return 0;
+    const req = parsePermissionInput(await d.stdin().catch(() => ""));
+    if (!req) return 0;
+    const now = d.now();
+    const sig = actionSignature(req.tool, req.input);
+    if (preToolAsk(list, req.tool, sig, now) < 0) return 0;
+    let marked = false;
+    await updateState(
+      d.paths.state,
+      (st) => updateBlocked(st, key, (l) => {
+        const cur = pruneBlocked(l, now);
+        const i = preToolAsk(cur, req.tool, sig, now);
+        if (i < 0) return cur;
+        marked = true;
+        return cur.map((b, j) => j === i ? { ...b, usedAt: now } : b);
+      })
+    );
+    if (!marked) return 0;
+    await d.log(`tarefa ${s.taskId}: nova tentativa de "${whatOf(req.tool, req.input)}", barrada antes pelo Claude Code; virou pedido de permiss\xE3o para perguntar ao dono.`);
+    await d.stdout(askJson());
+  } catch (e) {
+    await d.log(`tarefa ${s.taskId}: falha ao conferir a a\xE7\xE3o antes da ferramenta (${e.message}).`).catch(() => {
+    });
+  }
+  return 0;
+}
+function realBlockedDeps(home = (0, import_node_os4.homedir)()) {
+  const paths = frentesPaths(home);
+  return {
+    env: process.env,
+    paths,
+    now: Date.now,
+    stdin: () => readHookStdin(),
+    stdout: (text) => new Promise((r) => process.stdout.write(text + "\n", () => r())),
+    log: createLog(paths.log)
+  };
+}
+
 // src/plantao/permission.ts
 var YES = /* @__PURE__ */ new Set(["sim", "s", "pode", "ok", "autorizo", "permito", "libero"]);
 var NO = /* @__PURE__ */ new Set(["nao", "n", "negado", "recuso"]);
@@ -98464,14 +98638,22 @@ async function pedirPermissao(d) {
       return 0;
     }
     const state = await readState(d.paths.state);
+    const sig = actionSignature(req.tool, req.input);
+    const blocked = d.program === "claude" ? blockedRequest(state.permissions[key]?.blocked, req.tool, sig, Date.now()) : void 0;
+    const markAllowed = (at2) => updateState(d.paths.state, (st) => updateBlocked(st, key, (l) => (l ?? []).map((b) => b.tool === req.tool && b.sig === sig ? { ...b, allowedAt: at2 } : b)));
+    const dropBlocked = () => updateState(d.paths.state, (st) => updateBlocked(st, key, (l) => (l ?? []).filter((b) => !(b.tool === req.tool && b.sig === sig))));
     if (allowAllActive(state.permissions[key], state.sessions[key]?.openedAt)) {
-      await d.log(`${who}: pedido de permiss\xE3o liberado pelo "sim para tudo" do dono.`);
+      if (blocked) {
+        await markAllowed(Date.now()).catch(() => {
+        });
+        await d.log(`${who}: a a\xE7\xE3o "${blocked.what}", que o Claude Code barrou por seguran\xE7a, foi liberada pelo "sim para tudo" do dono.`);
+      } else await d.log(`${who}: pedido de permiss\xE3o liberado pelo "sim para tudo" do dono.`);
       await d.stdout(decisionJson({ kind: "all" }));
       return 0;
     }
     const filePath = typeof req.input.file_path === "string" ? req.input.file_path : null;
     const fileExists2 = d.program === "claude" && req.tool === "Write" && filePath ? await d.fileExists(filePath).catch(() => void 0) : void 0;
-    const what = { tool: req.tool, input: req.input, host: d.host, cwd: req.cwd, fileExists: fileExists2 };
+    const what = { tool: req.tool, input: req.input, host: d.host, cwd: req.cwd, fileExists: fileExists2, ...blocked ? { blocked: { reason: blocked.reason } } : {} };
     const task = await d.openTask(s.agentId, s.taskId);
     const name5 = `${task.agentName} \xB7 ${who}`;
     askedAt = await task.ask(permissionQuestion(what));
@@ -98481,7 +98663,7 @@ async function pedirPermissao(d) {
       waits: { ...st.waits, [key]: at },
       permissions: { ...st.permissions, [key]: { ...st.permissions[key], pending: { askedAt: at, pid: d.pid } } }
     }));
-    await d.log(`${name5}: pedi permiss\xE3o ao dono na tarefa para ${oneLine(permissionWhat(what), 200)}.`);
+    await d.log(`${name5}: pedi permiss\xE3o ao dono na tarefa para ${oneLine(permissionWhat(what), 200)}${blocked ? " (a\xE7\xE3o que o Claude Code barrou por seguran\xE7a)" : ""}.`);
     const reply = await task.waitReply(at, d.replyWaitMs ?? REPLY_WAIT_MS);
     if (!reply) throw new Error("o dono n\xE3o respondeu a tempo");
     const answer = parseAnswer(reply.text);
@@ -98493,7 +98675,9 @@ async function pedirPermissao(d) {
       const mark = { ...rest, answeredAt: reply.at, ...answer.kind === "all" ? { allSince: reply.at } : {} };
       return { ...st, waits, permissions: { ...st.permissions, [key]: mark } };
     });
-    await d.log(`${name5}: o dono respondeu "${oneLine(reply.text, 120)}"; ${DECISION_TEXT[answer.kind]}.`);
+    if (blocked) await (answer.kind === "no" ? dropBlocked() : markAllowed(reply.at)).catch(() => {
+    });
+    await d.log(`${name5}: o dono respondeu "${oneLine(reply.text, 120)}"; ${DECISION_TEXT[answer.kind]}${blocked ? " (a\xE7\xE3o que o Claude Code tinha barrado por seguran\xE7a)" : ""}.`);
     await d.stdout(decisionJson(answer));
   } catch (e) {
     if (askedAt !== null) {
@@ -98577,7 +98761,7 @@ async function realOpenTask(agentId, taskId) {
     resume: (askedAt) => resumeFromWait(ctx, taskId, askedAt)
   };
 }
-function realPermissionDeps(home = (0, import_node_os4.homedir)(), program = "claude") {
+function realPermissionDeps(home = (0, import_node_os5.homedir)(), program = "claude") {
   const paths = frentesPaths(home);
   return {
     program,
@@ -98585,7 +98769,7 @@ function realPermissionDeps(home = (0, import_node_os4.homedir)(), program = "cl
     }),
     env: process.env,
     paths,
-    host: (0, import_node_os4.hostname)(),
+    host: (0, import_node_os5.hostname)(),
     pid: process.pid,
     stdin: () => readHookStdin(),
     stdout: (text) => new Promise((r) => process.stdout.write(text + "\n", () => r())),
@@ -98596,9 +98780,9 @@ function realPermissionDeps(home = (0, import_node_os4.homedir)(), program = "cl
 }
 
 // src/plantao/stableCopy.ts
-var import_node_crypto = require("node:crypto");
+var import_node_crypto2 = require("node:crypto");
 var import_promises6 = require("node:fs/promises");
-var sha256 = (b) => (0, import_node_crypto.createHash)("sha256").update(b).digest("hex");
+var sha256 = (b) => (0, import_node_crypto2.createHash)("sha256").update(b).digest("hex");
 async function ensureStableCopy(self2, paths) {
   if (!self2 || !/\.cjs$/i.test(self2)) return "nao_empacotado";
   const icon = Buffer.from(FRENTES_ICO_BASE64, "base64");
@@ -98990,7 +99174,7 @@ async function runPlantao(version7, home) {
   const platform = ["win32", "darwin"].includes(process.platform) ? process.platform : "linux";
   const paths = frentesPaths(home);
   const log4 = createLog(paths.log);
-  const r = { paths, version: version7, host: (0, import_node_os5.hostname)(), platform, log: log4 };
+  const r = { paths, version: version7, host: (0, import_node_os6.hostname)(), platform, log: log4 };
   if (await runningPlantao(await readStatus(paths.lock), realProbe, process.pid)) {
     const msg = "J\xE1 h\xE1 um plant\xE3o ligado neste computador; este n\xE3o foi iniciado.";
     await log4(msg);
@@ -99432,12 +99616,12 @@ var Plantao = class {
     return found.folder;
   }
   codexHome() {
-    return process.env.CODEX_HOME || import_node_path10.default.join((0, import_node_os5.homedir)(), ".codex");
+    return process.env.CODEX_HOME || import_node_path10.default.join((0, import_node_os6.homedir)(), ".codex");
   }
   claudeProjectsDir() {
     const told = this.logins.peek("anthropic")?.projectsDirectory;
     if (told) return told;
-    return import_node_path10.default.join(process.env.CLAUDE_CONFIG_DIR || import_node_path10.default.join((0, import_node_os5.homedir)(), ".claude"), "projects");
+    return import_node_path10.default.join(process.env.CLAUDE_CONFIG_DIR || import_node_path10.default.join((0, import_node_os6.homedir)(), ".claude"), "projects");
   }
   /**
    * Como abrir a janela desta tarefa: fecha a anterior (se o plantão abriu uma
@@ -99454,7 +99638,7 @@ var Plantao = class {
     if (prev?.sessionId && prev.provider === provider) {
       exists = provider === "anthropic" ? claudeConversationExists(this.claudeProjectsDir(), prev.folder, prev.sessionId, { exists: fileExists, listDirs: listDirsSync }) : await codexConversationExists(prev.sessionId, codexLookup);
     }
-    const plan2 = planSession(prev, { provider, folder }, exists, import_node_crypto2.randomUUID);
+    const plan2 = planSession(prev, { provider, folder }, exists, import_node_crypto3.randomUUID);
     if (plan2.close) await this.closeWindow(plan2.close, w.agent.name, item2.taskId);
     return plan2;
   }
@@ -99674,7 +99858,7 @@ var Plantao = class {
       }
     }
     try {
-      const id2 = (0, import_node_crypto2.randomUUID)();
+      const id2 = (0, import_node_crypto3.randomUUID)();
       const prompt = wakePrompt({ agentName: w.agent.name, agentId: w.id, taskId: item2.taskId, reason: item2.reason, replied: item2.replied });
       await (0, import_promises7.rm)(files.receipt, { force: true }).catch(() => {
       });
@@ -100071,7 +100255,7 @@ function run(command2, args) {
 function realCliDeps() {
   return {
     platform: process.platform,
-    home: (0, import_node_os6.homedir)(),
+    home: (0, import_node_os7.homedir)(),
     env: process.env,
     node: process.execPath,
     self: process.argv[1],
@@ -100343,7 +100527,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.12";
+var VERSION = "0.6.13";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
@@ -100590,7 +100774,7 @@ async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
   log3("pronto (stdio)");
-  void ensureStableCopy(process.argv[1], frentesPaths((0, import_node_os7.homedir)())).then(
+  void ensureStableCopy(process.argv[1], frentesPaths((0, import_node_os8.homedir)())).then(
     (r) => r === "copiado" && log3("c\xF3pia do programa para o plant\xE3o atualizada"),
     (e) => log3("n\xE3o foi poss\xEDvel atualizar a c\xF3pia do programa para o plant\xE3o:", e instanceof Error ? e.message : e)
   );
@@ -100620,7 +100804,7 @@ if (command === "conectar") {
   void connect(process.argv[3]).then((code18) => process.exit(code18));
 } else if (command === "plantao") {
   const action = process.argv[3];
-  const done = action === "rodar" ? runPlantao(VERSION, (0, import_node_os7.homedir)()) : plantaoCli(action, realCliDeps());
+  const done = action === "rodar" ? runPlantao(VERSION, (0, import_node_os8.homedir)()) : plantaoCli(action, realCliDeps());
   void done.then(
     (code18) => process.exit(code18),
     (e) => {
@@ -100635,12 +100819,18 @@ if (command === "conectar") {
   );
 } else if (command === "pedir-permissao") {
   const program = process.argv.slice(3).includes("--codex") ? "codex" : "claude";
-  void pedirPermissao(realPermissionDeps((0, import_node_os7.homedir)(), program)).then(
+  void pedirPermissao(realPermissionDeps((0, import_node_os8.homedir)(), program)).then(
+    (code18) => process.exit(code18),
+    () => process.exit(0)
+  );
+} else if (command === "permissao-negada" || command === "antes-da-ferramenta") {
+  const run3 = command === "permissao-negada" ? permissaoNegada : antesDaFerramenta;
+  void run3(realBlockedDeps((0, import_node_os8.homedir)())).then(
     (code18) => process.exit(code18),
     () => process.exit(0)
   );
 } else if (command === "aguardar-chamado") {
-  const deps = realVigiaDeps(frentesPaths((0, import_node_os7.homedir)()));
+  const deps = realVigiaDeps(frentesPaths((0, import_node_os8.homedir)()));
   const crash = (what) => (e) => {
     const msg = e instanceof Error ? e.message : String(e);
     void deps.log(`vigia ${process.pid}: saiu: ${what} (${msg.replace(/\s+/g, " ").slice(0, 300)})`).finally(() => process.exit(0));
