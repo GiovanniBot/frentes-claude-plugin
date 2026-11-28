@@ -97161,6 +97161,7 @@ function readSessionRecords(v) {
       folder: r.folder,
       script: r.script,
       openedAt: r.openedAt,
+      ...typeof r.version === "string" && r.version ? { version: r.version } : {},
       ...typeof r.closedAt === "number" ? { closedAt: r.closedAt } : {}
     };
   }
@@ -98132,6 +98133,23 @@ function wakeOrOpen(t) {
   if (t.provider !== "anthropic" || !t.watcherAlive) return "abrir";
   if (t.lastProvider && t.lastProvider !== "anthropic") return "abrir";
   return "chamar";
+}
+function windowFreshness(rec, cur) {
+  if (!rec) return { ok: true };
+  if (rec.version !== cur.version) return { ok: false, why: "versao", was: rec.version ?? null };
+  if (!samePath(rec.folder, cur.folder)) return { ok: false, why: "pasta", from: rec.folder, to: cur.folder };
+  return { ok: true };
+}
+function replaceStep(t) {
+  if (t.fresh.ok) return "acordar";
+  return t.working ? "adiar" : "trocar";
+}
+function afterReplaceClose(closed) {
+  return closed !== null && closed > 0 ? "abrir" : "acordar";
+}
+function staleText(f) {
+  if (f.why === "versao") return f.was ? `a janela aberta era da vers\xE3o ${f.was}` : "a janela aberta era de uma vers\xE3o anterior";
+  return `a pasta do projeto mudou (${f.from} \u2192 ${f.to})`;
 }
 function receiptState(t, waitMs = RECEIPT_WAIT_MS) {
   if (t.receipt !== null && t.receipt.trim() === t.callId) return "acordou";
@@ -99174,12 +99192,33 @@ var Plantao = class {
     const provider = providerOf(w.agent.model);
     const files = watchFiles(this.r.paths, w.id, item2.taskId);
     const now = Date.now();
+    const rec = this.state.sessions[taskKey(item2)];
     const choice = wakeOrOpen({
       provider,
       watcherAlive: presenceAlive(await readPresence(files.presence), now, processAlive2),
-      lastProvider: this.state.sessions[taskKey(item2)]?.provider
+      lastProvider: rec?.provider
     });
     if (choice === "abrir") return this.openWindow(item2);
+    if (rec) {
+      const folder = await this.folderFor(item2, w);
+      const fresh = windowFreshness(rec, { version: this.r.version, folder });
+      const step2 = replaceStep({ fresh, working: w.snapshot(item2.taskId)?.status === "working" });
+      if (!fresh.ok && step2 === "adiar") {
+        await this.r.log(`${w.agent.name} \xB7 tarefa ${item2.taskId}: ${staleText(fresh)}, mas o agente est\xE1 trabalhando nela; a troca fica para a pr\xF3xima chamada.`);
+      }
+      if (!fresh.ok && step2 === "trocar") {
+        const closed = await this.killWindow(rec.script).catch(() => null);
+        if (afterReplaceClose(closed) === "abrir") {
+          await (0, import_promises6.rm)(files.presence, { force: true }).catch(() => {
+          });
+          const done = fresh.why === "versao" ? "fechei e abri uma nova" : "fechei a janela e abri uma nova";
+          await this.r.log(`${w.agent.name} \xB7 tarefa ${item2.taskId}: ${staleText(fresh)}; ${done}.`);
+          return this.openWindow(item2, folder);
+        }
+        const why = closed === null ? "n\xE3o consegui listar os processos" : closed === -1 ? "n\xE3o achei o processo dela" : "a janela n\xE3o fechou";
+        await this.r.log(`${w.agent.name} \xB7 tarefa ${item2.taskId}: ${staleText(fresh)}, mas n\xE3o consegui fech\xE1-la (${why}); chamei por ela como antes.`);
+      }
+    }
     try {
       const id2 = (0, import_node_crypto2.randomUUID)();
       const prompt = wakePrompt({ agentName: w.agent.name, agentId: w.id, taskId: item2.taskId, reason: item2.reason, replied: item2.replied });
@@ -99265,7 +99304,7 @@ var Plantao = class {
     return entries.filter((e) => e.kind === "presenca" && presenceAlive(parsePresence(e.text), now, processAlive2)).length;
   }
   /** Plano B: fecha a janela anterior desta tarefa (se houver) e abre outra, continuando a conversa quando dá. */
-  async openWindow(item2) {
+  async openWindow(item2, resolved) {
     const w = this.watches.get(item2.agentId);
     if (!w || !this.terminal) return;
     this.launching++;
@@ -99273,7 +99312,7 @@ var Plantao = class {
       const provider = providerOf(w.agent.model);
       const program = this.programs.peek(provider);
       if (!program) return;
-      const folder = await this.folderFor(item2, w);
+      const folder = resolved ?? await this.folderFor(item2, w);
       const plan2 = await this.planFor(item2, w, provider, folder);
       const openedAt = Date.now();
       const name5 = `sessao-${openedAt.toString(36)}-${cleanId(item2.taskId).slice(0, 24)}`;
@@ -99309,7 +99348,7 @@ var Plantao = class {
       child.unref();
       this.state.sessions = {
         ...this.state.sessions,
-        [taskKey(item2)]: { provider, sessionId: plan2.sessionId, folder, script: import_node_path10.default.basename(launch.script.path), openedAt }
+        [taskKey(item2)]: { provider, sessionId: plan2.sessionId, folder, script: import_node_path10.default.basename(launch.script.path), openedAt, version: this.r.version }
       };
       const motive = item2.reason === "dono_falou" ? "o dono comentou" : item2.replied ? "o dono respondeu" : "tarefa atribu\xEDda";
       const talk = plan2.mode === "resume" ? "continuando a conversa desta tarefa" : "conversa nova";
@@ -99835,7 +99874,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.7";
+var VERSION = "0.6.8";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
