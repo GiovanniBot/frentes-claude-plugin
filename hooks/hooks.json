@@ -13,6 +13,17 @@
         ]
       }
     ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/avisar-espera.cjs\" --permissao",
+            "timeout": 86400
+          }
+        ]
+      }
+    ],
     "StopFailure": [
       {
         "hooks": [

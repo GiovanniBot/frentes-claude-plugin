@@ -64,9 +64,9 @@ var require_code = __commonJS({
     };
     exports2.Name = Name;
     var _Code = class extends _CodeOrName {
-      constructor(code) {
+      constructor(code18) {
         super();
-        this._items = typeof code === "string" ? [code] : code;
+        this._items = typeof code18 === "string" ? [code18] : code18;
       }
       toString() {
         return this.str;
@@ -93,17 +93,17 @@ var require_code = __commonJS({
     exports2._Code = _Code;
     exports2.nil = new _Code("");
     function _(strs, ...args) {
-      const code = [strs[0]];
+      const code18 = [strs[0]];
       let i = 0;
       while (i < args.length) {
-        addCodeArg(code, args[i]);
-        code.push(strs[++i]);
+        addCodeArg(code18, args[i]);
+        code18.push(strs[++i]);
       }
-      return new _Code(code);
+      return new _Code(code18);
     }
     exports2._ = _;
     var plus = new _Code("+");
-    function str(strs, ...args) {
+    function str2(strs, ...args) {
       const expr = [safeStringify(strs[0])];
       let i = 0;
       while (i < args.length) {
@@ -114,14 +114,14 @@ var require_code = __commonJS({
       optimize(expr);
       return new _Code(expr);
     }
-    exports2.str = str;
-    function addCodeArg(code, arg) {
+    exports2.str = str2;
+    function addCodeArg(code18, arg) {
       if (arg instanceof _Code)
-        code.push(...arg._items);
+        code18.push(...arg._items);
       else if (arg instanceof Name)
-        code.push(arg);
+        code18.push(arg);
       else
-        code.push(interpolate(arg));
+        code18.push(interpolate(arg));
     }
     exports2.addCodeArg = addCodeArg;
     function optimize(expr) {
@@ -157,7 +157,7 @@ var require_code = __commonJS({
       return;
     }
     function strConcat(c1, c2) {
-      return c2.emptyStr() ? c1 : c1.emptyStr() ? c2 : str`${c1}${c2}`;
+      return c2.emptyStr() ? c1 : c1.emptyStr() ? c2 : str2`${c1}${c2}`;
     }
     exports2.strConcat = strConcat;
     function interpolate(x) {
@@ -305,7 +305,7 @@ var require_scope = __commonJS({
         }, usedValues, getCode);
       }
       _reduceValues(values, valueCode, usedValues = {}, getCode) {
-        let code = code_1.nil;
+        let code18 = code_1.nil;
         for (const prefix in values) {
           const vs = values[prefix];
           if (!vs)
@@ -318,16 +318,16 @@ var require_scope = __commonJS({
             let c = valueCode(name5);
             if (c) {
               const def = this.opts.es5 ? exports2.varKinds.var : exports2.varKinds.const;
-              code = (0, code_1._)`${code}${def} ${name5} = ${c};${this.opts._n}`;
+              code18 = (0, code_1._)`${code18}${def} ${name5} = ${c};${this.opts._n}`;
             } else if (c = getCode === null || getCode === void 0 ? void 0 : getCode(name5)) {
-              code = (0, code_1._)`${code}${c}${this.opts._n}`;
+              code18 = (0, code_1._)`${code18}${c}${this.opts._n}`;
             } else {
               throw new ValueError(name5);
             }
             nameSet.set(name5, UsedValueState.Completed);
           });
         }
-        return code;
+        return code18;
       }
     };
     exports2.ValueScope = ValueScope;
@@ -487,9 +487,9 @@ var require_codegen = __commonJS({
       }
     };
     var AnyCode = class extends Node {
-      constructor(code) {
+      constructor(code18) {
         super();
-        this.code = code;
+        this.code = code18;
       }
       render({ _n }) {
         return `${this.code};` + _n;
@@ -511,7 +511,7 @@ var require_codegen = __commonJS({
         this.nodes = nodes;
       }
       render(opts) {
-        return this.nodes.reduce((code, n) => code + n.render(opts), "");
+        return this.nodes.reduce((code18, n) => code18 + n.render(opts), "");
       }
       optimizeNodes() {
         const { nodes } = this;
@@ -559,10 +559,10 @@ var require_codegen = __commonJS({
         this.condition = condition;
       }
       render(opts) {
-        let code = `if(${this.condition})` + super.render(opts);
+        let code18 = `if(${this.condition})` + super.render(opts);
         if (this.else)
-          code += "else " + this.else.render(opts);
-        return code;
+          code18 += "else " + this.else.render(opts);
+        return code18;
       }
       optimizeNodes() {
         super.optimizeNodes();
@@ -683,12 +683,12 @@ var require_codegen = __commonJS({
     Return.kind = "return";
     var Try = class extends BlockNode {
       render(opts) {
-        let code = "try" + super.render(opts);
+        let code18 = "try" + super.render(opts);
         if (this.catch)
-          code += this.catch.render(opts);
+          code18 += this.catch.render(opts);
         if (this.finally)
-          code += this.finally.render(opts);
-        return code;
+          code18 += this.finally.render(opts);
+        return code18;
       }
       optimizeNodes() {
         var _a4, _b;
@@ -805,18 +805,18 @@ var require_codegen = __commonJS({
       }
       // returns code for object literal for the passed argument list of key-value pairs
       object(...keyValues) {
-        const code = ["{"];
+        const code18 = ["{"];
         for (const [key, value] of keyValues) {
-          if (code.length > 1)
-            code.push(",");
-          code.push(key);
+          if (code18.length > 1)
+            code18.push(",");
+          code18.push(key);
           if (key !== value || this.opts.es5) {
-            code.push(":");
-            (0, code_1.addCodeArg)(code, value);
+            code18.push(":");
+            (0, code_1.addCodeArg)(code18, value);
           }
         }
-        code.push("}");
-        return new code_1._Code(code);
+        code18.push("}");
+        return new code_1._Code(code18);
       }
       // `if` clause (or statement if `thenBody` and, optionally, `elseBody` are passed)
       if(condition, thenBody, elseBody) {
@@ -1119,22 +1119,22 @@ var require_util = __commonJS({
       return (0, codegen_1._)`${topSchemaRef}${schemaPath}${(0, codegen_1.getProperty)(keyword)}`;
     }
     exports2.schemaRefOrVal = schemaRefOrVal;
-    function unescapeFragment(str) {
-      return unescapeJsonPointer(decodeURIComponent(str));
+    function unescapeFragment(str2) {
+      return unescapeJsonPointer(decodeURIComponent(str2));
     }
     exports2.unescapeFragment = unescapeFragment;
-    function escapeFragment(str) {
-      return encodeURIComponent(escapeJsonPointer(str));
+    function escapeFragment(str2) {
+      return encodeURIComponent(escapeJsonPointer(str2));
     }
     exports2.escapeFragment = escapeFragment;
-    function escapeJsonPointer(str) {
-      if (typeof str == "number")
-        return `${str}`;
-      return str.replace(/~/g, "~0").replace(/\//g, "~1");
+    function escapeJsonPointer(str2) {
+      if (typeof str2 == "number")
+        return `${str2}`;
+      return str2.replace(/~/g, "~0").replace(/\//g, "~1");
     }
     exports2.escapeJsonPointer = escapeJsonPointer;
-    function unescapeJsonPointer(str) {
-      return str.replace(/~1/g, "/").replace(/~0/g, "~");
+    function unescapeJsonPointer(str2) {
+      return str2.replace(/~1/g, "/").replace(/~0/g, "~");
     }
     exports2.unescapeJsonPointer = unescapeJsonPointer;
     function eachItem(xs, f) {
@@ -2159,8 +2159,8 @@ var require_json_schema_traverse = __commonJS({
         post(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
       }
     }
-    function escapeJsonPtr(str) {
-      return str.replace(/~/g, "~0").replace(/\//g, "~1");
+    function escapeJsonPtr(str2) {
+      return str2.replace(/~/g, "~0").replace(/\//g, "~1");
     }
   }
 });
@@ -3135,22 +3135,22 @@ var require_utils = __commonJS({
     }
     function stringArrayToHexStripped(input2) {
       let acc = "";
-      let code = 0;
+      let code18 = 0;
       let i = 0;
       for (i = 0; i < input2.length; i++) {
-        code = input2[i].charCodeAt(0);
-        if (code === 48) {
+        code18 = input2[i].charCodeAt(0);
+        if (code18 === 48) {
           continue;
         }
-        if (!(code >= 48 && code <= 57 || code >= 65 && code <= 70 || code >= 97 && code <= 102)) {
+        if (!(code18 >= 48 && code18 <= 57 || code18 >= 65 && code18 <= 70 || code18 >= 97 && code18 <= 102)) {
           return "";
         }
         acc += input2[i];
         break;
       }
       for (i += 1; i < input2.length; i++) {
-        code = input2[i].charCodeAt(0);
-        if (!(code >= 48 && code <= 57 || code >= 65 && code <= 70 || code >= 97 && code <= 102)) {
+        code18 = input2[i].charCodeAt(0);
+        if (!(code18 >= 48 && code18 <= 57 || code18 >= 65 && code18 <= 70 || code18 >= 97 && code18 <= 102)) {
           return "";
         }
         acc += input2[i];
@@ -3257,10 +3257,10 @@ var require_utils = __commonJS({
         isIPV6: true
       };
     }
-    function findToken(str, token) {
+    function findToken(str2, token) {
       let ind = 0;
-      for (let i = 0; i < str.length; i++) {
-        if (str[i] === token) ind++;
+      for (let i = 0; i < str2.length; i++) {
+        if (str2[i] === token) ind++;
       }
       return ind;
     }
@@ -3423,15 +3423,15 @@ var require_utils = __commonJS({
         if (isPathCharacter(ch)) {
           output2 += ch;
         } else {
-          const code = input2.charCodeAt(i);
-          if (code < 128) {
-            output2 += isEscapeSafe(code) ? ch : BYTE_HEX[code];
-          } else if (code < 55296 || code > 57343) {
-            output2 += percentEncodeNonAscii(code);
-          } else if (code <= 56319 && i + 1 < input2.length) {
+          const code18 = input2.charCodeAt(i);
+          if (code18 < 128) {
+            output2 += isEscapeSafe(code18) ? ch : BYTE_HEX[code18];
+          } else if (code18 < 55296 || code18 > 57343) {
+            output2 += percentEncodeNonAscii(code18);
+          } else if (code18 <= 56319 && i + 1 < input2.length) {
             const low = input2.charCodeAt(i + 1);
             if (low >= 56320 && low <= 57343) {
-              output2 += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low - 56320));
+              output2 += percentEncodeNonAscii(65536 + (code18 - 55296 << 10) + (low - 56320));
               i++;
             } else {
               output2 += percentEncodeNonAscii(65533);
@@ -3462,15 +3462,15 @@ var require_utils = __commonJS({
         if (isPathCharacter(ch) && (ch !== ":" || !firstSegment)) {
           output2 += ch;
         } else {
-          const code = input2.charCodeAt(i);
-          if (code < 128) {
-            output2 += BYTE_HEX[code];
-          } else if (code < 55296 || code > 57343) {
-            output2 += percentEncodeNonAscii(code);
-          } else if (code <= 56319 && i + 1 < input2.length) {
+          const code18 = input2.charCodeAt(i);
+          if (code18 < 128) {
+            output2 += BYTE_HEX[code18];
+          } else if (code18 < 55296 || code18 > 57343) {
+            output2 += percentEncodeNonAscii(code18);
+          } else if (code18 <= 56319 && i + 1 < input2.length) {
             const low = input2.charCodeAt(i + 1);
             if (low >= 56320 && low <= 57343) {
-              output2 += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low - 56320));
+              output2 += percentEncodeNonAscii(65536 + (code18 - 55296 << 10) + (low - 56320));
               i++;
             } else {
               output2 += percentEncodeNonAscii(65533);
@@ -3497,15 +3497,15 @@ var require_utils = __commonJS({
         if (isAllowed(ch)) {
           output2 += ch;
         } else {
-          const code = input2.charCodeAt(i);
-          if (code < 128) {
-            output2 += BYTE_HEX[code];
-          } else if (code < 55296 || code > 57343) {
-            output2 += percentEncodeNonAscii(code);
-          } else if (code <= 56319 && i + 1 < input2.length) {
+          const code18 = input2.charCodeAt(i);
+          if (code18 < 128) {
+            output2 += BYTE_HEX[code18];
+          } else if (code18 < 55296 || code18 > 57343) {
+            output2 += percentEncodeNonAscii(code18);
+          } else if (code18 <= 56319 && i + 1 < input2.length) {
             const low = input2.charCodeAt(i + 1);
             if (low >= 56320 && low <= 57343) {
-              output2 += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low - 56320));
+              output2 += percentEncodeNonAscii(65536 + (code18 - 55296 << 10) + (low - 56320));
               i++;
             } else {
               output2 += percentEncodeNonAscii(65533);
@@ -3550,15 +3550,15 @@ var require_utils = __commonJS({
         if (isQueryFragmentCharacter(ch)) {
           output2 += ch;
         } else {
-          const code = input2.charCodeAt(i);
-          if (code < 128) {
-            output2 += isEscapeSafe(code) ? ch : BYTE_HEX[code];
-          } else if (code < 55296 || code > 57343) {
-            output2 += percentEncodeNonAscii(code);
-          } else if (code <= 56319 && i + 1 < input2.length) {
+          const code18 = input2.charCodeAt(i);
+          if (code18 < 128) {
+            output2 += isEscapeSafe(code18) ? ch : BYTE_HEX[code18];
+          } else if (code18 < 55296 || code18 > 57343) {
+            output2 += percentEncodeNonAscii(code18);
+          } else if (code18 <= 56319 && i + 1 < input2.length) {
             const low = input2.charCodeAt(i + 1);
             if (low >= 56320 && low <= 57343) {
-              output2 += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low - 56320));
+              output2 += percentEncodeNonAscii(65536 + (code18 - 55296 << 10) + (low - 56320));
               i++;
             } else {
               output2 += percentEncodeNonAscii(65533);
@@ -4330,7 +4330,7 @@ var require_core = __commonJS({
     var util_1 = require_util();
     var $dataRefSchema = require_data();
     var uri_1 = require_uri();
-    var defaultRegExp = (str, flags) => new RegExp(str, flags);
+    var defaultRegExp = (str2, flags) => new RegExp(str2, flags);
     defaultRegExp.code = "new RegExp";
     var META_IGNORE_OPTIONS = ["removeAdditional", "useDefaults", "coerceTypes"];
     var EXT_SCOPE_NAMES = /* @__PURE__ */ new Set([
@@ -5125,16 +5125,16 @@ var require_ucs2length = __commonJS({
   "node_modules/ajv/dist/runtime/ucs2length.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
-    function ucs2length(str) {
-      const len = str.length;
+    function ucs2length(str2) {
+      const len = str2.length;
       let length = 0;
       let pos = 0;
       let value;
       while (pos < len) {
         length++;
-        value = str.charCodeAt(pos++);
+        value = str2.charCodeAt(pos++);
         if (value >= 55296 && value <= 56319 && pos < len) {
-          value = str.charCodeAt(pos);
+          value = str2.charCodeAt(pos);
           if ((value & 64512) === 56320)
             pos++;
         }
@@ -6516,8 +6516,8 @@ var require_format = __commonJS({
             }
           }
           function getFormat(fmtDef) {
-            const code = fmtDef instanceof RegExp ? (0, codegen_1.regexpCode)(fmtDef) : opts.code.formats ? (0, codegen_1._)`${opts.code.formats}${(0, codegen_1.getProperty)(schema)}` : void 0;
-            const fmt = gen.scopeValue("formats", { key: schema, ref: fmtDef, code });
+            const code18 = fmtDef instanceof RegExp ? (0, codegen_1.regexpCode)(fmtDef) : opts.code.formats ? (0, codegen_1._)`${opts.code.formats}${(0, codegen_1.getProperty)(schema)}` : void 0;
+            const fmt = gen.scopeValue("formats", { key: schema, ref: fmtDef, code: code18 });
             if (typeof fmtDef == "object" && !(fmtDef instanceof RegExp)) {
               return [fmtDef.type || "string", fmtDef.validate, (0, codegen_1._)`${fmt}.validate`];
             }
@@ -7017,8 +7017,8 @@ var require_formats = __commonJS({
     }
     var DATE = /^(\d\d\d\d)-(\d\d)-(\d\d)$/;
     var DAYS = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    function date5(str) {
-      const matches = DATE.exec(str);
+    function date5(str2) {
+      const matches = DATE.exec(str2);
       if (!matches)
         return false;
       const year = +matches[1];
@@ -7037,8 +7037,8 @@ var require_formats = __commonJS({
     }
     var TIME = /^(\d\d):(\d\d):(\d\d(?:\.\d+)?)(z|([+-])(\d\d)(?::?(\d\d))?)?$/i;
     function getTime(strictTimeZone) {
-      return function time3(str) {
-        const matches = TIME.exec(str);
+      return function time3(str2) {
+        const matches = TIME.exec(str2);
         if (!matches)
           return false;
         const hr = +matches[1];
@@ -7084,8 +7084,8 @@ var require_formats = __commonJS({
     var DATE_TIME_SEPARATOR = /t|\s/i;
     function getDateTime(strictTimeZone) {
       const time3 = getTime(strictTimeZone);
-      return function date_time(str) {
-        const dateTime = str.split(DATE_TIME_SEPARATOR);
+      return function date_time(str2) {
+        const dateTime = str2.split(DATE_TIME_SEPARATOR);
         return dateTime.length === 2 && date5(dateTime[0]) && time3(dateTime[1]);
       };
     }
@@ -7110,13 +7110,13 @@ var require_formats = __commonJS({
     }
     var NOT_URI_FRAGMENT = /\/|:/;
     var URI = /^(?:[a-z][a-z0-9+\-.]*:)(?:\/?\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:]|%[0-9a-f]{2})*@)?(?:\[(?:(?:(?:(?:[0-9a-f]{1,4}:){6}|::(?:[0-9a-f]{1,4}:){5}|(?:[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){4}|(?:(?:[0-9a-f]{1,4}:){0,1}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){3}|(?:(?:[0-9a-f]{1,4}:){0,2}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){2}|(?:(?:[0-9a-f]{1,4}:){0,3}[0-9a-f]{1,4})?::[0-9a-f]{1,4}:|(?:(?:[0-9a-f]{1,4}:){0,4}[0-9a-f]{1,4})?::)(?:[0-9a-f]{1,4}:[0-9a-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?))|(?:(?:[0-9a-f]{1,4}:){0,5}[0-9a-f]{1,4})?::[0-9a-f]{1,4}|(?:(?:[0-9a-f]{1,4}:){0,6}[0-9a-f]{1,4})?::)|[Vv][0-9a-f]+\.[a-z0-9\-._~!$&'()*+,;=:]+)\]|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)|(?:[a-z0-9\-._~!$&'()*+,;=]|%[0-9a-f]{2})*)(?::\d*)?(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*|\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)?|(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)(?:\?(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?(?:#(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?$/i;
-    function uri(str) {
-      return NOT_URI_FRAGMENT.test(str) && URI.test(str);
+    function uri(str2) {
+      return NOT_URI_FRAGMENT.test(str2) && URI.test(str2);
     }
     var BYTE = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/gm;
-    function byte(str) {
+    function byte(str2) {
       BYTE.lastIndex = 0;
-      return BYTE.test(str);
+      return BYTE.test(str2);
     }
     var MIN_INT32 = -(2 ** 31);
     var MAX_INT32 = 2 ** 31 - 1;
@@ -7130,11 +7130,11 @@ var require_formats = __commonJS({
       return true;
     }
     var Z_ANCHOR = /[^\\]\\Z/;
-    function regex(str) {
-      if (Z_ANCHOR.test(str))
+    function regex(str2) {
+      if (Z_ANCHOR.test(str2))
         return false;
       try {
-        new RegExp(str);
+        new RegExp(str2);
         return true;
       } catch (e) {
         return false;
@@ -8418,8 +8418,8 @@ var require_service_config = __commonJS({
         }
         if (Array.isArray(validatedConfig.clientHostname)) {
           let hostnameMatched = false;
-          for (const hostname5 of validatedConfig.clientHostname) {
-            if (hostname5 === os.hostname()) {
+          for (const hostname6 of validatedConfig.clientHostname) {
+            if (hostname6 === os.hostname()) {
               hostnameMatched = true;
             }
           }
@@ -10626,7 +10626,7 @@ var require_lodash = __commonJS({
     }
     function createCompounder(callback) {
       return function(string4) {
-        return arrayReduce(words(deburr(string4).replace(reApos, "")), callback, "");
+        return arrayReduce(words2(deburr(string4).replace(reApos, "")), callback, "");
       };
     }
     function isObjectLike(value) {
@@ -10650,7 +10650,7 @@ var require_lodash = __commonJS({
       return string4 && string4.replace(reLatin, deburrLetter).replace(reComboMark, "");
     }
     var upperFirst = createCaseFirst("toUpperCase");
-    function words(string4, pattern, guard) {
+    function words2(string4, pattern, guard) {
       string4 = toString(string4);
       pattern = guard ? void 0 : pattern;
       if (pattern === void 0) {
@@ -11673,27 +11673,27 @@ var require_umd = __commonJS({
         }
         Long.fromBits = fromBits;
         var pow_dbl = Math.pow;
-        function fromString(str, unsigned, radix) {
-          if (str.length === 0) throw Error("empty string");
+        function fromString(str2, unsigned, radix) {
+          if (str2.length === 0) throw Error("empty string");
           if (typeof unsigned === "number") {
             radix = unsigned;
             unsigned = false;
           } else {
             unsigned = !!unsigned;
           }
-          if (str === "NaN" || str === "Infinity" || str === "+Infinity" || str === "-Infinity")
+          if (str2 === "NaN" || str2 === "Infinity" || str2 === "+Infinity" || str2 === "-Infinity")
             return unsigned ? UZERO : ZERO;
           radix = radix || 10;
           if (radix < 2 || 36 < radix) throw RangeError("radix");
           var p;
-          if ((p = str.indexOf("-")) > 0) throw Error("interior hyphen");
+          if ((p = str2.indexOf("-")) > 0) throw Error("interior hyphen");
           else if (p === 0) {
-            return fromString(str.substring(1), unsigned, radix).neg();
+            return fromString(str2.substring(1), unsigned, radix).neg();
           }
           var radixToPower = fromNumber(pow_dbl(radix, 8));
           var result = ZERO;
-          for (var i = 0; i < str.length; i += 8) {
-            var size = Math.min(8, str.length - i), value = parseInt(str.substring(i, i + size), radix);
+          for (var i = 0; i < str2.length; i += 8) {
+            var size = Math.min(8, str2.length - i), value = parseInt(str2.substring(i, i + size), radix);
             if (size < 8) {
               var power = fromNumber(pow_dbl(radix, size));
               result = result.mul(power).add(fromNumber(value));
@@ -12342,8 +12342,8 @@ var require_minimal = __commonJS({
         writable: true
       });
     };
-    util2.lcFirst = function lcFirst(str) {
-      return str.charAt(0).toLowerCase() + str.substring(1);
+    util2.lcFirst = function lcFirst(str2) {
+      return str2.charAt(0).toLowerCase() + str2.substring(1);
     };
     function newError2(name5) {
       function CustomError(message, properties) {
@@ -14926,12 +14926,12 @@ var require_util2 = __commonJS({
         return "[" + JSON.stringify(prop) + "]";
       return "." + prop;
     };
-    util2.ucFirst = function ucFirst(str) {
-      return str.charAt(0).toUpperCase() + str.substring(1);
+    util2.ucFirst = function ucFirst(str2) {
+      return str2.charAt(0).toUpperCase() + str2.substring(1);
     };
     var camelCaseRe = /_([a-z])/g;
-    util2.camelCase = function camelCase(str) {
-      return str.substring(0, 1) + str.substring(1).replace(camelCaseRe, function($0, $1) {
+    util2.camelCase = function camelCase(str2) {
+      return str2.substring(0, 1) + str2.substring(1).replace(camelCaseRe, function($0, $1) {
         return $1.toUpperCase();
       });
     };
@@ -15914,8 +15914,8 @@ var require_tokenize = __commonJS({
       "n": "\n",
       "t": "	"
     };
-    function unescape(str) {
-      return str.replace(unescapeRe, function($0, $1) {
+    function unescape(str2) {
+      return str2.replace(unescapeRe, function($0, $1) {
         switch ($1) {
           case "\\":
           case "":
@@ -16242,10 +16242,10 @@ var require_parse = __commonJS({
         var token2, start;
         do {
           if (acceptStrings && ((token2 = peek()) === '"' || token2 === "'")) {
-            var str = readString();
-            target.push(str);
+            var str2 = readString();
+            target.push(str2);
             if (edition >= 2023) {
-              throw illegal(str, "id");
+              throw illegal(str2, "id");
             }
           } else {
             try {
@@ -19178,8 +19178,8 @@ var require_descriptor2 = __commonJS({
         for (; i < fromPath.length && j < k && fromPath[i] === toPath[j]; ++i, ++j) ;
       return toPath.slice(j).join(".");
     }
-    function underScore(str) {
-      return str.substring(0, 1) + str.substring(1).replace(/([A-Z])(?=[a-z]|$)/g, function($0, $1) {
+    function underScore(str2) {
+      return str2.substring(0, 1) + str2.substring(1).replace(/([A-Z])(?=[a-z]|$)/g, function($0, $1) {
         return "_" + $1.toLowerCase();
       });
     }
@@ -20822,8 +20822,8 @@ var require_resolver_dns = __commonJS({
           }
           trace("Looking up DNS hostname " + this.dnsHostname);
           this.latestLookupResult = null;
-          const hostname5 = this.dnsHostname;
-          this.pendingLookupPromise = dnsLookupPromise(hostname5, { all: true });
+          const hostname6 = this.dnsHostname;
+          this.pendingLookupPromise = dnsLookupPromise(hostname6, { all: true });
           this.pendingLookupPromise.then((addressList) => {
             if (this.pendingLookupPromise === null) {
               return;
@@ -20851,7 +20851,7 @@ var require_resolver_dns = __commonJS({
             this.listener.onError(this.defaultResolutionError);
           });
           if (this.isServiceConfigEnabled && this.pendingTxtPromise === null) {
-            this.pendingTxtPromise = resolveTxtPromise(hostname5);
+            this.pendingTxtPromise = resolveTxtPromise(hostname6);
             this.pendingTxtPromise.then((txtRecord) => {
               if (this.pendingTxtPromise === null) {
                 return;
@@ -21000,13 +21000,13 @@ var require_http_proxy = __commonJS({
           userCred = proxyUrl.username;
         }
       }
-      const hostname5 = proxyUrl.hostname;
+      const hostname6 = proxyUrl.hostname;
       let port = proxyUrl.port;
       if (port === "") {
         port = "80";
       }
       const result = {
-        address: `${hostname5}:${port}`
+        address: `${hostname6}:${port}`
       };
       if (userCred) {
         result.creds = userCred;
@@ -21246,8 +21246,8 @@ var require_subchannel_call = __commonJS({
     var constants_2 = require_constants();
     var TRACER_NAME = "subchannel_call";
     function getSystemErrorName(errno) {
-      for (const [name5, num] of Object.entries(os.constants.errno)) {
-        if (num === errno) {
+      for (const [name5, num2] of Object.entries(os.constants.errno)) {
+        if (num2 === errno) {
           return name5;
         }
       }
@@ -21350,39 +21350,39 @@ var require_subchannel_call = __commonJS({
             if (((_a5 = this.finalStatus) === null || _a5 === void 0 ? void 0 : _a5.code) === constants_1.Status.OK) {
               return;
             }
-            let code;
+            let code18;
             let details = "";
             switch (http2Stream.rstCode) {
               case http2.constants.NGHTTP2_NO_ERROR:
                 if (this.finalStatus !== null) {
                   return;
                 }
-                code = constants_1.Status.INTERNAL;
+                code18 = constants_1.Status.INTERNAL;
                 details = `Received RST_STREAM with code ${http2Stream.rstCode}`;
                 break;
               case http2.constants.NGHTTP2_REFUSED_STREAM:
-                code = constants_1.Status.UNAVAILABLE;
+                code18 = constants_1.Status.UNAVAILABLE;
                 details = "Stream refused by server";
                 break;
               case http2.constants.NGHTTP2_CANCEL:
-                code = constants_1.Status.CANCELLED;
+                code18 = constants_1.Status.CANCELLED;
                 details = "Call cancelled";
                 break;
               case http2.constants.NGHTTP2_ENHANCE_YOUR_CALM:
-                code = constants_1.Status.RESOURCE_EXHAUSTED;
+                code18 = constants_1.Status.RESOURCE_EXHAUSTED;
                 details = "Bandwidth exhausted or memory limit exceeded";
                 break;
               case http2.constants.NGHTTP2_INADEQUATE_SECURITY:
-                code = constants_1.Status.PERMISSION_DENIED;
+                code18 = constants_1.Status.PERMISSION_DENIED;
                 details = "Protocol not secure enough";
                 break;
               case http2.constants.NGHTTP2_INTERNAL_ERROR:
-                code = constants_1.Status.INTERNAL;
+                code18 = constants_1.Status.INTERNAL;
                 if (this.internalError === null) {
                   details = `Received RST_STREAM with code ${http2Stream.rstCode} (Internal server error)`;
                 } else {
                   if (this.internalError.code === "ECONNRESET" || this.internalError.code === "ETIMEDOUT") {
-                    code = constants_1.Status.UNAVAILABLE;
+                    code18 = constants_1.Status.UNAVAILABLE;
                     details = this.internalError.message;
                   } else {
                     details = `Received RST_STREAM with code ${http2Stream.rstCode} triggered by internal client error: ${this.internalError.message}`;
@@ -21390,11 +21390,11 @@ var require_subchannel_call = __commonJS({
                 }
                 break;
               default:
-                code = constants_1.Status.INTERNAL;
+                code18 = constants_1.Status.INTERNAL;
                 details = `Received RST_STREAM with code ${http2Stream.rstCode}`;
             }
             this.endCall({
-              code,
+              code: code18,
               details,
               metadata: new metadata_1.Metadata(),
               rstCode: http2Stream.rstCode
@@ -21485,11 +21485,11 @@ var require_subchannel_call = __commonJS({
           metadata = new metadata_1.Metadata();
         }
         const metadataMap = metadata.getMap();
-        let code = this.mappedStatusCode;
-        if (code === constants_1.Status.UNKNOWN && typeof metadataMap["grpc-status"] === "string") {
+        let code18 = this.mappedStatusCode;
+        if (code18 === constants_1.Status.UNKNOWN && typeof metadataMap["grpc-status"] === "string") {
           const receivedStatus = Number(metadataMap["grpc-status"]);
           if (receivedStatus in constants_1.Status) {
-            code = receivedStatus;
+            code18 = receivedStatus;
             this.trace("received status code " + receivedStatus + " from server");
           }
           metadata.remove("grpc-status");
@@ -21504,20 +21504,20 @@ var require_subchannel_call = __commonJS({
           metadata.remove("grpc-message");
           this.trace('received status details string "' + details + '" from server');
         }
-        const status = { code, details, metadata };
+        const status = { code: code18, details, metadata };
         this.endCall(status);
       }
       destroyHttp2Stream() {
         var _a4;
         if (!this.http2Stream.destroyed) {
-          let code;
+          let code18;
           if (((_a4 = this.finalStatus) === null || _a4 === void 0 ? void 0 : _a4.code) === constants_1.Status.OK) {
-            code = http2.constants.NGHTTP2_NO_ERROR;
+            code18 = http2.constants.NGHTTP2_NO_ERROR;
           } else {
-            code = http2.constants.NGHTTP2_CANCEL;
+            code18 = http2.constants.NGHTTP2_CANCEL;
           }
-          this.trace("close http2 stream with code " + code);
-          this.http2Stream.close(code);
+          this.trace("close http2 stream with code " + code18);
+          this.http2Stream.close(code18);
         }
       }
       cancelWithStatus(status, details) {
@@ -21552,12 +21552,12 @@ var require_subchannel_call = __commonJS({
         const cb = (error62) => {
           process.nextTick(() => {
             var _a4;
-            let code = constants_1.Status.UNAVAILABLE;
+            let code18 = constants_1.Status.UNAVAILABLE;
             if ((error62 === null || error62 === void 0 ? void 0 : error62.code) === "ERR_STREAM_WRITE_AFTER_END") {
-              code = constants_1.Status.INTERNAL;
+              code18 = constants_1.Status.INTERNAL;
             }
             if (error62) {
-              this.cancelWithStatus(code, `Write error: ${error62.message}`);
+              this.cancelWithStatus(code18, `Write error: ${error62.message}`);
             }
             (_a4 = context.callback) === null || _a4 === void 0 ? void 0 : _a4.call(context);
           });
@@ -22630,14 +22630,14 @@ var require_control_plane_status = __commonJS({
       constants_1.Status.OUT_OF_RANGE,
       constants_1.Status.DATA_LOSS
     ];
-    function restrictControlPlaneStatusCode(code, details) {
-      if (INAPPROPRIATE_CONTROL_PLANE_CODES.includes(code)) {
+    function restrictControlPlaneStatusCode(code18, details) {
+      if (INAPPROPRIATE_CONTROL_PLANE_CODES.includes(code18)) {
         return {
           code: constants_1.Status.INTERNAL,
-          details: `Invalid status from control plane: ${code} ${constants_1.Status[code]} ${details}`
+          details: `Invalid status from control plane: ${code18} ${constants_1.Status[code18]} ${details}`
         };
       } else {
-        return { code, details };
+        return { code: code18, details };
       }
     }
   }
@@ -22682,8 +22682,8 @@ var require_load_balancing_call = __commonJS({
         if (splitPath.length >= 2) {
           serviceName = splitPath[1];
         }
-        const hostname5 = (_b = (_a4 = (0, uri_parser_1.splitHostPort)(this.host)) === null || _a4 === void 0 ? void 0 : _a4.host) !== null && _b !== void 0 ? _b : "localhost";
-        this.serviceUrl = `https://${hostname5}/${serviceName}`;
+        const hostname6 = (_b = (_a4 = (0, uri_parser_1.splitHostPort)(this.host)) === null || _a4 === void 0 ? void 0 : _a4.host) !== null && _b !== void 0 ? _b : "localhost";
+        this.serviceUrl = `https://${hostname6}/${serviceName}`;
       }
       trace(text) {
         logging.trace(constants_1.LogVerbosity.DEBUG, TRACER_NAME, "[" + this.callNumber + "] " + text);
@@ -22777,27 +22777,27 @@ var require_load_balancing_call = __commonJS({
                 this.child.halfClose();
               }
             }, (error62) => {
-              const { code: code18, details: details2 } = (0, control_plane_status_1.restrictControlPlaneStatusCode)(typeof error62.code === "number" ? error62.code : constants_1.Status.UNKNOWN, `Getting metadata from plugin failed with error: ${error62.message}`);
+              const { code: code19, details: details2 } = (0, control_plane_status_1.restrictControlPlaneStatusCode)(typeof error62.code === "number" ? error62.code : constants_1.Status.UNKNOWN, `Getting metadata from plugin failed with error: ${error62.message}`);
               this.outputStatus({
-                code: code18,
+                code: code19,
                 details: details2,
                 metadata: new metadata_1.Metadata()
               }, "PROCESSED");
             });
             break;
           case picker_1.PickResultType.DROP:
-            const { code, details } = (0, control_plane_status_1.restrictControlPlaneStatusCode)(pickResult.status.code, pickResult.status.details);
+            const { code: code18, details } = (0, control_plane_status_1.restrictControlPlaneStatusCode)(pickResult.status.code, pickResult.status.details);
             setImmediate(() => {
-              this.outputStatus({ code, details, metadata: pickResult.status.metadata }, "DROP");
+              this.outputStatus({ code: code18, details, metadata: pickResult.status.metadata }, "DROP");
             });
             break;
           case picker_1.PickResultType.TRANSIENT_FAILURE:
             if (this.metadata.getOptions().waitForReady) {
               this.channel.queueCallForPick(this);
             } else {
-              const { code: code18, details: details2 } = (0, control_plane_status_1.restrictControlPlaneStatusCode)(pickResult.status.code, pickResult.status.details);
+              const { code: code19, details: details2 } = (0, control_plane_status_1.restrictControlPlaneStatusCode)(pickResult.status.code, pickResult.status.details);
               setImmediate(() => {
-                this.outputStatus({ code: code18, details: details2, metadata: pickResult.status.metadata }, "PROCESSED");
+                this.outputStatus({ code: code19, details: details2, metadata: pickResult.status.metadata }, "PROCESSED");
               });
             }
             break;
@@ -22977,9 +22977,9 @@ var require_resolving_call = __commonJS({
         }
         const config2 = configResult.config;
         if (config2.status !== constants_1.Status.OK) {
-          const { code, details } = (0, control_plane_status_1.restrictControlPlaneStatusCode)(config2.status, "Failed to route call to method " + this.method);
+          const { code: code18, details } = (0, control_plane_status_1.restrictControlPlaneStatusCode)(config2.status, "Failed to route call to method " + this.method);
           this.outputStatus({
-            code,
+            code: code18,
             details,
             metadata: new metadata_1.Metadata()
           });
@@ -23306,8 +23306,8 @@ var require_retrying_call = __commonJS({
           this.commitCall(callWithMostMessages);
         }
       }
-      isStatusCodeInList(list, code) {
-        return list.some((value) => value === code || value.toString().toLowerCase() === constants_1.Status[code].toLowerCase());
+      isStatusCodeInList(list, code18) {
+        return list.some((value) => value === code18 || value.toString().toLowerCase() === constants_1.Status[code18].toLowerCase());
       }
       getNextRetryBackoffMs() {
         var _a4;
@@ -24813,13 +24813,13 @@ var require_server_call = __commonJS({
           }
         } catch (error62) {
           this.bufferedMessages.length = 0;
-          let code = (0, error_1.getErrorCode)(error62);
-          if (code === null || code < constants_1.Status.OK || code > constants_1.Status.UNAUTHENTICATED) {
-            code = constants_1.Status.INTERNAL;
+          let code18 = (0, error_1.getErrorCode)(error62);
+          if (code18 === null || code18 < constants_1.Status.OK || code18 > constants_1.Status.UNAUTHENTICATED) {
+            code18 = constants_1.Status.INTERNAL;
           }
           readable.emit("error", {
             details: (0, error_1.getErrorMessage)(error62),
-            code
+            code: code18
           });
         }
         this.isPushPending = false;
@@ -25510,8 +25510,8 @@ var require_server = __commonJS({
           return;
         }
         const call = new server_call_1.Http2ServerCallStream(stream, handler, this.options);
-        call.once("callEnd", (code) => {
-          if (code === constants_1.Status.OK) {
+        call.once("callEnd", (code18) => {
+          if (code18 === constants_1.Status.OK) {
             this.callTracker.addCallSucceeded();
           } else {
             this.callTracker.addCallFailed();
@@ -25748,8 +25748,8 @@ var require_status_builder = __commonJS({
       /**
        * Adds a status code to the builder.
        */
-      withCode(code) {
-        this.code = code;
+      withCode(code18) {
+        this.code = code18;
         return this;
       }
       /**
@@ -31655,14 +31655,14 @@ function promiseAllObject(promisesObj) {
 }
 function randomString(length = 10) {
   const chars = "abcdefghijklmnopqrstuvwxyz";
-  let str = "";
+  let str2 = "";
   for (let i = 0; i < length; i++) {
-    str += chars[Math.floor(Math.random() * chars.length)];
+    str2 += chars[Math.floor(Math.random() * chars.length)];
   }
-  return str;
+  return str2;
 }
-function esc(str) {
-  return JSON.stringify(str);
+function esc(str2) {
+  return JSON.stringify(str2);
 }
 function slugify(input2) {
   return input2.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/[\s_-]+/g, "-").replace(/^-+|-+$/g, "");
@@ -31776,8 +31776,8 @@ var primitiveTypes = /* @__PURE__ */ new Set([
   "symbol",
   "undefined"
 ]);
-function escapeRegex(str) {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function escapeRegex(str2) {
+  return str2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 function clone(inst, def, params) {
   const cl = new inst._zod.constr(def ?? inst._zod.def);
@@ -32043,13 +32043,13 @@ function getSizableOrigin(input2) {
   return "unknown";
 }
 var highSurrogate = /[\uD800-\uDBFF]/;
-function codePointLength(str) {
-  const units = str.length;
-  if (!highSurrogate.test(str))
+function codePointLength(str2) {
+  const units = str2.length;
+  if (!highSurrogate.test(str2))
     return units;
   let count = units;
   for (let i = 0; i < units - 1; i++) {
-    if ((str.charCodeAt(i) & 64512) === 55296 && (str.charCodeAt(i + 1) & 64512) === 56320) {
+    if ((str2.charCodeAt(i) & 64512) === 55296 && (str2.charCodeAt(i + 1) & 64512) === 56320) {
       count--;
       i++;
     }
@@ -33646,9 +33646,9 @@ var asciiTabOrNewline = /[\t\n\r]/g;
 function stripTabAndNewline(value) {
   return value.replace(asciiTabOrNewline, "");
 }
-function urlHostnameOk(url2, hostname5) {
-  hostname5.lastIndex = 0;
-  return hostname5.test(url2.hostname);
+function urlHostnameOk(url2, hostname6) {
+  hostname6.lastIndex = 0;
+  return hostname6.test(url2.hostname);
 }
 function urlProtocolOk(url2, protocol) {
   protocol.lastIndex = 0;
@@ -33921,12 +33921,12 @@ function isIso7064Mod97(iban3) {
   let remainder = 0;
   const len = iban3.length;
   for (let i = 4; i < len; i++) {
-    const code = iban3.charCodeAt(i);
-    remainder = (code >= 65 ? remainder * 100 + (code - 55) : remainder * 10 + (code - 48)) % 97;
+    const code18 = iban3.charCodeAt(i);
+    remainder = (code18 >= 65 ? remainder * 100 + (code18 - 55) : remainder * 10 + (code18 - 48)) % 97;
   }
   for (let i = 0; i < 4; i++) {
-    const code = iban3.charCodeAt(i);
-    remainder = (code >= 65 ? remainder * 100 + (code - 55) : remainder * 10 + (code - 48)) % 97;
+    const code18 = iban3.charCodeAt(i);
+    remainder = (code18 >= 65 ? remainder * 100 + (code18 - 55) : remainder * 10 + (code18 - 48)) % 97;
   }
   return remainder === 1;
 }
@@ -43872,12 +43872,12 @@ function compileFn(schema, options2) {
   doc3.write(outputAccessor === null ? `return true;` : `return ${outputAccessor};`);
   const constantNames = ["INVALID", ...ctx.constants.keys()];
   const constantValues = [INVALID2, ...ctx.constants.values()];
-  const code = doc3.content.join("\n");
+  const code18 = doc3.content.join("\n");
   const fullCode = options2?.debug ? constantNames.length > 0 ? `// Constants: ${constantNames.join(", ")}
-${code}` : code : "";
+${code18}` : code18 : "";
   const F = Function;
   const factoryCode = `return (input) => {
-${code}
+${code18}
 }`;
   let fn;
   try {
@@ -52527,23 +52527,23 @@ var ServerResultSchema = union([
   CreateTaskResultSchema
 ]);
 var McpError = class _McpError extends Error {
-  constructor(code, message, data) {
-    super(`MCP error ${code}: ${message}`);
-    this.code = code;
+  constructor(code18, message, data) {
+    super(`MCP error ${code18}: ${message}`);
+    this.code = code18;
     this.data = data;
     this.name = "McpError";
   }
   /**
    * Factory method to create the appropriate error type based on the error code and data
    */
-  static fromError(code, message, data) {
-    if (code === ErrorCode.UrlElicitationRequired && data) {
+  static fromError(code18, message, data) {
+    if (code18 === ErrorCode.UrlElicitationRequired && data) {
       const errorData = data;
       if (errorData.elicitations) {
         return new UrlElicitationRequiredError(errorData.elicitations, message);
       }
     }
-    return new _McpError(code, message, data);
+    return new _McpError(code18, message, data);
   }
 };
 var UrlElicitationRequiredError = class extends McpError {
@@ -56588,7 +56588,7 @@ var StdioServerTransport = class {
 };
 
 // src/index.ts
-var import_node_os6 = require("node:os");
+var import_node_os7 = require("node:os");
 
 // src/config.ts
 var import_promises = require("node:fs/promises");
@@ -56617,13 +56617,13 @@ function decodeAgentKey(key) {
   const obj = data ?? {};
   if (obj.v !== 1) throw new KeyError("Esta vers\xE3o da chave do agente n\xE3o \xE9 suportada por este conector. Atualize o conector.");
   const fb = obj.firebase ?? {};
-  const str = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
-  const email3 = str(obj.email);
+  const str2 = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
+  const email3 = str2(obj.email);
   const password = typeof obj.password === "string" && obj.password ? obj.password : null;
-  const apiKey = str(fb.apiKey);
-  const projectId = str(fb.projectId);
-  const appId = str(fb.appId);
-  const authDomain = str(fb.authDomain) ?? (projectId ? `${projectId}.firebaseapp.com` : null);
+  const apiKey = str2(fb.apiKey);
+  const projectId = str2(fb.projectId);
+  const appId = str2(fb.appId);
+  const authDomain = str2(fb.authDomain) ?? (projectId ? `${projectId}.firebaseapp.com` : null);
   if (!email3 || !password || !apiKey || !projectId || !appId || !authDomain) {
     throw new KeyError("A chave do agente est\xE1 incompleta. Copie a chave inteira de novo no Frentes.");
   }
@@ -57076,18 +57076,18 @@ var CONSTANTS = {
    */
   SDK_VERSION: "${JSCORE_VERSION}"
 };
-var stringToByteArray$1 = function(str) {
+var stringToByteArray$1 = function(str2) {
   const out = [];
   let p = 0;
-  for (let i = 0; i < str.length; i++) {
-    let c = str.charCodeAt(i);
+  for (let i = 0; i < str2.length; i++) {
+    let c = str2.charCodeAt(i);
     if (c < 128) {
       out[p++] = c;
     } else if (c < 2048) {
       out[p++] = c >> 6 | 192;
       out[p++] = c & 63 | 128;
-    } else if ((c & 64512) === 55296 && i + 1 < str.length && (str.charCodeAt(i + 1) & 64512) === 56320) {
-      c = 65536 + ((c & 1023) << 10) + (str.charCodeAt(++i) & 1023);
+    } else if ((c & 64512) === 55296 && i + 1 < str2.length && (str2.charCodeAt(i + 1) & 64512) === 56320) {
+      c = 65536 + ((c & 1023) << 10) + (str2.charCodeAt(++i) & 1023);
       out[p++] = c >> 18 | 240;
       out[p++] = c >> 12 & 63 | 128;
       out[p++] = c >> 6 & 63 | 128;
@@ -57309,16 +57309,16 @@ var DecodeBase64StringError = class extends Error {
     this.name = "DecodeBase64StringError";
   }
 };
-var base64Encode = function(str) {
-  const utf8Bytes = stringToByteArray$1(str);
+var base64Encode = function(str2) {
+  const utf8Bytes = stringToByteArray$1(str2);
   return base643.encodeByteArray(utf8Bytes, true);
 };
-var base64urlEncodeWithoutPadding = function(str) {
-  return base64Encode(str).replace(/\./g, "");
+var base64urlEncodeWithoutPadding = function(str2) {
+  return base64Encode(str2).replace(/\./g, "");
 };
-var base64Decode = function(str) {
+var base64Decode = function(str2) {
   try {
-    return base643.decodeString(str, true);
+    return base643.decodeString(str2, true);
   } catch (e) {
     console.error("base64Decode failed: ", e);
   }
@@ -57475,9 +57475,9 @@ function validateIndexedDBOpenable() {
 }
 var ERROR_NAME = "FirebaseError";
 var FirebaseError = class _FirebaseError extends Error {
-  constructor(code, message, customData) {
+  constructor(code18, message, customData) {
     super(message);
-    this.code = code;
+    this.code = code18;
     this.customData = customData;
     this.name = ERROR_NAME;
     Object.setPrototypeOf(this, _FirebaseError.prototype);
@@ -57492,10 +57492,10 @@ var ErrorFactory = class {
     this.serviceName = serviceName;
     this.errors = errors;
   }
-  create(code, ...data) {
+  create(code18, ...data) {
     const customData = data[0] || {};
-    const fullCode = `${this.service}/${code}`;
-    const template = this.errors[code];
+    const fullCode = `${this.service}/${code18}`;
+    const template = this.errors[code18];
     const message = template ? replaceTemplate(template, customData) : "Error";
     const fullMessage = `${this.serviceName}: ${message} (${fullCode}).`;
     const error62 = new FirebaseError(fullCode, fullMessage, customData);
@@ -59019,13 +59019,13 @@ function _fail(authOrCode, ...rest) {
 function _createError(authOrCode, ...rest) {
   return createErrorInternal(authOrCode, ...rest);
 }
-function _errorWithCustomMessage(auth, code, message) {
+function _errorWithCustomMessage(auth, code18, message) {
   const errorMap2 = {
     ...prodErrorMap(),
-    [code]: message
+    [code18]: message
   };
   const factory = new ErrorFactory("auth", "Firebase", errorMap2);
-  return factory.create(code, {
+  return factory.create(code18, {
     appName: auth.name
   });
 }
@@ -59034,12 +59034,12 @@ function _serverAppCurrentUserOperationNotSupportedError(auth) {
 }
 function createErrorInternal(authOrCode, ...rest) {
   if (typeof authOrCode !== "string") {
-    const code = rest[0];
+    const code18 = rest[0];
     const fullParams = [...rest.slice(1)];
     if (fullParams[0]) {
       fullParams[0].appName = authOrCode.name;
     }
-    return authOrCode._errorFactory.create(code, ...fullParams);
+    return authOrCode._errorFactory.create(code18, ...fullParams);
   }
   return _DEFAULT_AUTH_ERROR_FACTORY.create(authOrCode, ...rest);
 }
@@ -59538,7 +59538,7 @@ var NetworkTimeout = class {
     });
   }
 };
-function _makeTaggedError(auth, code, response) {
+function _makeTaggedError(auth, code18, response) {
   const errorParams = {
     appName: auth.name
   };
@@ -59548,7 +59548,7 @@ function _makeTaggedError(auth, code, response) {
   if (response.phoneNumber) {
     errorParams.phoneNumber = response.phoneNumber;
   }
-  const error62 = _createError(auth, code, errorParams);
+  const error62 = _createError(auth, code18, errorParams);
   error62.customData._tokenResponse = response;
   return error62;
 }
@@ -61891,7 +61891,7 @@ var ActionCodeURL = class _ActionCodeURL {
       "apiKey"
       /* QueryField.API_KEY */
     ] ?? null;
-    const code = searchParams[
+    const code18 = searchParams[
       "oobCode"
       /* QueryField.CODE */
     ] ?? null;
@@ -61900,13 +61900,13 @@ var ActionCodeURL = class _ActionCodeURL {
       /* QueryField.MODE */
     ] ?? null);
     _assert(
-      apiKey && code && operation,
+      apiKey && code18 && operation,
       "argument-error"
       /* AuthErrorCode.ARGUMENT_ERROR */
     );
     this.apiKey = apiKey;
     this.operation = operation;
-    this.code = code;
+    this.code = code18;
     this.continueUrl = searchParams[
       "continueUrl"
       /* QueryField.CONTINUE_URL */
@@ -63307,12 +63307,12 @@ var UnicodeRangeTable = class {
 var B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-";
 var B64_MAP = /* @__PURE__ */ new Uint8Array(256);
 for (let i = 0; i < 64; i++) B64_MAP[B64.charCodeAt(i)] = i;
-var decodeVLQ = (str) => {
+var decodeVLQ = (str2) => {
   const res = [];
   let value = 0;
   let shift = 0;
-  for (let i = 0; i < str.length; i++) {
-    const digit = B64_MAP[str.charCodeAt(i)];
+  for (let i = 0; i < str2.length; i++) {
+    const digit = B64_MAP[str2.charCodeAt(i)];
     value |= (digit & 31) << shift;
     if ((digit & 32) === 0) {
       res.push(value);
@@ -63322,8 +63322,8 @@ var decodeVLQ = (str) => {
   }
   return res;
 };
-var decodeRanges = (str, isStride1) => {
-  const res = decodeVLQ(str);
+var decodeRanges = (str2, isStride1) => {
+  const res = decodeVLQ(str2);
   const numRanges = isStride1 ? res.length / 2 : res.length / 3;
   const out = new Uint32Array(numRanges * 3);
   let current = 0;
@@ -63337,8 +63337,8 @@ var decodeRanges = (str, isStride1) => {
   }
   return out;
 };
-var decodeOrbit = (str) => {
-  const res = decodeVLQ(str);
+var decodeOrbit = (str2) => {
+  const res = decodeVLQ(str2);
   const map2 = /* @__PURE__ */ new Map();
   let currentKey = 0;
   for (let i = 0; i < res.length; i += 2) {
@@ -63846,8 +63846,8 @@ var Utils = class Utils2 {
     }
     return out;
   }
-  static stringToRunes(str) {
-    const string4 = String(str);
+  static stringToRunes(str2) {
+    const string4 = String(str2);
     const runes = [];
     let i = 0;
     while (i < string4.length) {
@@ -63880,8 +63880,8 @@ var Utils = class Utils2 {
   * @param {string} str
   * @returns {string}
   */
-  static quoteMeta(str) {
-    return str.split("").map((s) => {
+  static quoteMeta(str2) {
+    return str2.split("").map((s) => {
       if (Utils2.METACHARACTERS.indexOf(s) >= 0) return `\\${s}`;
       return s;
     }).join("");
@@ -63899,20 +63899,20 @@ var Utils = class Utils2 {
     for (let i = 0; i < len; i++) res[i] = typedArray[i];
     return res;
   }
-  static stringToUtf8ByteArray(str) {
+  static stringToUtf8ByteArray(str2) {
     if (globalThis.TextEncoder) {
       if (!cachedNativeEncoder) cachedNativeEncoder = new TextEncoder();
-      return cachedNativeEncoder.encode(str);
+      return cachedNativeEncoder.encode(str2);
     } else {
       let out = [], p = 0;
-      for (let i = 0; i < str.length; i++) {
-        let c = str.charCodeAt(i);
+      for (let i = 0; i < str2.length; i++) {
+        let c = str2.charCodeAt(i);
         if (c < 128) out[p++] = c;
         else if (c < 2048) {
           out[p++] = c >> 6 | 192;
           out[p++] = c & 63 | 128;
-        } else if ((c & 64512) === Unicode.MIN_HIGH_SURROGATE && i + 1 < str.length && (str.charCodeAt(i + 1) & 64512) === Unicode.MIN_LOW_SURROGATE) {
-          c = Unicode.MIN_SUPPLEMENTARY_CODE_POINT + ((c & 1023) << 10) + (str.charCodeAt(++i) & 1023);
+        } else if ((c & 64512) === Unicode.MIN_HIGH_SURROGATE && i + 1 < str2.length && (str2.charCodeAt(i + 1) & 64512) === Unicode.MIN_LOW_SURROGATE) {
+          c = Unicode.MIN_SUPPLEMENTARY_CODE_POINT + ((c & 1023) << 10) + (str2.charCodeAt(++i) & 1023);
           out[p++] = c >> 18 | 240;
           out[p++] = c >> 12 & 63 | 128;
           out[p++] = c >> 6 & 63 | 128;
@@ -64273,17 +64273,17 @@ var Matcher = class Matcher2 {
   * @param {boolean} [javaMode=false] whether the replacement will be used in javaMode
   * @returns {string} the quoted string
   */
-  static quoteReplacement(str, javaMode = false) {
+  static quoteReplacement(str2, javaMode = false) {
     if (javaMode) {
-      if (str.indexOf("\\") < 0 && str.indexOf("$") < 0) return str;
-      return str.split("").map((s) => {
+      if (str2.indexOf("\\") < 0 && str2.indexOf("$") < 0) return str2;
+      return str2.split("").map((s) => {
         const c = s.codePointAt(0);
         if (c === Codepoint.CODES["\\"] || c === Codepoint.CODES["$"]) return `\\${s}`;
         return s;
       }).join("");
     }
-    if (str.indexOf("$") < 0) return str;
-    return str.split("").map((s) => {
+    if (str2.indexOf("$") < 0) return str2;
+    return str2.split("").map((s) => {
       if (s.codePointAt(0) === Codepoint.CODES["$"]) return "$$";
       return s;
     }).join("");
@@ -66465,13 +66465,13 @@ var RegexpWalker = class {
   }
 };
 var AhoCorasick = class {
-  constructor(words, alphabetSize) {
+  constructor(words2, alphabetSize) {
     const edges = /* @__PURE__ */ new Map();
     const parent = [0];
     const unit = [0];
     const depth = [0];
     const terminal = [0];
-    for (const word of words) {
+    for (const word of words2) {
       let node2 = 0;
       for (let i = 0; i < word.length; i++) {
         const key = node2 * alphabetSize + word[i];
@@ -66581,12 +66581,12 @@ var Prefilter = class Prefilter2 {
   }
   automaton16() {
     if (this.ac16 === null) {
-      const words = this.subs.map((s) => {
+      const words2 = this.subs.map((s) => {
         const arr = new Array(s.str.length);
         for (let i = 0; i < s.str.length; i++) arr[i] = s.str.charCodeAt(i);
         return arr;
       });
-      this.ac16 = new AhoCorasick(words, 65536);
+      this.ac16 = new AhoCorasick(words2, 65536);
     }
     return this.ac16;
   }
@@ -66626,13 +66626,13 @@ var PrefilterTree = class PrefilterTree2 {
   static leaf(re) {
     if (re.op !== Regexp.Op.LITERAL) return new Prefilter(Prefilter.Type.NONE);
     if (re.runes.length === 0 || (re.flags & RE2Flags.FOLD_CASE) !== 0) return new Prefilter(Prefilter.Type.NONE);
-    let str = "";
+    let str2 = "";
     for (let i = 0; i < re.runes.length; i++) {
       if (Unicode.isUnsearchable(re.runes[i])) return new Prefilter(Prefilter.Type.NONE);
-      str += String.fromCodePoint(re.runes[i]);
+      str2 += String.fromCodePoint(re.runes[i]);
     }
     const pf = new Prefilter(Prefilter.Type.EXACT);
-    pf.str = str;
+    pf.str = str2;
     pf.bytes = Utils.stringToUtf8ByteArray(pf.str);
     return pf;
   }
@@ -67606,8 +67606,8 @@ var CharClass = class CharClass2 {
   }
 };
 var StringIterator = class {
-  constructor(str) {
-    this.str = str;
+  constructor(str2) {
+    this.str = str2;
     this.position = 0;
   }
   pos() {
@@ -68159,7 +68159,7 @@ var Parser = class Parser2 {
     let s = 0;
     let lensub = array3.length;
     let lenout = 0;
-    let str = null;
+    let str2 = null;
     let strlen = 0;
     let strflags = 0;
     let start = 0;
@@ -68177,7 +68177,7 @@ var Parser = class Parser2 {
         }
         if (iflags === strflags) {
           let same = 0;
-          while (same < strlen && same < istrlen && str[same] === istr[same]) same++;
+          while (same < strlen && same < istrlen && str2[same] === istr[same]) same++;
           if (same > 0) {
             strlen = same;
             continue;
@@ -68189,7 +68189,7 @@ var Parser = class Parser2 {
       else {
         const prefix = this.newRegexp(Regexp.Op.LITERAL);
         prefix.flags = strflags;
-        prefix.runes = str.slice(0, strlen);
+        prefix.runes = str2.slice(0, strlen);
         for (let j = start; j < i; j++) {
           array3[s + j] = this.removeLeadingString(array3[s + j], strlen);
           this.checkLimits(array3[s + j]);
@@ -68200,7 +68200,7 @@ var Parser = class Parser2 {
         array3[lenout++] = re;
       }
       start = i;
-      str = istr;
+      str2 = istr;
       strlen = istrlen;
       strflags = iflags;
     }
@@ -68426,16 +68426,16 @@ var Parser = class Parser2 {
             case Codepoint.CODES["C"]:
               throw new RE2JSSyntaxException(Parser2.ERR_INVALID_ESCAPE, "\\C");
             case Codepoint.CODES["Q"]: {
-              let lit = t.rest();
-              const i = lit.indexOf("\\E");
+              let lit2 = t.rest();
+              const i = lit2.indexOf("\\E");
               if (i >= 0) {
-                lit = lit.substring(0, i);
-                t.skipString(lit);
+                lit2 = lit2.substring(0, i);
+                t.skipString(lit2);
                 t.skipString("\\E");
-              } else t.skipString(lit);
+              } else t.skipString(lit2);
               let j = 0;
-              while (j < lit.length) {
-                const codepoint = lit.codePointAt(j);
+              while (j < lit2.length) {
+                const codepoint = lit2.codePointAt(j);
                 this.literal(codepoint);
                 j += Utils.charCount(codepoint);
               }
@@ -69338,9 +69338,9 @@ var TranslateRegExpString = class TranslateRegExpString2 {
               continue;
             case "c":
               if (i + 2 < size) {
-                let code = data[i + 2].charCodeAt(0);
-                if (code >= 65 && code <= 90 || code >= 97 && code <= 122) {
-                  let val = code % 32;
+                let code18 = data[i + 2].charCodeAt(0);
+                if (code18 >= 65 && code18 <= 90 || code18 >= 97 && code18 <= 122) {
+                  let val = code18 % 32;
                   result += "\\x";
                   result += (val >> 4).toString(16).toUpperCase();
                   result += (val & 15).toString(16).toUpperCase();
@@ -69551,8 +69551,8 @@ var RE2JS = class RE2JS2 {
   * @param {string} str The string to be literalized
   * @returns {string} A literal string replacement
   */
-  static quote(str) {
-    return Utils.quoteMeta(str);
+  static quote(str2) {
+    return Utils.quoteMeta(str2);
   }
   /**
   * Quotes '\' and '$' in {@code str}, so that the returned string could be used in
@@ -69564,8 +69564,8 @@ var RE2JS = class RE2JS2 {
   * @param {boolean} [javaMode=false] whether the replacement will be used in javaMode
   * @returns {string} the quoted string
   */
-  static quoteReplacement(str, javaMode = false) {
-    return Matcher.quoteReplacement(str, javaMode);
+  static quoteReplacement(str2, javaMode = false) {
+    return Matcher.quoteReplacement(str2, javaMode);
   }
   /**
   * Translates a given regular expression string to ensure compatibility with RE2JS.
@@ -70609,9 +70609,9 @@ var Code = {
 };
 var FirestoreError = class extends FirebaseError {
   /** @hideconstructor */
-  constructor(code, message) {
-    super(code, message);
-    this.code = code;
+  constructor(code18, message) {
+    super(code18, message);
+    this.code = code18;
     this.message = message;
     this.toString = () => `${this.name}: [code=${this.code}]: ${this.message}`;
   }
@@ -70800,12 +70800,12 @@ var FieldPath$1 = class FieldPath extends BasePath {
     return identifierRegExp.test(segment);
   }
   canonicalString() {
-    return this.toArray().map((str) => {
-      str = str.replace(/\\/g, "\\\\").replace(/`/g, "\\`");
-      if (!FieldPath.isValidIdentifier(str)) {
-        str = "`" + str + "`";
+    return this.toArray().map((str2) => {
+      str2 = str2.replace(/\\/g, "\\\\").replace(/`/g, "\\`");
+      if (!FieldPath.isValidIdentifier(str2)) {
+        str2 = "`" + str2 + "`";
       }
-      return str;
+      return str2;
     }).join(".");
   }
   toString() {
@@ -74595,57 +74595,57 @@ function newTarget(path12, collectionGroup2 = null, orderBy2 = [], filters = [],
 function canonifyTarget(target) {
   const targetImpl = debugCast(target);
   if (targetImpl.memoizedCanonicalId === null) {
-    let str = targetImpl.path.canonicalString();
+    let str2 = targetImpl.path.canonicalString();
     if (targetImpl.collectionGroup !== null) {
-      str += "|cg:" + targetImpl.collectionGroup;
+      str2 += "|cg:" + targetImpl.collectionGroup;
     }
-    str += "|f:";
-    str += targetImpl.filters.map((f) => canonifyFilter(f)).join(",");
-    str += "|ob:";
-    str += targetImpl.orderBy.map((o) => canonifyOrderBy(o)).join(",");
+    str2 += "|f:";
+    str2 += targetImpl.filters.map((f) => canonifyFilter(f)).join(",");
+    str2 += "|ob:";
+    str2 += targetImpl.orderBy.map((o) => canonifyOrderBy(o)).join(",");
     if (!isNullOrUndefined(targetImpl.limit)) {
-      str += "|l:";
-      str += targetImpl.limit;
+      str2 += "|l:";
+      str2 += targetImpl.limit;
     }
     if (targetImpl.startAt) {
-      str += "|lb:";
-      str += targetImpl.startAt.inclusive ? "b:" : "a:";
-      str += targetImpl.startAt.position.map((p) => canonicalId(p)).join(",");
+      str2 += "|lb:";
+      str2 += targetImpl.startAt.inclusive ? "b:" : "a:";
+      str2 += targetImpl.startAt.position.map((p) => canonicalId(p)).join(",");
     }
     if (targetImpl.endAt) {
-      str += "|ub:";
-      str += targetImpl.endAt.inclusive ? "a:" : "b:";
-      str += targetImpl.endAt.position.map((p) => canonicalId(p)).join(",");
+      str2 += "|ub:";
+      str2 += targetImpl.endAt.inclusive ? "a:" : "b:";
+      str2 += targetImpl.endAt.position.map((p) => canonicalId(p)).join(",");
     }
-    targetImpl.memoizedCanonicalId = str;
+    targetImpl.memoizedCanonicalId = str2;
   }
   return targetImpl.memoizedCanonicalId;
 }
 function stringifyTarget(target) {
-  let str = target.path.canonicalString();
+  let str2 = target.path.canonicalString();
   if (target.collectionGroup !== null) {
-    str += " collectionGroup=" + target.collectionGroup;
+    str2 += " collectionGroup=" + target.collectionGroup;
   }
   if (target.filters.length > 0) {
-    str += `, filters: [${target.filters.map((f) => stringifyFilter(f)).join(", ")}]`;
+    str2 += `, filters: [${target.filters.map((f) => stringifyFilter(f)).join(", ")}]`;
   }
   if (!isNullOrUndefined(target.limit)) {
-    str += ", limit: " + target.limit;
+    str2 += ", limit: " + target.limit;
   }
   if (target.orderBy.length > 0) {
-    str += `, orderBy: [${target.orderBy.map((o) => stringifyOrderBy(o)).join(", ")}]`;
+    str2 += `, orderBy: [${target.orderBy.map((o) => stringifyOrderBy(o)).join(", ")}]`;
   }
   if (target.startAt) {
-    str += ", startAt: ";
-    str += target.startAt.inclusive ? "b:" : "a:";
-    str += target.startAt.position.map((p) => canonicalId(p)).join(",");
+    str2 += ", startAt: ";
+    str2 += target.startAt.inclusive ? "b:" : "a:";
+    str2 += target.startAt.position.map((p) => canonicalId(p)).join(",");
   }
   if (target.endAt) {
-    str += ", endAt: ";
-    str += target.endAt.inclusive ? "a:" : "b:";
-    str += target.endAt.position.map((p) => canonicalId(p)).join(",");
+    str2 += ", endAt: ";
+    str2 += target.endAt.inclusive ? "a:" : "b:";
+    str2 += target.endAt.position.map((p) => canonicalId(p)).join(",");
   }
-  return `Target(${str})`;
+  return `Target(${str2})`;
 }
 function targetEquals(left, right) {
   if (left.limit !== right.limit) {
@@ -74895,8 +74895,8 @@ var RpcCode;
   RpcCode2[RpcCode2["UNAVAILABLE"] = 14] = "UNAVAILABLE";
   RpcCode2[RpcCode2["DATA_LOSS"] = 15] = "DATA_LOSS";
 })(RpcCode || (RpcCode = {}));
-function isPermanentError(code) {
-  switch (code) {
+function isPermanentError(code18) {
+  switch (code18) {
     case Code.OK:
       return fail(64938);
     case Code.CANCELLED:
@@ -74923,18 +74923,18 @@ function isPermanentError(code) {
     case Code.DATA_LOSS:
       return true;
     default:
-      return fail(15467, { code });
+      return fail(15467, { code: code18 });
   }
 }
-function isPermanentWriteError(code) {
-  return isPermanentError(code) && code !== Code.ABORTED;
+function isPermanentWriteError(code18) {
+  return isPermanentError(code18) && code18 !== Code.ABORTED;
 }
-function mapCodeFromRpcCode(code) {
-  if (code === void 0) {
+function mapCodeFromRpcCode(code18) {
+  if (code18 === void 0) {
     logError("GRPC error has no .code");
     return Code.UNKNOWN;
   }
-  switch (code) {
+  switch (code18) {
     case RpcCode.OK:
       return Code.OK;
     case RpcCode.CANCELLED:
@@ -74970,7 +74970,7 @@ function mapCodeFromRpcCode(code) {
     case RpcCode.DATA_LOSS:
       return Code.DATA_LOSS;
     default:
-      return fail(39323, { code });
+      return fail(39323, { code: code18 });
   }
 }
 var ObjectMap = class {
@@ -75868,8 +75868,8 @@ var JsonProtoSerializer = class {
   }
 };
 function fromRpcStatus(status) {
-  const code = status.code === void 0 ? Code.UNKNOWN : mapCodeFromRpcCode(status.code);
-  return new FirestoreError(code, status.message || "");
+  const code18 = status.code === void 0 ? Code.UNKNOWN : mapCodeFromRpcCode(status.code);
+  return new FirestoreError(code18, status.message || "");
 }
 function toInt32Proto(serializer, val) {
   if (serializer.useProto3Json || isNullOrUndefined(val)) {
@@ -77369,8 +77369,8 @@ var GrpcConnection = class {
     });
     stream.on("error", (grpcError) => {
       logDebug(LOG_TAG$h, `RPC '${rpcName}' ${streamId} failed with error:`, grpcError);
-      const code = mapCodeFromRpcCode(grpcError.code);
-      responseDeferred.reject(new FirestoreError(code, grpcError.message));
+      const code18 = mapCodeFromRpcCode(grpcError.code);
+      responseDeferred.reject(new FirestoreError(code18, grpcError.message));
     });
     return responseDeferred.promise;
   }
@@ -77426,8 +77426,8 @@ var GrpcConnection = class {
     grpcStream.on("error", (grpcError) => {
       if (!closed) {
         logWarn(LOG_TAG$h, `RPC '${rpcName}' stream ${streamId} error. Code:`, grpcError.code, "Message:", grpcError.message);
-        const code = mapCodeFromRpcCode(grpcError.code);
-        close(new FirestoreError(code, grpcError.message));
+        const code18 = mapCodeFromRpcCode(grpcError.code);
+        close(new FirestoreError(code18, grpcError.message));
       }
     });
     logDebug(LOG_TAG$h, `Opening RPC '${rpcName}' stream ${streamId} to ${this.databaseInfo.host}`);
@@ -87942,11 +87942,11 @@ var CoreReverse = class {
         }
       }
       case "STRING": {
-        const str = evaluated.value?.stringValue;
+        const str2 = evaluated.value?.stringValue;
         const segmenter = new Intl.Segmenter(void 0, {
           granularity: "grapheme"
         });
-        const segmentsIterable = segmenter.segment(str);
+        const segmentsIterable = segmenter.segment(str2);
         const graphemes = Array.from(segmentsIterable, (segment) => segment.segment);
         const reversedGraphemes = graphemes.reverse();
         return EvaluateResult.newValue({
@@ -87975,17 +87975,17 @@ var CoreReplaceAll = class {
     throw new Error("Unimplemented");
   }
 };
-function getUnicodePointCount(str) {
+function getUnicodePointCount(str2) {
   let count = 0;
-  for (let i = 0; i < str.length; i++) {
-    const codePoint = str.codePointAt(i);
+  for (let i = 0; i < str2.length; i++) {
+    const codePoint = str2.codePointAt(i);
     if (codePoint === void 0) {
       return void 0;
     }
     if (codePoint <= 65535) {
       if (codePoint >= 55296 && codePoint <= 57343) {
         if (codePoint <= 56319) {
-          const nextCodePoint = str.codePointAt(i + 1);
+          const nextCodePoint = str2.codePointAt(i + 1);
           if (nextCodePoint === void 0 || !(nextCodePoint >= 56320 && nextCodePoint <= 57343)) {
             count += 1;
           } else {
@@ -88027,16 +88027,16 @@ var CoreCharLength = class {
     }
   }
 };
-function getUtf8ByteLength(str) {
+function getUtf8ByteLength(str2) {
   let byteLength = 0;
-  for (let i = 0; i < str.length; i++) {
-    const codePoint = str.codePointAt(i);
+  for (let i = 0; i < str2.length; i++) {
+    const codePoint = str2.codePointAt(i);
     if (codePoint === void 0) {
       return void 0;
     }
     if (codePoint >= 55296 && codePoint <= 57343) {
       if (codePoint <= 56319) {
-        const lowSurrogate = str.codePointAt(i + 1);
+        const lowSurrogate = str2.codePointAt(i + 1);
         if (lowSurrogate === void 0 || !(lowSurrogate >= 56320 && lowSurrogate <= 57343)) {
           return void 0;
         }
@@ -94961,9 +94961,9 @@ function applyFirestoreDataConverter(converter, value, options2) {
 }
 var encoder = newTextEncoder();
 function lengthPrefixedString(o) {
-  const str = JSON.stringify(o);
-  const l = encoder.encode(str).byteLength;
-  return `${l}${str}`;
+  const str2 = JSON.stringify(o);
+  const l = encoder.encode(str2).byteLength;
+  return `${l}${str2}`;
 }
 var meta3 = {
   metadata: {
@@ -95158,9 +95158,9 @@ var BundleBuilder = class {
    * @param bundleElement - A ProtoBundleElement that is expected to be Proto3 JSON compatible.
    */
   lengthPrefixedString(bundleElement) {
-    const str = JSON.stringify(bundleElement);
-    const l = encoder.encode(str).byteLength;
-    return `${l}${str}`;
+    const str2 = JSON.stringify(bundleElement);
+    const l = encoder.encode(str2).byteLength;
+    return `${l}${str2}`;
   }
   /**
    * Construct a serialized string containing document and query information that has previously
@@ -95731,8 +95731,8 @@ function notConfigured() {
     "Depois chame a ferramenta de novo. N\xE3o pe\xE7a a senha do agente nem tente entrar de outro jeito."
   ].join("\n");
 }
-function authMessage(code) {
-  switch (code) {
+function authMessage(code18) {
+  switch (code18) {
     case "auth/invalid-credential":
     case "auth/wrong-password":
     case "auth/user-not-found":
@@ -95748,7 +95748,7 @@ function authMessage(code) {
     case "auth/network-request-failed":
       return { error: "Sem conex\xE3o com o Frentes (falha de rede). Verifique a internet e tente de novo.", retry: true };
     default:
-      return { error: `N\xE3o foi poss\xEDvel entrar no Frentes como o agente (${code || "erro desconhecido"}). Tente de novo.`, retry: true };
+      return { error: `N\xE3o foi poss\xEDvel entrar no Frentes como o agente (${code18 || "erro desconhecido"}). Tente de novo.`, retry: true };
   }
 }
 function startLogin(k) {
@@ -95760,8 +95760,8 @@ function startLogin(k) {
       const db = initializeFirestore(app, { ignoreUndefinedProperties: true });
       return { uid: cred.user.uid, db, auth };
     } catch (e) {
-      const code = e.code ?? "";
-      return authMessage(code);
+      const code18 = e.code ?? "";
+      return authMessage(code18);
     }
   })();
   return { app, result };
@@ -95800,11 +95800,11 @@ async function deleteRevokedAccount(k, login, uid, db, auth) {
     await deleteUser(user);
   } catch (e) {
     deletionFailed.add(k.key);
-    const code = e.code ?? e.message;
-    log(`n\xE3o foi poss\xEDvel apagar a conta do agente revogado (${code}); tenta de novo na pr\xF3xima inicializa\xE7\xE3o`);
+    const code18 = e.code ?? e.message;
+    log(`n\xE3o foi poss\xEDvel apagar a conta do agente revogado (${code18}); tenta de novo na pr\xF3xima inicializa\xE7\xE3o`);
     return {
       deleted: false,
-      note: `N\xE3o foi poss\xEDvel apagar a conta de acesso dele agora (${code}); o conector tenta de novo quando o programa de IA (Claude Code ou Codex) for reiniciado.`
+      note: `N\xE3o foi poss\xEDvel apagar a conta de acesso dele agora (${code18}); o conector tenta de novo quando o programa de IA (Claude Code ou Codex) for reiniciado.`
     };
   }
   log("conta de acesso do agente revogado apagada");
@@ -95836,8 +95836,8 @@ async function openAgent(k) {
   try {
     snap = await getDoc(doc(res.db, "agents", res.uid));
   } catch (e) {
-    const code = e.code ?? "";
-    const message = code === "permission-denied" ? "O Frentes n\xE3o deixou ler o registro deste agente. O agente pode ter sido removido; fale com o dono." : `N\xE3o foi poss\xEDvel ler o registro do agente no Frentes (${code || e.message}). Tente de novo.`;
+    const code18 = e.code ?? "";
+    const message = code18 === "permission-denied" ? "O Frentes n\xE3o deixou ler o registro deste agente. O agente pode ter sido removido; fale com o dono." : `N\xE3o foi poss\xEDvel ler o registro do agente no Frentes (${code18 || e.message}). Tente de novo.`;
     return { warning: `A chave (${k.label}) n\xE3o funcionou. ${message}`, message };
   }
   if (!snap.exists()) {
@@ -95965,8 +95965,8 @@ function blockToMarkdown(node2, opts) {
       return indentLines(blocksToMarkdown(node2.content, opts), "> ").replace(/^> $/gm, ">");
     case "codeBlock": {
       const lang = typeof node2.attrs?.language === "string" ? node2.attrs.language : "";
-      const code = (node2.content ?? []).map((c) => c.text ?? "").join("");
-      return "```" + lang + "\n" + code + "\n```";
+      const code18 = (node2.content ?? []).map((c) => c.text ?? "").join("");
+      return "```" + lang + "\n" + code18 + "\n```";
     }
     case "horizontalRule":
       return "---";
@@ -96208,11 +96208,11 @@ function parseBlocks(lines) {
     }
     const fence = FENCE_RE.exec(line);
     if (fence) {
-      const code = [];
+      const code18 = [];
       i++;
-      while (i < lines.length && !new RegExp("^\\s*" + fence[1] + "\\s*$").test(lines[i])) code.push(lines[i++]);
+      while (i < lines.length && !new RegExp("^\\s*" + fence[1] + "\\s*$").test(lines[i])) code18.push(lines[i++]);
       i++;
-      const text = code.join("\n");
+      const text = code18.join("\n");
       out.push({
         type: "codeBlock",
         attrs: { language: fence[2] || null },
@@ -96511,10 +96511,10 @@ function firestoreCode(e) {
   return e.code ?? "";
 }
 function describe3(e) {
-  const code = firestoreCode(e);
-  if (code === "permission-denied") return "o Frentes recusou o acesso (sem permiss\xE3o)";
-  if (code === "unavailable") return "o Frentes est\xE1 inacess\xEDvel (verifique a internet)";
-  return code || e?.message || "erro desconhecido";
+  const code18 = firestoreCode(e);
+  if (code18 === "permission-denied") return "o Frentes recusou o acesso (sem permiss\xE3o)";
+  if (code18 === "unavailable") return "o Frentes est\xE1 inacess\xEDvel (verifique a internet)";
+  return code18 || e?.message || "erro desconhecido";
 }
 function withId(snap) {
   return snap.docs.map((d) => ({ ...d.data(), id: d.id }));
@@ -97076,8 +97076,8 @@ async function returnToOwner(ctx, taskId, summary) {
 // src/plantao/cli.ts
 var import_node_child_process3 = require("node:child_process");
 var import_node_fs2 = require("node:fs");
-var import_promises7 = require("node:fs/promises");
-var import_node_os5 = require("node:os");
+var import_promises8 = require("node:fs/promises");
+var import_node_os6 = require("node:os");
 
 // src/plantao/files.ts
 var import_promises3 = require("node:fs/promises");
@@ -97307,8 +97307,8 @@ async function renameRetry(from, to, ren = import_promises3.rename, waitsMs = [2
     try {
       return await ren(from, to);
     } catch (e) {
-      const code = e.code;
-      if (i >= waitsMs.length || !code || !BUSY_CODES.has(code)) throw e;
+      const code18 = e.code;
+      if (i >= waitsMs.length || !code18 || !BUSY_CODES.has(code18)) throw e;
       await new Promise((r) => setTimeout(r, waitsMs[i]));
     }
   }
@@ -97357,11 +97357,32 @@ async function runningPlantao(status, probe, selfPid) {
   const cmd = await probe.commandLine(status.pid).catch(() => null);
   return cmd === null ? true : isPlantaoCommandLine(cmd);
 }
+var num = (v) => typeof v === "number" && Number.isFinite(v) ? v : void 0;
+function readPermissionMarks(v) {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return {};
+  const out = {};
+  for (const [k, raw] of Object.entries(v)) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+    const r = raw;
+    const p = r.pending;
+    const mark = {};
+    if (p && typeof p === "object" && num(p.askedAt) !== void 0 && num(p.pid) !== void 0) mark.pending = { askedAt: num(p.askedAt), pid: num(p.pid) };
+    if (num(r.allSince) !== void 0) mark.allSince = num(r.allSince);
+    if (num(r.answeredAt) !== void 0) mark.answeredAt = num(r.answeredAt);
+    if (Object.keys(mark).length) out[k] = mark;
+  }
+  return out;
+}
 async function readState(file2) {
   const d = await readJson(file2);
   const q = d?.queue ?? {};
   const obj = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
-  return { queue: { active: obj(q.active), handled: obj(q.handled) }, waits: obj(d?.waits), sessions: readSessionRecords(d?.sessions) };
+  return {
+    queue: { active: obj(q.active), handled: obj(q.handled) },
+    waits: obj(d?.waits),
+    sessions: readSessionRecords(d?.sessions),
+    permissions: readPermissionMarks(d?.permissions)
+  };
 }
 var writeState = (file2, s) => writeAtomic(file2, JSON.stringify(s, null, 2) + "\n");
 async function updateState(file2, fn) {
@@ -97424,8 +97445,8 @@ function frentesPaths(home, platform = process.platform) {
 var import_node_child_process2 = require("node:child_process");
 var import_node_crypto2 = require("node:crypto");
 var import_node_fs = require("node:fs");
-var import_promises6 = require("node:fs/promises");
-var import_node_os4 = require("node:os");
+var import_promises7 = require("node:fs/promises");
+var import_node_os5 = require("node:os");
 var import_node_path10 = __toESM(require("node:path"), 1);
 var import_node_readline = require("node:readline");
 
@@ -97469,7 +97490,78 @@ function noStartText(programName, host) {
   return `Abri uma janela do ${programName} em ${cleanText(host, 60) || "seu computador"} para trabalhar nesta tarefa, mas a sess\xE3o n\xE3o come\xE7ou em 10 minutos (o programa pode estar esperando a sua aprova\xE7\xE3o na janela, ou a janela n\xE3o abriu). N\xE3o vou tentar de novo sozinho: responda aqui quando quiser que eu tente outra vez.`;
 }
 function waitingApprovalText(host) {
-  return `Estou parado esperando a sua aprova\xE7\xE3o na janela aberta em ${cleanText(host, 60) || "seu computador"}. Aprove ou recuse l\xE1 para eu continuar.`;
+  const pc = cleanText(host, 60) || "seu computador";
+  return [
+    `Parei no meio do trabalho: o programa em que eu rodo pediu uma confirma\xE7\xE3o antes de continuar, e essa confirma\xE7\xE3o s\xF3 d\xE1 para responder na janela aberta no computador ${pc}. N\xE3o consegui trazer a pergunta para c\xE1.`,
+    "",
+    `Para eu seguir, v\xE1 ao computador ${pc}, olhe a janela "Agente Frentes" desta tarefa e escolha permitir ou recusar. Se n\xE3o puder ir at\xE9 l\xE1 agora, a tarefa fica parada me esperando, sem problema.`
+  ].join("\n");
+}
+function oneLine(s, max) {
+  const flat = String(s ?? "").replace(/[\u0000-\u001f\u007f-\u009f]/g, " ").replace(/\s+/g, " ").trim();
+  if (flat.length <= max) return flat;
+  return `${flat.slice(0, Math.max(0, max - 1)).trimEnd()}\u2026`;
+}
+var lit = (s, max = 200) => markdownLiteral(oneLine(s, max));
+var code = (s, max) => "`" + oneLine(s, max).replace(/`/g, "'") + "`";
+var CONTENT_KEYS = /* @__PURE__ */ new Set(["content", "old_string", "new_string", "new_source", "text", "body", "data", "edits"]);
+var str = (v) => typeof v === "string" && v.trim() ? v : null;
+function mcpLabel(name5) {
+  const m = /^mcp__(.+?)__(.+)$/.exec(name5);
+  if (!m) return null;
+  const words2 = m[1].replace(/^plugin_/, "").split(/[_-]+/).filter(Boolean);
+  const server2 = words2.filter((w, i) => w !== words2[i - 1]).join(" ");
+  return `usar ${lit(server2, 60)} (${lit(m[2].replace(/[_-]+/g, " "), 60)})`;
+}
+function inputSummary(input2) {
+  const parts = [];
+  for (const [k, v] of Object.entries(input2)) {
+    if (parts.length >= 3) break;
+    if (CONTENT_KEYS.has(k)) continue;
+    if (typeof v !== "string" && typeof v !== "number" && typeof v !== "boolean") continue;
+    parts.push(`${lit(k.replace(/[_-]+/g, " "), 40)}: ${lit(v, 80)}`);
+  }
+  return parts.length ? `, com ${parts.join("; ")}` : "";
+}
+function permissionWhat(p) {
+  const { tool, input: input2 } = p;
+  const where3 = (v) => lit(str(v) ?? str(p.cwd) ?? "a pasta de trabalho", 300);
+  switch (tool) {
+    case "Bash": {
+      const desc = str(input2.description)?.trim().replace(/[\s.;:!]+$/, "");
+      const host = cleanText(p.host, 60);
+      return `rodar este comando ${host ? `no computador ${lit(host, 60)}` : "no seu computador"}: ${code(input2.command, 300)}${desc ? `, para ${lit(desc, 200)}` : ""}`;
+    }
+    case "Read":
+      return `ler arquivos em ${where3(input2.file_path)}`;
+    case "Glob":
+    case "Grep":
+    case "LS":
+      return `ler arquivos em ${where3(input2.path)}`;
+    case "Edit":
+    case "MultiEdit":
+      return `alterar o arquivo ${where3(input2.file_path)}`;
+    case "NotebookEdit":
+      return `alterar o arquivo ${where3(input2.notebook_path)}`;
+    case "Write":
+      if (p.fileExists === false) return `criar o arquivo ${where3(input2.file_path)}`;
+      if (p.fileExists === true) return `alterar o arquivo ${where3(input2.file_path)}`;
+      return `gravar o arquivo ${where3(input2.file_path)}`;
+    case "WebFetch":
+      return `abrir a p\xE1gina ${lit(input2.url, 300)}`;
+    case "WebSearch":
+      return `pesquisar na internet por "${lit(input2.query, 200)}"`;
+  }
+  return mcpLabel(tool) ?? `usar a ferramenta ${lit(tool.replace(/[_-]+/g, " "), 60)}${inputSummary(input2)}`;
+}
+function permissionQuestion(p) {
+  return [
+    "Preciso da sua permiss\xE3o para continuar.",
+    "",
+    `Quero ${permissionWhat(p)}.`,
+    "",
+    "Responda **sim** para permitir, **sim para tudo** para eu n\xE3o perguntar de novo nesta tarefa, ou **n\xE3o** para recusar (se quiser, diga o que devo fazer no lugar)."
+  ].join("\n");
 }
 function wakePrompt(p) {
   return `Chamado do plant\xE3o do Frentes nesta mesma sess\xE3o: h\xE1 um pedido novo do modo autom\xE1tico para a mesma tarefa. Leia a tarefa de novo antes de agir. ${sessionPrompt(p)}`;
@@ -97754,16 +97846,92 @@ var ProgramCache = class {
   }
 };
 
-// src/plantao/stall.ts
-var import_node_path9 = __toESM(require("node:path"), 1);
+// src/plantao/permission.ts
+var import_promises5 = require("node:fs/promises");
+var import_node_os4 = require("node:os");
 
 // src/plantao/vigia.ts
 var import_node_child_process = require("node:child_process");
 var import_promises4 = require("node:fs/promises");
-var import_node_path8 = __toESM(require("node:path"), 1);
+var import_node_path9 = __toESM(require("node:path"), 1);
 
 // src/plantao/wait.ts
 var import_node_os3 = require("node:os");
+
+// src/plantao/stall.ts
+var import_node_path8 = __toESM(require("node:path"), 1);
+var SILENCE_MS = 30 * 6e4;
+var TURN_ENDED_MS = 5 * 6e4;
+var WINDOW_SCAN_MS = 6e4;
+var WINDOW_GRACE_MS = 6e4;
+var WINDOW_MISSES = 2;
+var SIGNAL_MAX_AGE_MS = 24 * 60 * 6e4;
+function signalFile(paths, agentId, taskId) {
+  return import_node_path8.default.join(paths.signals, `${watchName(agentId, taskId)}.json`);
+}
+function parseSignal(text) {
+  if (!text) return null;
+  try {
+    const at = JSON.parse(text).at;
+    return typeof at === "number" && Number.isFinite(at) ? at : null;
+  } catch {
+    return null;
+  }
+}
+function lastSignal(i) {
+  return Math.max(i.openedAt, i.toolAt ?? 0, i.transcriptAt ?? 0, i.snap?.stateAt ?? 0, i.snap?.lastAgentAt ?? 0);
+}
+function stallDecision(i) {
+  const s = i.snap;
+  if (!s || i.warned || s.completed || s.assigneeId !== i.agentId || s.status !== "working") return null;
+  if (i.windowGone) return "janela_fechada";
+  const quiet = i.now - lastSignal(i);
+  if (i.watcherAlive) return quiet >= TURN_ENDED_MS ? "vez_terminou" : null;
+  return quiet >= SILENCE_MS ? "sem_sinal" : null;
+}
+function windowStep(prev, found, now) {
+  if (found) return { misses: 0, lastAt: now, gone: false };
+  if (prev && now - prev.lastAt < WINDOW_SCAN_MS) return { ...prev, gone: prev.misses >= WINDOW_MISSES };
+  const misses = (prev?.misses ?? 0) + 1;
+  return { misses, lastAt: now, gone: misses >= WINDOW_MISSES };
+}
+var where2 = (host) => cleanText(host, 60) || "seu computador";
+function stallText(kind, host) {
+  if (kind === "janela_fechada") {
+    return `A janela em que eu trabalhava nesta tarefa foi fechada em ${where2(host)} antes de eu terminar. Responda aqui quando quiser que eu continue.`;
+  }
+  if (kind === "vez_terminou") {
+    return `Terminei a minha vez nesta tarefa sem devolver nem perguntar; veja a janela em ${where2(host)} ou responda aqui dizendo como seguir.`;
+  }
+  return `Estou h\xE1 30 minutos sem dar sinal nesta tarefa em ${where2(host)} (pode ser um erro de conex\xE3o ou um comando demorado). Veja a janela, ou responda aqui quando quiser que eu continue.`;
+}
+function stopFailureReason(stdin) {
+  try {
+    const d = JSON.parse(stdin);
+    const msg = typeof d.last_assistant_message === "string" ? d.last_assistant_message : "";
+    const err = typeof d.error === "string" ? d.error : "";
+    return cleanText(msg || err, 120);
+  } catch {
+    return "";
+  }
+}
+function stopFailureText(reason, host) {
+  const why = reason ? ` (${markdownLiteral(cleanText(reason, 120))})` : "";
+  return `Minha sess\xE3o parou por um erro do Claude Code${why} em ${where2(host)}. Responda aqui quando quiser que eu continue.`;
+}
+function oldSignalFiles(files, now, maxAgeMs = SIGNAL_MAX_AGE_MS) {
+  return files.filter((f) => now - f.mtimeMs > maxAgeMs).map((f) => f.file);
+}
+
+// src/plantao/wait.ts
+function processAlive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    return e.code === "EPERM";
+  }
+}
 function autoSession(env) {
   if (env.FRENTES_AUTO !== "1") return null;
   const taskId = cleanId(env.FRENTES_TASK_ID ?? "");
@@ -97810,6 +97978,7 @@ async function avisarEspera(args, env = process.env, home = (0, import_node_os3.
     const state = await readState(paths.state);
     const warnedAt = state.waits[key];
     if (resumed && warnedAt === void 0) return 0;
+    if (!resumed && permissionPending(state.permissions[key], Date.now(), processAlive)) return 0;
     const res = await getSessions();
     const ctx = res.ok ? res.agents.find((a) => a.uid === session.agentId) : void 0;
     if (!ctx) {
@@ -97856,9 +98025,9 @@ function watchName(agentId, taskId) {
 function watchFiles(paths, agentId, taskId) {
   const name5 = watchName(agentId, taskId);
   return {
-    presence: import_node_path8.default.join(paths.watchers, `${name5}.json`),
-    call: import_node_path8.default.join(paths.calls, `${name5}.json`),
-    receipt: import_node_path8.default.join(paths.calls, `${name5}.recebido`)
+    presence: import_node_path9.default.join(paths.watchers, `${name5}.json`),
+    call: import_node_path9.default.join(paths.calls, `${name5}.json`),
+    receipt: import_node_path9.default.join(paths.calls, `${name5}.recebido`)
   };
 }
 function parsePresence(text) {
@@ -97898,7 +98067,7 @@ function vigiaTick(t) {
   return { kind: "esperar" };
 }
 var SHELLS = /* @__PURE__ */ new Set(["bash", "sh", "zsh", "dash", "fish", "ksh", "cmd", "powershell", "pwsh", "env", "nohup"]);
-var baseName2 = (name5) => import_node_path8.default.win32.basename(name5.replace(/\\/g, "/").split("/").pop() ?? name5).toLowerCase().replace(/\.exe$/, "");
+var baseName2 = (name5) => import_node_path9.default.win32.basename(name5.replace(/\\/g, "/").split("/").pop() ?? name5).toLowerCase().replace(/\.exe$/, "");
 function pickWatchPid(rows, selfPid, fallbackPpid) {
   const byPid = new Map(rows.map((r) => [r.pid, r]));
   let cur = byPid.get(selfPid);
@@ -97954,7 +98123,7 @@ async function listWatchEntries(paths) {
     for (const name5 of await (0, import_promises4.readdir)(dir).catch(() => [])) {
       const kind = pick2(name5);
       if (!kind) continue;
-      const file2 = import_node_path8.default.join(dir, name5);
+      const file2 = import_node_path9.default.join(dir, name5);
       const s = await (0, import_promises4.stat)(file2).catch(() => null);
       if (!s?.isFile()) continue;
       out.push({ file: file2, kind, text: kind === "recibo" ? null : await readText(file2), mtimeMs: s.mtimeMs });
@@ -98070,11 +98239,11 @@ function capture(command2, args, timeoutMs = 15e3) {
       clearTimeout(timer);
       resolve(null);
     });
-    child.on("close", (code) => {
+    child.on("close", (code18) => {
       if (done) return;
       done = true;
       clearTimeout(timer);
-      resolve(code === 0 ? out : null);
+      resolve(code18 === 0 ? out : null);
     });
   });
 }
@@ -98094,7 +98263,7 @@ function readHookStdin(ms = 2e3) {
     process.stdin.on("error", end);
   });
 }
-function processAlive(pid) {
+function processAlive2(pid) {
   try {
     process.kill(pid, 0);
     return true;
@@ -98122,7 +98291,7 @@ function realVigiaDeps(paths) {
     pid: process.pid,
     now: Date.now,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
-    alive: processAlive,
+    alive: processAlive2,
     window: realWindow,
     stdin: () => readHookStdin(),
     stderr: (text) => new Promise((r) => process.stderr.write(text.endsWith("\n") ? text : text + "\n", () => r())),
@@ -98156,87 +98325,216 @@ function receiptState(t, waitMs = RECEIPT_WAIT_MS) {
   return t.elapsedMs >= waitMs ? "plano_b" : "esperar";
 }
 
-// src/plantao/stall.ts
-var SILENCE_MS = 30 * 6e4;
-var TURN_ENDED_MS = 5 * 6e4;
-var WINDOW_SCAN_MS = 6e4;
-var WINDOW_GRACE_MS = 6e4;
-var WINDOW_MISSES = 2;
-var SIGNAL_MAX_AGE_MS = 24 * 60 * 6e4;
-function signalFile(paths, agentId, taskId) {
-  return import_node_path9.default.join(paths.signals, `${watchName(agentId, taskId)}.json`);
+// src/plantao/permission.ts
+var YES = /* @__PURE__ */ new Set(["sim", "s", "pode", "ok", "autorizo", "permito", "libero"]);
+var NO = /* @__PURE__ */ new Set(["nao", "n", "negado", "recuso"]);
+function words(text) {
+  return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
 }
-function parseSignal(text) {
-  if (!text) return null;
+function parseAnswer(raw) {
+  const text = oneLine(raw, 1e3);
+  const w = words(text);
+  const starts = (...seq) => seq.every((s, i) => w[i] === s);
+  if (starts("sim", "para", "tudo") || starts("sim", "pra", "tudo") || starts("pode", "tudo")) return { kind: "all" };
+  if (w.length && YES.has(w[0])) return { kind: "yes" };
+  if (!w.length) return { kind: "no", message: "O dono recusou este pedido." };
+  if (NO.has(w[0])) return { kind: "no", message: w.length > 1 ? `O dono recusou este pedido. Ele disse: ${text}` : "O dono recusou este pedido." };
+  return { kind: "no", message: `O dono n\xE3o autorizou este pedido. Ele respondeu: ${text}` };
+}
+function decisionJson(a) {
+  const decision = a.kind === "no" ? { behavior: "deny", message: a.message } : { behavior: "allow" };
+  return JSON.stringify({ hookSpecificOutput: { hookEventName: "PermissionRequest", decision } });
+}
+function replyText(body) {
+  const strip = (n) => ({ ...n, ...n.content ? { content: n.content.filter((c) => c.type !== "mention").map(strip) } : {} });
+  return body && typeof body === "object" ? tiptapToPlainText(strip(body)) : "";
+}
+function ownerReply(activity, ownerId, after) {
+  const first = activity.filter((a) => a.type === "comment" && a.authorId === ownerId && a.createdAt > after).sort((a, b) => a.createdAt - b.createdAt)[0];
+  return first ? { at: first.createdAt, text: replyText(first.body) } : null;
+}
+function allowAllActive(mark, windowOpenedAt) {
+  if (mark?.allSince === void 0) return false;
+  return windowOpenedAt === void 0 || mark.allSince >= windowOpenedAt;
+}
+function permissionPending(mark, now, alive, maxMs = HOOK_TIMEOUT_MS) {
+  const p = mark?.pending;
+  return !!p && now - p.askedAt < maxMs && alive(p.pid);
+}
+function holdForPermission(eventAt, mark, now, alive) {
+  if (permissionPending(mark, now, alive)) return true;
+  return mark?.answeredAt !== void 0 && eventAt <= mark.answeredAt;
+}
+function withoutAllowAll(s, key) {
+  const cur = s.permissions[key];
+  if (cur?.allSince === void 0) return s;
+  const { allSince: _drop, ...rest } = cur;
+  const permissions = { ...s.permissions };
+  if (Object.keys(rest).length) permissions[key] = rest;
+  else delete permissions[key];
+  return { ...s, permissions };
+}
+var HOOK_TIMEOUT_MS = 864e5;
+var REPLY_WAIT_MS = HOOK_TIMEOUT_MS - 12e4;
+function parsePermissionInput(stdin) {
   try {
-    const at = JSON.parse(text).at;
-    return typeof at === "number" && Number.isFinite(at) ? at : null;
+    const d = JSON.parse(stdin);
+    if (typeof d.tool_name !== "string" || !d.tool_name) return null;
+    const input2 = d.tool_input && typeof d.tool_input === "object" && !Array.isArray(d.tool_input) ? d.tool_input : {};
+    return { tool: d.tool_name, input: input2, ...typeof d.cwd === "string" ? { cwd: d.cwd } : {} };
   } catch {
     return null;
   }
 }
-function lastSignal(i) {
-  return Math.max(i.openedAt, i.toolAt ?? 0, i.transcriptAt ?? 0, i.snap?.stateAt ?? 0, i.snap?.lastAgentAt ?? 0);
-}
-function stallDecision(i) {
-  const s = i.snap;
-  if (!s || i.warned || s.completed || s.assigneeId !== i.agentId || s.status !== "working") return null;
-  if (i.windowGone) return "janela_fechada";
-  const quiet = i.now - lastSignal(i);
-  if (i.watcherAlive) return quiet >= TURN_ENDED_MS ? "vez_terminou" : null;
-  return quiet >= SILENCE_MS ? "sem_sinal" : null;
-}
-function windowStep(prev, found, now) {
-  if (found) return { misses: 0, lastAt: now, gone: false };
-  if (prev && now - prev.lastAt < WINDOW_SCAN_MS) return { ...prev, gone: prev.misses >= WINDOW_MISSES };
-  const misses = (prev?.misses ?? 0) + 1;
-  return { misses, lastAt: now, gone: misses >= WINDOW_MISSES };
-}
-var where2 = (host) => cleanText(host, 60) || "seu computador";
-function stallText(kind, host) {
-  if (kind === "janela_fechada") {
-    return `A janela em que eu trabalhava nesta tarefa foi fechada em ${where2(host)} antes de eu terminar. Responda aqui quando quiser que eu continue.`;
-  }
-  if (kind === "vez_terminou") {
-    return `Terminei a minha vez nesta tarefa sem devolver nem perguntar; veja a janela em ${where2(host)} ou responda aqui dizendo como seguir.`;
-  }
-  return `Estou h\xE1 30 minutos sem dar sinal nesta tarefa em ${where2(host)} (pode ser um erro de conex\xE3o ou um comando demorado). Veja a janela, ou responda aqui quando quiser que eu continue.`;
-}
-function stopFailureReason(stdin) {
+var DECISION_TEXT = { all: "permiti este e os pr\xF3ximos pedidos desta tarefa", yes: "permiti este pedido", no: "recusei o pedido" };
+async function pedirPermissao(d) {
+  const s = autoSession(d.env);
+  if (!s) return 0;
+  const key = `${s.agentId}/${s.taskId}`;
+  const who = `tarefa ${s.taskId}`;
+  let askedAt = null;
   try {
-    const d = JSON.parse(stdin);
-    const msg = typeof d.last_assistant_message === "string" ? d.last_assistant_message : "";
-    const err = typeof d.error === "string" ? d.error : "";
-    return cleanText(msg || err, 120);
-  } catch {
-    return "";
+    const req = parsePermissionInput(await d.stdin().catch(() => ""));
+    if (!req) {
+      await d.log(`${who}: pedido de permiss\xE3o sem entrada leg\xEDvel; deixei o pedido na janela.`);
+      return 0;
+    }
+    const state = await readState(d.paths.state);
+    if (allowAllActive(state.permissions[key], state.sessions[key]?.openedAt)) {
+      await d.log(`${who}: pedido de permiss\xE3o liberado pelo "sim para tudo" do dono.`);
+      await d.stdout(decisionJson({ kind: "all" }));
+      return 0;
+    }
+    const filePath = typeof req.input.file_path === "string" ? req.input.file_path : null;
+    const fileExists2 = req.tool === "Write" && filePath ? await d.fileExists(filePath).catch(() => void 0) : void 0;
+    const what = { tool: req.tool, input: req.input, host: d.host, cwd: req.cwd, fileExists: fileExists2 };
+    const task = await d.openTask(s.agentId, s.taskId);
+    const name5 = `${task.agentName} \xB7 ${who}`;
+    askedAt = await task.ask(permissionQuestion(what));
+    const at = askedAt;
+    await updateState(d.paths.state, (st) => ({
+      ...st,
+      waits: { ...st.waits, [key]: at },
+      permissions: { ...st.permissions, [key]: { ...st.permissions[key], pending: { askedAt: at, pid: d.pid } } }
+    }));
+    await d.log(`${name5}: pedi permiss\xE3o ao dono na tarefa para ${oneLine(permissionWhat(what), 200)}.`);
+    const reply = await task.waitReply(at, d.replyWaitMs ?? REPLY_WAIT_MS);
+    if (!reply) throw new Error("o dono n\xE3o respondeu a tempo");
+    const answer = parseAnswer(reply.text);
+    await task.resume(at).catch((e) => d.log(`${name5}: n\xE3o consegui voltar a tarefa para "Agente trabalhando" (${e.message}).`));
+    await updateState(d.paths.state, (st) => {
+      const waits = { ...st.waits };
+      if (waits[key] === at) delete waits[key];
+      const { pending: _done, ...rest } = st.permissions[key] ?? {};
+      const mark = { ...rest, answeredAt: reply.at, ...answer.kind === "all" ? { allSince: reply.at } : {} };
+      return { ...st, waits, permissions: { ...st.permissions, [key]: mark } };
+    });
+    await d.log(`${name5}: o dono respondeu "${oneLine(reply.text, 120)}"; ${DECISION_TEXT[answer.kind]}.`);
+    await d.stdout(decisionJson(answer));
+  } catch (e) {
+    if (askedAt !== null) {
+      const at = askedAt;
+      await updateState(d.paths.state, (st) => {
+        const cur = st.permissions[key];
+        if (cur?.pending?.askedAt !== at) return st;
+        const { pending: _gone, ...rest } = cur;
+        const permissions = { ...st.permissions };
+        if (Object.keys(rest).length) permissions[key] = rest;
+        else delete permissions[key];
+        return { ...st, permissions };
+      }).catch(() => {
+      });
+    }
+    await d.log(`${who}: pedido de permiss\xE3o sem resposta pela tarefa (${e.message}); deixei o pedido na janela.`);
   }
+  return 0;
 }
-function stopFailureText(reason, host) {
-  const why = reason ? ` (${markdownLiteral(cleanText(reason, 120))})` : "";
-  return `Minha sess\xE3o parou por um erro do Claude Code${why} em ${where2(host)}. Responda aqui quando quiser que eu continue.`;
+function waitOwnerReply(ctx, taskId, after, ms) {
+  return new Promise((resolve, reject) => {
+    let done = false;
+    let lastUpdated = -1;
+    let unsub = () => {
+    };
+    const finish = (fn) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      unsub();
+      fn();
+    };
+    const timer = setTimeout(() => finish(() => resolve(null)), ms);
+    const check2 = async (updatedAt) => {
+      if (updatedAt === lastUpdated) return;
+      lastUpdated = updatedAt;
+      try {
+        const r = ownerReply(await getActivity(ctx, taskId), ctx.agent.ownerId, after);
+        if (r) finish(() => resolve(r));
+      } catch (e) {
+        finish(() => reject(e));
+      }
+    };
+    unsub = onSnapshot(
+      doc(ctx.db, "tasks", taskId),
+      (snap) => {
+        if (!snap.exists()) return finish(() => reject(new Error("a tarefa foi exclu\xEDda")));
+        const t = snap.data();
+        if (t.completed || t.assigneeId !== ctx.uid) return finish(() => reject(new Error("a tarefa n\xE3o est\xE1 mais com o agente")));
+        void check2(t.updatedAt);
+      },
+      (e) => finish(() => reject(e))
+    );
+    if (done) unsub();
+  });
 }
-function oldSignalFiles(files, now, maxAgeMs = SIGNAL_MAX_AGE_MS) {
-  return files.filter((f) => now - f.mtimeMs > maxAgeMs).map((f) => f.file);
+async function openContext(agentId) {
+  const res = await getSessions();
+  const ctx = res.ok ? res.agents.find((a) => a.uid === agentId) : void 0;
+  if (!ctx) throw new Error(`o agente ${agentId} n\xE3o est\xE1 conectado neste computador`);
+  return ctx;
+}
+async function realOpenTask(agentId, taskId) {
+  const ctx = await openContext(agentId);
+  const task = await getTask(ctx, taskId);
+  if (task.completed || task.assigneeId !== ctx.uid) throw new Error("a tarefa n\xE3o est\xE1 com o agente");
+  return {
+    agentName: ctx.agent.name,
+    ask: (markdown) => waitForOwner(ctx, task, markdown, "pedir permiss\xE3o ao dono"),
+    waitReply: (after, ms) => waitOwnerReply(ctx, taskId, after, ms),
+    resume: (askedAt) => resumeFromWait(ctx, taskId, askedAt)
+  };
+}
+function realPermissionDeps(home = (0, import_node_os4.homedir)()) {
+  const paths = frentesPaths(home);
+  return {
+    env: process.env,
+    paths,
+    host: (0, import_node_os4.hostname)(),
+    pid: process.pid,
+    stdin: () => readHookStdin(),
+    stdout: (text) => new Promise((r) => process.stdout.write(text + "\n", () => r())),
+    log: createLog(paths.log),
+    openTask: realOpenTask,
+    fileExists: (f) => (0, import_promises5.stat)(f).then(() => true, (e) => e.code === "ENOENT" ? false : void 0)
+  };
 }
 
 // src/plantao/stableCopy.ts
 var import_node_crypto = require("node:crypto");
-var import_promises5 = require("node:fs/promises");
+var import_promises6 = require("node:fs/promises");
 var sha256 = (b) => (0, import_node_crypto.createHash)("sha256").update(b).digest("hex");
 async function ensureStableCopy(self2, paths) {
   if (!self2 || !/\.cjs$/i.test(self2)) return "nao_empacotado";
   const icon = Buffer.from(FRENTES_ICO_BASE64, "base64");
-  const currentIcon = await (0, import_promises5.readFile)(paths.icon).catch(() => null);
+  const currentIcon = await (0, import_promises6.readFile)(paths.icon).catch(() => null);
   if (!currentIcon || !currentIcon.equals(icon)) await writeAtomic(paths.icon, icon);
-  const mine = await (0, import_promises5.readFile)(self2);
-  const theirs = await (0, import_promises5.readFile)(paths.program).catch(() => null);
+  const mine = await (0, import_promises6.readFile)(self2);
+  const theirs = await (0, import_promises6.readFile)(paths.program).catch(() => null);
   if (theirs && sha256(theirs) === sha256(mine)) return "igual";
   await writeAtomic(paths.program, mine);
   return "copiado";
 }
 async function fileHash(file2) {
-  return (0, import_promises5.readFile)(file2).then(sha256, () => null);
+  return (0, import_promises6.readFile)(file2).then(sha256, () => null);
 }
 
 // src/plantao/tray.ts
@@ -98352,11 +98650,11 @@ var AgentWatch = class {
     if (this.stopped) return;
     const { db, uid } = this.ctx;
     const onError = (e) => {
-      const code = e.code ?? e.message;
+      const code18 = e.code ?? e.message;
       this.unsubs[i]?.();
       this.unsubs[i] = null;
       this.backoff[i] = Math.min(Math.max(this.backoff[i] * 2, 15e3), 5 * 6e4);
-      this.ev.log(`${this.agent.name}: a escuta ${["do registro", "das tarefas atribu\xEDdas", "das tarefas em que participa"][i]} caiu (${code}); tento de novo em ${Math.round(this.backoff[i] / 1e3)} s`);
+      this.ev.log(`${this.agent.name}: a escuta ${["do registro", "das tarefas atribu\xEDdas", "das tarefas em que participa"][i]} caiu (${code18}); tento de novo em ${Math.round(this.backoff[i] / 1e3)} s`);
       this.retry[i] = setTimeout(() => this.listen(i), this.backoff[i]);
     };
     if (i === 0) {
@@ -98468,7 +98766,7 @@ var RELEASE_TEXT = {
   concluida: "a tarefa foi conclu\xEDda",
   sem_resposta: "a janela abriu, mas o agente n\xE3o come\xE7ou em 10 minutos; n\xE3o vou tentar de novo este mesmo pedido sozinho"
 };
-function processAlive2(pid) {
+function processAlive3(pid) {
   try {
     process.kill(pid, 0);
     return true;
@@ -98484,10 +98782,10 @@ function processCommandLine(pid) {
     const child = (0, import_node_child_process2.spawn)(cmd, args, { windowsHide: true, stdio: ["ignore", "pipe", "ignore"] });
     child.stdout.on("data", (d) => out += d);
     child.on("error", () => resolve(null));
-    child.on("close", (code) => resolve(code === 0 && out.trim() ? out.trim() : null));
+    child.on("close", (code18) => resolve(code18 === 0 && out.trim() ? out.trim() : null));
   });
 }
-var realProbe = { alive: processAlive2, commandLine: processCommandLine };
+var realProbe = { alive: processAlive3, commandLine: processCommandLine };
 function freshWindowsPath() {
   if (process.platform !== "win32") return Promise.resolve(null);
   return new Promise((resolve) => {
@@ -98554,7 +98852,7 @@ function runCapture(program, args, timeoutMs = 15e3) {
       if (out.length < 2e5) out += d;
     });
     child.on("error", () => finish(null));
-    child.on("close", (code) => finish({ code, stdout: out }));
+    child.on("close", (code18) => finish({ code: code18, stdout: out }));
   });
 }
 function killTree(pid) {
@@ -98573,7 +98871,7 @@ function checkLogin(provider, program) {
   return runCapture(program, LOGIN_ARGS[provider]).then((r) => parseLogin(provider, r));
 }
 async function readHead(file2, max = 512 * 1024) {
-  const fh = await (0, import_promises6.open)(file2, "r").catch(() => null);
+  const fh = await (0, import_promises7.open)(file2, "r").catch(() => null);
   if (!fh) return "";
   try {
     const buf = Buffer.alloc(max);
@@ -98589,14 +98887,14 @@ async function readHead(file2, max = 512 * 1024) {
 async function listCodexRollouts(root, since) {
   const out = [];
   const walk = async (dir, rel) => {
-    const entries = await (0, import_promises6.readdir)(dir, { withFileTypes: true }).catch(() => []);
+    const entries = await (0, import_promises7.readdir)(dir, { withFileTypes: true }).catch(() => []);
     for (const e of entries) {
       const p = import_node_path10.default.join(dir, e.name);
       if (e.isDirectory()) {
         const next = [...rel, e.name];
         if (rel.length >= 3 || codexDayAllowed(next, since)) await walk(p, next);
       } else if (e.isFile() && /^rollout-.*\.jsonl$/i.test(e.name)) {
-        const s = await (0, import_promises6.stat)(p).catch(() => null);
+        const s = await (0, import_promises7.stat)(p).catch(() => null);
         if (s) out.push({ path: p, birthtimeMs: s.birthtimeMs, mtimeMs: s.mtimeMs });
       }
     }
@@ -98615,7 +98913,7 @@ async function runPlantao(version7, home) {
   const platform = ["win32", "darwin"].includes(process.platform) ? process.platform : "linux";
   const paths = frentesPaths(home);
   const log4 = createLog(paths.log);
-  const r = { paths, version: version7, host: (0, import_node_os4.hostname)(), platform, log: log4 };
+  const r = { paths, version: version7, host: (0, import_node_os5.hostname)(), platform, log: log4 };
   if (await runningPlantao(await readStatus(paths.lock), realProbe, process.pid)) {
     const msg = "J\xE1 h\xE1 um plant\xE3o ligado neste computador; este n\xE3o foi iniciado.";
     await log4(msg);
@@ -98644,8 +98942,10 @@ var Plantao = class {
   r;
   status;
   watches = /* @__PURE__ */ new Map();
-  state = { queue: { active: {}, handled: {} }, waits: {}, sessions: {} };
+  state = { queue: { active: {}, handled: {} }, waits: {}, sessions: {}, permissions: {} };
   issues = /* @__PURE__ */ new Map();
+  /** Respostas a pedidos de permissão que o plantão já deixou para o gancho (para anotar uma vez só). */
+  permissionHeld = /* @__PURE__ */ new Set();
   programs;
   logins = new LoginCache(checkLogin);
   apiKeyWarned = /* @__PURE__ */ new Set();
@@ -98684,12 +98984,12 @@ var Plantao = class {
     this.timers.push(setInterval(() => void this.cleanWatchFiles(), REFRESH_MS));
     this.timers.push(setInterval(() => void this.checkUpdate(), UPDATE_CHECK_MS));
     this.watchClock();
-    await (0, import_promises6.rm)(this.r.paths.stop, { force: true }).catch(() => {
+    await (0, import_promises7.rm)(this.r.paths.stop, { force: true }).catch(() => {
     });
     this.timers.push(
       setInterval(() => {
         if (!(0, import_node_fs.existsSync)(this.r.paths.stop)) return;
-        void (0, import_promises6.rm)(this.r.paths.stop, { force: true }).catch(() => {
+        void (0, import_promises7.rm)(this.r.paths.stop, { force: true }).catch(() => {
         });
         void this.stop("plantao desligar");
       }, 2e3)
@@ -98785,9 +99085,9 @@ var Plantao = class {
   }
   async tickOnce() {
     const now = Date.now();
-    const pending = [...this.watches.values()].flatMap((w) => w.pending());
+    const allPending = [...this.watches.values()].flatMap((w) => w.pending());
     const providers = /* @__PURE__ */ new Map();
-    for (const i of pending) providers.set(i.agentId, providerOf(this.watches.get(i.agentId)?.agent.model));
+    for (const i of allPending) providers.set(i.agentId, providerOf(this.watches.get(i.agentId)?.agent.model));
     const wanted = new Set(providers.values());
     for (const w of this.watches.values()) if (w.auto) wanted.add(providerOf(w.agent.model));
     for (const p of wanted) {
@@ -98804,12 +99104,23 @@ var Plantao = class {
       const p = providers.get(i.agentId) ?? "anthropic";
       return !!this.terminal && !!this.programs.peek(p) && loginAllowsOpen(this.logins.peek(p));
     };
-    const waits = (await readState(this.r.paths.state)).waits;
-    this.state = { ...this.state, waits };
+    const disk = await readState(this.r.paths.state);
+    const { waits, permissions } = disk;
+    this.state = { ...this.state, waits, permissions };
     const snapshot = (i) => {
       const s = this.watches.get(i.agentId)?.snapshot(i.taskId);
       return s && s.status === "waiting" && waits[taskKey(i)] === s.stateAt ? { ...s, status: "working" } : s;
     };
+    const pending = allPending.filter((i) => {
+      const hold = holdForPermission(i.eventAt, permissions[taskKey(i)], now, processAlive3);
+      const k = `${taskKey(i)}@${i.eventAt}`;
+      if (hold && !this.permissionHeld.has(k)) {
+        this.permissionHeld.add(k);
+        const name5 = this.watches.get(i.agentId)?.agent.name ?? i.agentId;
+        void this.r.log(`${name5} \xB7 tarefa ${i.taskId}: o coment\xE1rio do dono \xE9 a resposta a um pedido de permiss\xE3o; quem l\xEA \xE9 a janela que perguntou, n\xE3o chamei por ela.`);
+      }
+      return !hold;
+    });
     const res = step(this.state.queue, pending, (i) => this.watches.has(i.agentId) ? snapshot(i) : null, now, canOpen);
     let changed = res.open.length > 0 || res.released.length > 0;
     for (const { item: item2, why } of res.released) await this.onRelease(item2, why);
@@ -98870,12 +99181,13 @@ var Plantao = class {
       const name5 = this.watches.get(aid)?.agent.name ?? aid;
       const closed = await this.killWindow(c.script);
       const files = watchFiles(this.r.paths, aid, tid);
-      await (0, import_promises6.rm)(files.presence, { force: true }).catch(() => {
+      await (0, import_promises7.rm)(files.presence, { force: true }).catch(() => {
       });
-      await (0, import_promises6.rm)(signalFile(this.r.paths, aid, tid), { force: true }).catch(() => {
+      await (0, import_promises7.rm)(signalFile(this.r.paths, aid, tid), { force: true }).catch(() => {
       });
       const rec = this.state.sessions[c.key];
       if (rec) this.state.sessions = { ...this.state.sessions, [c.key]: { ...rec, closedAt: Date.now() } };
+      await this.dropAllowAll(c.key);
       const done = c.why === "concluida" ? "o dono concluiu a tarefa" : "a tarefa foi exclu\xEDda";
       if (closed === null) await this.r.log(`${name5} \xB7 tarefa ${tid}: ${done}, mas n\xE3o consegui fechar a janela dela (n\xE3o consegui listar os processos).`);
       else await this.r.log(`${name5} \xB7 tarefa ${tid}: ${done}; ${closed > 0 ? "fechei a janela dela" : "a janela dela j\xE1 estava fechada"}.`);
@@ -98917,6 +99229,7 @@ var Plantao = class {
     const w = this.watches.get(item2.agentId);
     const name5 = w?.agent.name ?? item2.agentId;
     await this.r.log(`${name5} \xB7 tarefa ${item2.taskId}: projeto liberado \u2014 ${RELEASE_TEXT[why]}.`);
+    if (why === "devolveu" || why === "concluida" || why === "saiu") await this.dropAllowAll(taskKey(item2));
     if (why !== "sem_resposta") {
       if (this.issues.get(item2.agentId) === "sem_resposta") this.setIssue(item2.agentId, null);
       return;
@@ -98941,7 +99254,7 @@ var Plantao = class {
     const file2 = import_node_path10.default.join(this.r.paths.dir, "agent.json");
     const cfg = await readConfig(file2).catch(() => ({ folders: {} }));
     let linked = item2.projectId ? cfg.folders[item2.projectId] : void 0;
-    let isDir2 = !!linked && await (0, import_promises6.stat)(linked).then((s) => s.isDirectory(), () => false);
+    let isDir2 = !!linked && await (0, import_promises7.stat)(linked).then((s) => s.isDirectory(), () => false);
     if (linked && !isDir2) await this.r.log(`A pasta ligada ao projeto ${item2.projectId} n\xE3o existe mais (${linked}); procurando outra.`);
     if (item2.projectId && !isDir2) {
       const found = await this.findFolder(item2.projectId, w, file2);
@@ -98951,7 +99264,7 @@ var Plantao = class {
       }
     }
     const folder = chooseFolder(linked, isDir2, this.r.paths.work);
-    if (folder === this.r.paths.work) await (0, import_promises6.mkdir)(folder, { recursive: true });
+    if (folder === this.r.paths.work) await (0, import_promises7.mkdir)(folder, { recursive: true });
     return folder;
   }
   /** Procura a pasta do projeto pelo nome (DP-040); achando uma só, grava no arquivo local e devolve. */
@@ -98979,12 +99292,12 @@ var Plantao = class {
     return found.folder;
   }
   codexHome() {
-    return process.env.CODEX_HOME || import_node_path10.default.join((0, import_node_os4.homedir)(), ".codex");
+    return process.env.CODEX_HOME || import_node_path10.default.join((0, import_node_os5.homedir)(), ".codex");
   }
   claudeProjectsDir() {
     const told = this.logins.peek("anthropic")?.projectsDirectory;
     if (told) return told;
-    return import_node_path10.default.join(process.env.CLAUDE_CONFIG_DIR || import_node_path10.default.join((0, import_node_os4.homedir)(), ".claude"), "projects");
+    return import_node_path10.default.join(process.env.CLAUDE_CONFIG_DIR || import_node_path10.default.join((0, import_node_os5.homedir)(), ".claude"), "projects");
   }
   /**
    * Como abrir a janela desta tarefa: fecha a anterior (se o plantão abriu uma
@@ -99074,7 +99387,7 @@ var Plantao = class {
         openedAt: s.openedAt,
         toolAt: parseSignal(await readText(signalFile(this.r.paths, w.id, s.item.taskId))),
         transcriptAt: rec ? await this.transcriptAt(rec) : null,
-        watcherAlive: presenceAlive(await readPresence(files.presence), now, processAlive2),
+        watcherAlive: presenceAlive(await readPresence(files.presence), now, processAlive3),
         windowGone,
         warned: this.stallWarned.has(warnKey),
         now
@@ -99089,7 +99402,7 @@ var Plantao = class {
     if (rec.provider !== "anthropic" || !rec.sessionId) return null;
     const file2 = claudeConversationFile(this.claudeProjectsDir(), rec.folder, rec.sessionId, { exists: fileExists, listDirs: listDirsSync });
     if (!file2) return null;
-    return (0, import_promises6.stat)(file2).then((st) => st.mtimeMs, () => null);
+    return (0, import_promises7.stat)(file2).then((st) => st.mtimeMs, () => null);
   }
   /** Avisa o dono na tarefa pela ação de perguntar (a fila do projeto se libera pelas regras de sempre). */
   async warnStall(item2, kind) {
@@ -99153,12 +99466,12 @@ var Plantao = class {
     }
     const started = Date.now();
     for (; ; ) {
-      const step2 = closeWaitStep(plan2.shells.some((x) => processAlive2(x.pid)), Date.now() - started);
+      const step2 = closeWaitStep(plan2.shells.some((x) => processAlive3(x.pid)), Date.now() - started);
       if (step2 === "fechou") return plan2.found.length;
       if (step2 === "forcar") break;
       await new Promise((r) => setTimeout(r, 500));
     }
-    await (0, import_promises6.rm)(mark, { force: true }).catch(() => {
+    await (0, import_promises7.rm)(mark, { force: true }).catch(() => {
     });
     const closed = await this.forceKill(plan2.found, rows);
     await this.r.log(`A janela do roteiro ${script} n\xE3o saiu sozinha depois de encerrar o programa; fechei \xE0 for\xE7a e a aba pode ter ficado aberta.`);
@@ -99169,7 +99482,7 @@ var Plantao = class {
     const ownGroup = rows.find((x) => x.pid === process.pid)?.pgid;
     let closed = 0;
     for (const p of found) {
-      if (!processAlive2(p.pid)) continue;
+      if (!processAlive3(p.pid)) continue;
       if (this.r.platform === "win32") closed += await killTree(p.pid) ? 1 : 0;
       else {
         try {
@@ -99195,7 +99508,7 @@ var Plantao = class {
     const rec = this.state.sessions[taskKey(item2)];
     const choice = wakeOrOpen({
       provider,
-      watcherAlive: presenceAlive(await readPresence(files.presence), now, processAlive2),
+      watcherAlive: presenceAlive(await readPresence(files.presence), now, processAlive3),
       lastProvider: rec?.provider
     });
     if (choice === "abrir") return this.openWindow(item2);
@@ -99209,8 +99522,9 @@ var Plantao = class {
       if (!fresh.ok && step2 === "trocar") {
         const closed = await this.killWindow(rec.script).catch(() => null);
         if (afterReplaceClose(closed) === "abrir") {
-          await (0, import_promises6.rm)(files.presence, { force: true }).catch(() => {
+          await (0, import_promises7.rm)(files.presence, { force: true }).catch(() => {
           });
+          await this.dropAllowAll(taskKey(item2));
           const done = fresh.why === "versao" ? "fechei e abri uma nova" : "fechei a janela e abri uma nova";
           await this.r.log(`${w.agent.name} \xB7 tarefa ${item2.taskId}: ${staleText(fresh)}; ${done}.`);
           return this.openWindow(item2, folder);
@@ -99222,7 +99536,7 @@ var Plantao = class {
     try {
       const id2 = (0, import_node_crypto2.randomUUID)();
       const prompt = wakePrompt({ agentName: w.agent.name, agentId: w.id, taskId: item2.taskId, reason: item2.reason, replied: item2.replied });
-      await (0, import_promises6.rm)(files.receipt, { force: true }).catch(() => {
+      await (0, import_promises7.rm)(files.receipt, { force: true }).catch(() => {
       });
       await writeAtomic(files.call, JSON.stringify({ id: id2, prompt, createdAt: now }) + "\n");
       this.calls.set(taskKey(item2), { id: id2, at: now, item: item2 });
@@ -99249,13 +99563,13 @@ var Plantao = class {
         let st = receiptState({ callId: c.id, receipt: await readText(files.receipt), elapsedMs: Date.now() - c.at });
         if (st === "esperar") continue;
         if (st === "plano_b") {
-          await (0, import_promises6.rm)(files.call, { force: true }).catch(() => {
+          await (0, import_promises7.rm)(files.call, { force: true }).catch(() => {
           });
           st = receiptState({ callId: c.id, receipt: await readText(files.receipt), elapsedMs: Infinity });
         }
         this.calls.delete(key);
         if (st === "acordou") {
-          await (0, import_promises6.rm)(files.receipt, { force: true }).catch(() => {
+          await (0, import_promises7.rm)(files.receipt, { force: true }).catch(() => {
           });
           await this.r.log(`Acordei a janela aberta de ${name5} \xB7 tarefa ${c.item.taskId}.`);
           continue;
@@ -99278,30 +99592,30 @@ var Plantao = class {
   /** Apaga presenças de vigias mortos, chamados e recibos antigos e sinais de vida velhos. */
   async cleanWatchFiles() {
     const entries = await listWatchEntries(this.r.paths).catch(() => []);
-    for (const f of orphanFiles(entries, Date.now(), processAlive2)) {
-      await (0, import_promises6.rm)(f, { force: true }).catch(() => {
+    for (const f of orphanFiles(entries, Date.now(), processAlive3)) {
+      await (0, import_promises7.rm)(f, { force: true }).catch(() => {
       });
       const e = entries.find((x) => x.file === f);
       if (e?.kind === "presenca") {
         const p = parsePresence(e.text);
-        const why = !p ? "ileg\xEDvel" : processAlive2(p.pid) ? `sem batimento desde ${new Date(p.beatAt).toLocaleTimeString()}` : `o processo ${p.pid} n\xE3o existe mais`;
+        const why = !p ? "ileg\xEDvel" : processAlive3(p.pid) ? `sem batimento desde ${new Date(p.beatAt).toLocaleTimeString()}` : `o processo ${p.pid} n\xE3o existe mais`;
         await this.r.log(`Limpei a presen\xE7a do vigia ${import_node_path10.default.basename(f, ".json")} (${why}).`);
       }
     }
     const signals = [];
-    for (const name5 of await (0, import_promises6.readdir)(this.r.paths.signals).catch(() => [])) {
+    for (const name5 of await (0, import_promises7.readdir)(this.r.paths.signals).catch(() => [])) {
       const file2 = import_node_path10.default.join(this.r.paths.signals, name5);
-      const st = await (0, import_promises6.stat)(file2).catch(() => null);
+      const st = await (0, import_promises7.stat)(file2).catch(() => null);
       if (st?.isFile()) signals.push({ file: file2, mtimeMs: st.mtimeMs });
     }
-    for (const f of oldSignalFiles(signals, Date.now())) await (0, import_promises6.rm)(f, { force: true }).catch(() => {
+    for (const f of oldSignalFiles(signals, Date.now())) await (0, import_promises7.rm)(f, { force: true }).catch(() => {
     });
   }
   /** Janelas abertas esperando chamado (presenças vivas), para o `plantao estado`. */
   async countWaitingWindows() {
     const entries = await listWatchEntries(this.r.paths).catch(() => []);
     const now = Date.now();
-    return entries.filter((e) => e.kind === "presenca" && presenceAlive(parsePresence(e.text), now, processAlive2)).length;
+    return entries.filter((e) => e.kind === "presenca" && presenceAlive(parsePresence(e.text), now, processAlive3)).length;
   }
   /** Plano B: fecha a janela anterior desta tarefa (se houver) e abre outra, continuando a conversa quando dá. */
   async openWindow(item2, resolved) {
@@ -99329,9 +99643,9 @@ var Plantao = class {
         name: name5,
         env: { FRENTES_AUTO: "1", FRENTES_TASK_ID: item2.taskId, FRENTES_AGENT_ID: w.id }
       });
-      await (0, import_promises6.mkdir)(this.r.paths.sessions, { recursive: true });
-      await (0, import_promises6.writeFile)(launch.script.path, launch.script.content, "utf8");
-      if (this.r.platform !== "win32") await (0, import_promises6.chmod)(launch.script.path, 448).catch(() => {
+      await (0, import_promises7.mkdir)(this.r.paths.sessions, { recursive: true });
+      await (0, import_promises7.writeFile)(launch.script.path, launch.script.content, "utf8");
+      if (this.r.platform !== "win32") await (0, import_promises7.chmod)(launch.script.path, 448).catch(() => {
       });
       const sp = launch.spawn;
       const env = { ...process.env };
@@ -99359,19 +99673,34 @@ var Plantao = class {
       this.launching--;
     }
   }
+  /** Tira o "sim para tudo" da tarefa (DP-042), no arquivo (gravado pelo gancho) e na memória. */
+  async dropAllowAll(key) {
+    if (this.state.permissions[key]?.allSince === void 0) {
+      const disk = await readState(this.r.paths.state).catch(() => null);
+      if (disk?.permissions[key]?.allSince === void 0) return;
+    }
+    try {
+      const next = await updateState(this.r.paths.state, (s) => withoutAllowAll(s, key));
+      this.state = { ...this.state, permissions: next.permissions };
+      const [aid, tid] = key.split("/");
+      await this.r.log(`${this.watches.get(aid)?.agent.name ?? aid} \xB7 tarefa ${tid}: o "sim para tudo" do dono deixou de valer.`);
+    } catch (e) {
+      await this.r.log(`N\xE3o consegui tirar o "sim para tudo" da tarefa ${key} (${e.message}).`);
+    }
+  }
   async saveState() {
     const disk = await readState(this.r.paths.state);
-    this.state = { ...this.state, waits: disk.waits };
+    this.state = { ...this.state, waits: disk.waits, permissions: disk.permissions };
     await writeState(this.r.paths.state, this.state).catch((e) => this.r.log(`N\xE3o consegui gravar o estado (${e.message}).`));
   }
   async cleanOldSessions() {
     const dir = this.r.paths.sessions;
-    const files = await (0, import_promises6.readdir)(dir).catch(() => []);
+    const files = await (0, import_promises7.readdir)(dir).catch(() => []);
     const limit = Date.now() - 7 * 864e5;
     for (const f of files) {
       const p = import_node_path10.default.join(dir, f);
-      const s = await (0, import_promises6.stat)(p).catch(() => null);
-      if (s && s.mtimeMs < limit) await (0, import_promises6.rm)(p, { force: true }).catch(() => {
+      const s = await (0, import_promises7.stat)(p).catch(() => null);
+      if (s && s.mtimeMs < limit) await (0, import_promises7.rm)(p, { force: true }).catch(() => {
       });
     }
   }
@@ -99383,8 +99712,8 @@ var Plantao = class {
     try {
       await updateDoc(doc(w.ctx.db, "agents", aid), { plantao });
     } catch (e) {
-      const code = e.code ?? e.message;
-      await this.r.log(`${w.agent.name}: n\xE3o consegui gravar o sinal de presen\xE7a (${code}).`);
+      const code18 = e.code ?? e.message;
+      await this.r.log(`${w.agent.name}: n\xE3o consegui gravar o sinal de presen\xE7a (${code18}).`);
     }
   }
   beatAll() {
@@ -99413,7 +99742,7 @@ var Plantao = class {
     if (!now || now === this.startHash) return;
     await this.r.log("O programa do plant\xE3o foi atualizado; reiniciando para usar a vers\xE3o nova.");
     await this.shutdown();
-    await (0, import_promises6.rm)(this.r.paths.lock, { force: true }).catch(() => {
+    await (0, import_promises7.rm)(this.r.paths.lock, { force: true }).catch(() => {
     });
     const child = (0, import_node_child_process2.spawn)(process.execPath, [this.r.paths.program, "plantao", "rodar"], { detached: true, stdio: "ignore", windowsHide: true });
     child.unref();
@@ -99429,7 +99758,7 @@ var Plantao = class {
       new Promise((res) => setTimeout(res, 5e3))
     ]);
     const cur = await readStatus(this.r.paths.lock);
-    if (cur?.pid === process.pid) await (0, import_promises6.rm)(this.r.paths.lock, { force: true }).catch(() => {
+    if (cur?.pid === process.pid) await (0, import_promises7.rm)(this.r.paths.lock, { force: true }).catch(() => {
     });
     for (const w of this.watches.values()) w.stop();
     this.finish(0);
@@ -99596,13 +99925,13 @@ function run(command2, args) {
     const child = (0, import_node_child_process3.spawn)(command2, args, { windowsHide: true, stdio: ["ignore", "pipe", "ignore"] });
     child.stdout.on("data", (d) => out += d);
     child.on("error", () => resolve({ code: -1, out: "" }));
-    child.on("close", (code) => resolve({ code: code ?? -1, out }));
+    child.on("close", (code18) => resolve({ code: code18 ?? -1, out }));
   });
 }
 function realCliDeps() {
   return {
     platform: process.platform,
-    home: (0, import_node_os5.homedir)(),
+    home: (0, import_node_os6.homedir)(),
     env: process.env,
     node: process.execPath,
     self: process.argv[1],
@@ -99612,7 +99941,7 @@ function realCliDeps() {
     writeFile: (f, c) => writeAtomic(f, c),
     removeFile: async (f) => {
       if (!(0, import_node_fs2.existsSync)(f)) return false;
-      await (0, import_promises7.rm)(f, { force: true });
+      await (0, import_promises8.rm)(f, { force: true });
       return true;
     },
     powershell: async (encoded) => (await run("powershell.exe", ["-NoProfile", "-NonInteractive", "-EncodedCommand", encoded])).code === 0,
@@ -99874,7 +100203,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.8";
+var VERSION = "0.6.9";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
@@ -100121,7 +100450,7 @@ async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
   log3("pronto (stdio)");
-  void ensureStableCopy(process.argv[1], frentesPaths((0, import_node_os6.homedir)())).then(
+  void ensureStableCopy(process.argv[1], frentesPaths((0, import_node_os7.homedir)())).then(
     (r) => r === "copiado" && log3("c\xF3pia do programa para o plant\xE3o atualizada"),
     (e) => log3("n\xE3o foi poss\xEDvel atualizar a c\xF3pia do programa para o plant\xE3o:", e instanceof Error ? e.message : e)
   );
@@ -100148,12 +100477,12 @@ async function connect(keyArg) {
 process.on("unhandledRejection", (e) => log3("promessa rejeitada:", e instanceof Error ? e.message : e));
 var command = process.argv[2];
 if (command === "conectar") {
-  void connect(process.argv[3]).then((code) => process.exit(code));
+  void connect(process.argv[3]).then((code18) => process.exit(code18));
 } else if (command === "plantao") {
   const action = process.argv[3];
-  const done = action === "rodar" ? runPlantao(VERSION, (0, import_node_os6.homedir)()) : plantaoCli(action, realCliDeps());
+  const done = action === "rodar" ? runPlantao(VERSION, (0, import_node_os7.homedir)()) : plantaoCli(action, realCliDeps());
   void done.then(
-    (code) => process.exit(code),
+    (code18) => process.exit(code18),
     (e) => {
       console.error(`Erro no plant\xE3o: ${e instanceof Error ? e.message : String(e)}`);
       process.exit(1);
@@ -100164,8 +100493,13 @@ if (command === "conectar") {
     () => process.exit(0),
     () => process.exit(0)
   );
+} else if (command === "pedir-permissao") {
+  void pedirPermissao(realPermissionDeps((0, import_node_os7.homedir)())).then(
+    (code18) => process.exit(code18),
+    () => process.exit(0)
+  );
 } else if (command === "aguardar-chamado") {
-  const deps = realVigiaDeps(frentesPaths((0, import_node_os6.homedir)()));
+  const deps = realVigiaDeps(frentesPaths((0, import_node_os7.homedir)()));
   const crash = (what) => (e) => {
     const msg = e instanceof Error ? e.message : String(e);
     void deps.log(`vigia ${process.pid}: saiu: ${what} (${msg.replace(/\s+/g, " ").slice(0, 300)})`).finally(() => process.exit(0));
@@ -100173,7 +100507,7 @@ if (command === "conectar") {
   process.on("uncaughtException", crash("erro n\xE3o tratado"));
   process.on("unhandledRejection", crash("promessa rejeitada sem tratamento"));
   void aguardarChamado(deps).then(
-    (code) => process.exit(code),
+    (code18) => process.exit(code18),
     crash("erro")
   );
 } else {

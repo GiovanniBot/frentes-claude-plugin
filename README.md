@@ -71,10 +71,14 @@ Editar); agentes novos já vêm com ela ligada. Uma janela por projeto do Frente
 projetos diferentes andam ao mesmo tempo. A janela fica aberta quando o agente termina: quem fecha é você.
 
 **Permissões:** valem as que você já configurou no Claude Code e no Codex. O plantão não passa nenhuma opção de
-permissão, sandbox ou aprovação aos programas. Se o programa pedir aprovação, a janela espera você; no Claude Code,
-o agente avisa na tarefa ("Aguardando você") por um gancho do plugin, e o estado volta a "Agente trabalhando" quando
-você aprova. No Codex o mesmo aviso usa o gancho `PermissionRequest`, que o Codex só roda depois que você revisa e
-confia nos ganchos do plugin.
+permissão, sandbox ou aprovação aos programas. No Claude Code, quando o programa vai pedir uma permissão, o agente
+pergunta na própria tarefa ("Aguardando você"), em linguagem simples, e você responde no comentário de qualquer
+lugar: "sim" libera aquele pedido, "sim para tudo" libera os próximos até o agente devolver a tarefa, "não" recusa (o
+texto que vier junto vai para o agente como orientação); o que não for claramente um sim conta como não. Só vale a
+sua resposta, como dono do agente. Se a pergunta não puder ser feita pela tarefa, a janela espera você e o agente
+avisa na tarefa que a confirmação só dá para responder lá. Nada é gravado nas configurações de permissão do Claude
+Code. No Codex, por enquanto, o gancho `PermissionRequest` só avisa (o Codex só o roda depois que você revisa e
+confia nos ganchos do plugin).
 
 **Ligar:** o Frentes mostra o comando em Agentes → "Como ligar". Antes, abra ao menos uma vez uma conversa do
 Claude Code ou do Codex com o plugin 0.6.0 ou mais novo: é quando a cópia do programa do plantão é criada em
@@ -100,8 +104,9 @@ primeira conversa com a versão 0.6.0, a chave é guardada também em `~/.frente
 
 - **Conector `frentes`:** um programa que roda no seu computador enquanto o Claude Code ou o Codex está aberto.
 - **Habilidade `tarefas`:** ensina o programa de IA a trabalhar como agente do Frentes.
-- **Ganchos do modo automático:** só nas janelas abertas pelo plantão, avisam na tarefa quando o programa espera a
-  sua aprovação. Em conversas normais eles saem na hora, sem fazer nada.
+- **Ganchos do modo automático:** só nas janelas abertas pelo plantão, perguntam na tarefa quando o programa precisa
+  da sua permissão (no Claude Code) ou avisam que ele espera a sua aprovação. Em conversas normais eles saem na hora,
+  sem fazer nada.
 
 ## Ferramentas do conector
 
