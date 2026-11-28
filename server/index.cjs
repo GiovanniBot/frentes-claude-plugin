@@ -97708,7 +97708,8 @@ function frentesPaths(home, platform = process.platform) {
     watchers: p.join(dir, "vigias"),
     calls: p.join(dir, "chamados"),
     signals: p.join(dir, "sinais"),
-    vigiaLog: p.join(dir, "vigias.log")
+    vigiaLog: p.join(dir, "vigias.log"),
+    claudeSettings: p.join(dir, "claude-janela.json")
   };
 }
 
@@ -97910,12 +97911,17 @@ function shQuote(s) {
   return `'${s.replace(/[\r\n]/g, " ").replace(/'/g, `'\\''`)}'`;
 }
 var DONE = "A sess\xE3o do agente terminou. Pode fechar esta janela.";
+var WINDOW_SETTINGS = { skillOverrides: { "auto-mode-setup": "off" } };
+function windowSettingsJson() {
+  return JSON.stringify(WINDOW_SETTINGS, null, 2) + "\n";
+}
 function programArgs(s) {
   const c = s.session;
   const id2 = c && isUuid(c.id) ? c.id : null;
   if (c?.provider === "openai") return id2 && c.mode === "resume" ? ["resume", ...s.args, id2, s.prompt] : [...s.args, s.prompt];
-  if (c?.provider === "anthropic" && id2) return [...s.args, c.mode === "resume" ? "--resume" : "--session-id", id2, s.prompt];
-  return [...s.args, s.prompt];
+  const settings = c?.provider === "anthropic" && s.settingsFile ? ["--settings", s.settingsFile] : [];
+  if (c?.provider === "anthropic" && id2) return [...s.args, ...settings, c.mode === "resume" ? "--resume" : "--session-id", id2, s.prompt];
+  return [...s.args, ...settings, s.prompt];
 }
 function windowsScript(s) {
   const lines = [
@@ -99281,6 +99287,11 @@ var RELEASE_TEXT = {
   concluida: "a tarefa foi conclu\xEDda",
   sem_resposta: "a janela abriu, mas o agente n\xE3o come\xE7ou em 10 minutos; n\xE3o vou tentar de novo este mesmo pedido sozinho"
 };
+async function ensureWindowSettings(file2) {
+  const want = windowSettingsJson();
+  const cur = await (0, import_promises7.readFile)(file2, "utf8").catch(() => null);
+  if (cur !== want) await writeAtomic(file2, want);
+}
 function processAlive3(pid) {
   try {
     process.kill(pid, 0);
@@ -100208,6 +100219,15 @@ var Plantao = class {
       const plan2 = await this.planFor(item2, w, provider, folder);
       const openedAt = Date.now();
       const name5 = `sessao-${openedAt.toString(36)}-${cleanId(item2.taskId).slice(0, 24)}`;
+      let settingsFile;
+      if (provider === "anthropic") {
+        try {
+          await ensureWindowSettings(this.r.paths.claudeSettings);
+          settingsFile = this.r.paths.claudeSettings;
+        } catch (e) {
+          await this.r.log(`${w.agent.name} \xB7 tarefa ${item2.taskId}: n\xE3o consegui gravar ${this.r.paths.claudeSettings} (${e.message}); abro a janela sem desligar a oferta do /auto-mode-setup.`);
+        }
+      }
       const launch = buildSessionLaunch({
         platform: this.r.platform,
         terminal: this.terminal,
@@ -100216,6 +100236,7 @@ var Plantao = class {
         program,
         args: modelArgs(w.agent.model),
         session: { provider, mode: plan2.mode, id: plan2.sessionId },
+        settingsFile,
         prompt: sessionPrompt({ agentName: w.agent.name, agentId: w.id, taskId: item2.taskId, reason: item2.reason, replied: item2.replied }),
         scriptDir: this.r.paths.sessions,
         name: name5,
@@ -100783,7 +100804,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.15";
+var VERSION = "0.6.16";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
