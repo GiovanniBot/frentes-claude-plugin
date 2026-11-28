@@ -75,7 +75,8 @@ terminal, com o Claude Code ou o Codex, na hora em que um agente tem trabalho**:
 
 - quando você atribui uma tarefa ao agente;
 - quando você responde a uma pergunta dele;
-- quando você comenta numa tarefa em que ele participa (ele lê e responde; só volta a trabalhar se você pedir).
+- quando você menciona o agente com @ num comentário de uma tarefa em que ele participa (ele lê e responde; só volta a
+  trabalhar se você pedir). Comentário sem @ não chama o agente, a não ser que seja a resposta a uma pergunta dele.
 
 Nada que outra pessoa faça abre janela. Cada agente tem a opção "Trabalha sozinho" no Frentes (tela Agentes →
 Editar); agentes novos já vêm com ela ligada. Uma janela por projeto do Frentes por vez, na ordem de chegada;

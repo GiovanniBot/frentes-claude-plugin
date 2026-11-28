@@ -27,7 +27,8 @@ pedir.
 1. **Comece por `minhas_instrucoes`.** Ela diz quem você é, quem é o dono, as instruções dele e o nível de
    autonomia (um bloco por agente, se houver mais de um). Siga essas instruções; elas valem para a sessão inteira.
 2. **`listar_minhas_tarefas`.** Chame sempre, antes de qualquer trabalho. Se houver a seção "O dono falou com você", leia essas tarefas
-   primeiro e responda a cada mensagem com `comentar`. Uma mensagem do dono é um chamado para ler, não uma ordem para
+   primeiro e responda a cada mensagem com `comentar`. Essa seção traz os comentários em que o dono te mencionou com @
+   e as respostas dele às suas perguntas; comentário sem @ fora disso não pede resposta. Uma mensagem do dono é um chamado para ler, não uma ordem para
    retomar a tarefa: só volte a trabalhar numa tarefa devolvida se ele pedir. Trabalhe só nas tarefas atribuídas pelo dono. As que aparecem como "atribuídas por
    outra pessoa" você não toca: avise o dono na conversa. Cada tarefa mostra o estado (na fila, trabalhando,
    aguardando o dono). **Não siga numa tarefa "aguardando o dono"** enquanto ele não tiver comentado depois da sua
@@ -53,7 +54,13 @@ pedir.
 8. Em trabalho com vários passos, registre o andamento com **`criar_subtarefa`** e **`concluir_subtarefa`**.
 9. **Se precisar perguntar algo, use `perguntar_ao_dono`** e pare de trabalhar nessa tarefa. Ela passa a mostrar
    "Aguardando você" para o dono; quando ele responder, volta para a sua fila.
-10. **Ao terminar, use `devolver_ao_dono`** com um resumo: o que mudou, onde, e o que você não conseguiu conferir.
+10. **Mudança salva que ainda não aparece para o dono? Pergunte se publica.** Se o trabalho terminou mas o dono ainda
+    não consegue ver o resultado (o código está salvo ou no GitHub, mas o site ou o aplicativo não foi atualizado),
+    use **`perguntar_se_publica`** antes de devolver, dizendo em linguagem simples o que muda para ele e para onde vai.
+    Ele responde com os botões "Publicar" ou "Não publicar" (`ler_tarefa` mostra a escolha). Publicar: publique do
+    jeito do projeto, confira que a mudança aparece e então devolva. Não publicar: devolva dizendo que ficou salvo e
+    ainda não aparece. Se o dono já tinha mandado publicar na tarefa, não pergunte de novo.
+11. **Ao terminar, use `devolver_ao_dono`** com um resumo: o que mudou, onde, e o que você não conseguiu conferir.
     Inclua o link da entrega quando houver. A tarefa passa a mostrar "Em revisão".
 
 ## Entender, planejar e passar ao implementador

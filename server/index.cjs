@@ -10626,7 +10626,7 @@ var require_lodash = __commonJS({
     }
     function createCompounder(callback) {
       return function(string4) {
-        return arrayReduce(words2(deburr(string4).replace(reApos, "")), callback, "");
+        return arrayReduce(words3(deburr(string4).replace(reApos, "")), callback, "");
       };
     }
     function isObjectLike(value) {
@@ -10650,7 +10650,7 @@ var require_lodash = __commonJS({
       return string4 && string4.replace(reLatin, deburrLetter).replace(reComboMark, "");
     }
     var upperFirst = createCaseFirst("toUpperCase");
-    function words2(string4, pattern, guard) {
+    function words3(string4, pattern, guard) {
       string4 = toString(string4);
       pattern = guard ? void 0 : pattern;
       if (pattern === void 0) {
@@ -66465,13 +66465,13 @@ var RegexpWalker = class {
   }
 };
 var AhoCorasick = class {
-  constructor(words2, alphabetSize) {
+  constructor(words3, alphabetSize) {
     const edges = /* @__PURE__ */ new Map();
     const parent = [0];
     const unit = [0];
     const depth = [0];
     const terminal = [0];
-    for (const word of words2) {
+    for (const word of words3) {
       let node2 = 0;
       for (let i = 0; i < word.length; i++) {
         const key = node2 * alphabetSize + word[i];
@@ -66581,12 +66581,12 @@ var Prefilter = class Prefilter2 {
   }
   automaton16() {
     if (this.ac16 === null) {
-      const words2 = this.subs.map((s) => {
+      const words3 = this.subs.map((s) => {
         const arr = new Array(s.str.length);
         for (let i = 0; i < s.str.length; i++) arr[i] = s.str.charCodeAt(i);
         return arr;
       });
-      this.ac16 = new AhoCorasick(words2, 65536);
+      this.ac16 = new AhoCorasick(words3, 65536);
     }
     return this.ac16;
   }
@@ -95904,6 +95904,18 @@ function mentionText(node2, opts = {}) {
   const self2 = !!opts.selfId && node2.attrs?.id === opts.selfId;
   return `@${label || "algu\xE9m"}${self2 ? " (voc\xEA)" : ""}`;
 }
+function mentionsAgent(body, agentId) {
+  if (!agentId || !body || typeof body !== "object") return false;
+  const seen = /* @__PURE__ */ new Set();
+  const walk = (n) => {
+    if (!n || typeof n !== "object" || seen.has(n)) return false;
+    seen.add(n);
+    const node2 = n;
+    if (node2.type === "mention" && node2.attrs?.id === agentId) return true;
+    return Array.isArray(node2.content) && node2.content.some(walk);
+  };
+  return walk(body);
+}
 function inlineToMarkdown(nodes, opts) {
   if (!nodes) return "";
   let out = "";
@@ -96014,6 +96026,13 @@ function tiptapToPlainText(doc3) {
   const node2 = doc3;
   const blocks = node2.type === "doc" ? node2.content ?? [] : [node2];
   return blocks.map(blockPlain).join(" ").replace(/\s+/g, " ").trim();
+}
+function plainTextWithoutMentions(body) {
+  const strip = (n) => ({
+    ...n,
+    ...Array.isArray(n.content) ? { content: n.content.filter((c) => c?.type !== "mention").map(strip) } : {}
+  });
+  return body && typeof body === "object" ? tiptapToPlainText(strip(body)) : "";
 }
 function mentionNode(id2, label) {
   return { type: "mention", attrs: { id: id2, label } };
@@ -96292,7 +96311,23 @@ function firstOwnerCommentAfter(activities, ownerId, since) {
 function ownerCommentedAfter(activities, ownerId, since) {
   return firstOwnerCommentAfter(activities, ownerId, since) !== void 0;
 }
-function ownerMessagePending(activities, agentId, ownerId) {
+function waitingSince(task, agentId) {
+  return agentStatusFor(task, agentId) === "waiting" ? task.agentState?.at ?? 0 : void 0;
+}
+function replyWindowStart(task, agentId, activities) {
+  const waiting = waitingSince(task, agentId);
+  if (waiting !== void 0) return waiting;
+  if (agentStatusFor(task, agentId) !== "queued" || task.assigneeId !== agentId) return void 0;
+  let lastAgent;
+  let lastAssigned2;
+  for (const a of activities) {
+    if (a.authorId === agentId && (lastAgent === void 0 || a.createdAt > lastAgent)) lastAgent = a.createdAt;
+    if (a.type === "assigned" && (lastAssigned2 === void 0 || a.createdAt > lastAssigned2)) lastAssigned2 = a.createdAt;
+  }
+  if (lastAgent === void 0 || lastAssigned2 !== void 0 && lastAssigned2 > lastAgent) return void 0;
+  return lastAgent;
+}
+function ownerCommentsSince(activities, agentId, ownerId, counts) {
   let lastAgent;
   let lastAssigned2;
   for (const a of activities) {
@@ -96300,8 +96335,23 @@ function ownerMessagePending(activities, agentId, ownerId) {
     if (a.type === "assigned" && (lastAssigned2 === void 0 || a.createdAt > lastAssigned2)) lastAssigned2 = a.createdAt;
   }
   const reference = lastAgent ?? lastAssigned2 ?? -Infinity;
-  const since = firstOwnerCommentAfter(activities, ownerId, reference);
+  let since;
+  for (const a of activities) {
+    if (a.type !== "comment" || a.authorId !== ownerId || a.createdAt <= reference || !counts(a)) continue;
+    if (since === void 0 || a.createdAt < since) since = a.createdAt;
+  }
   return since === void 0 ? { pending: false } : { pending: true, since };
+}
+function ownerMessagePending(activities, agentId, ownerId, waitingFrom) {
+  return ownerCommentsSince(
+    activities,
+    agentId,
+    ownerId,
+    (a) => mentionsAgent(a.body, agentId) || waitingFrom !== void 0 && a.createdAt > waitingFrom
+  );
+}
+function ownerCommentedSinceAgent(activities, agentId, ownerId) {
+  return ownerCommentsSince(activities, agentId, ownerId, () => true);
 }
 function waitingForOwner(task, agentId, activities, ownerId) {
   if (agentStatusFor(task, agentId) !== "waiting") return false;
@@ -96379,7 +96429,7 @@ function classifyTask(t, activity, who) {
     t,
     kind: classifyAssignment(t, activity, who),
     activity,
-    message: ownerMessagePending(activity, who.agentId, who.ownerId),
+    message: ownerMessagePending(activity, who.agentId, who.ownerId, replyWindowStart(t, who.agentId, activity)),
     assignedBy: lastAssigned(activity)?.authorId ?? t.ownerId
   };
 }
@@ -96501,6 +96551,56 @@ function buildInboxItem(p) {
 }
 function retryWithoutInbox(errorCode, hadInbox) {
   return hadInbox && errorCode === "permission-denied";
+}
+
+// src/publish.ts
+var PUBLISH_ANSWER_LINE = "Responda \u201CPublicar\u201D ou \u201CN\xE3o publicar\u201D";
+function publishQuestion(whatChanges, where3) {
+  return [
+    "Terminei uma mudan\xE7a que j\xE1 est\xE1 salva, mas que voc\xEA ainda n\xE3o v\xEA. Posso publicar?",
+    "",
+    `**O que muda para voc\xEA quando eu publicar:** ${whatChanges.trim()}`,
+    "",
+    `**Onde est\xE1 agora e para onde vai:** ${where3.trim()}`,
+    "",
+    `${PUBLISH_ANSWER_LINE}.`
+  ].join("\n");
+}
+function words(text) {
+  return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+}
+var PUBLISH_WORDS = /* @__PURE__ */ new Set(["publicar", "publica", "publique", "sim", "s", "ok", "sobe", "suba", "subir"]);
+function parsePublishChoice(text) {
+  const [first, second] = words(text);
+  if (first === void 0) return "skip";
+  if (PUBLISH_WORDS.has(first)) return "publish";
+  if (first === "pode" && (second === void 0 || PUBLISH_WORDS.has(second))) return "publish";
+  return "skip";
+}
+function lastPublishAnswer(activities, agentId, ownerId) {
+  let askedAt;
+  for (const a of activities) {
+    if (a.type === "comment" && a.authorId === agentId && a.ask === "publish" && (askedAt === void 0 || a.createdAt > askedAt)) askedAt = a.createdAt;
+  }
+  if (askedAt === void 0) return null;
+  let first;
+  for (const a of activities) {
+    if (a.type !== "comment" || a.authorId !== ownerId || a.createdAt <= askedAt) continue;
+    if (!first || a.createdAt < first.createdAt) first = a;
+  }
+  if (!first) return { askedAt, reply: null };
+  const text = plainTextWithoutMentions(first.body);
+  return { askedAt, reply: { at: first.createdAt, text, choice: parsePublishChoice(text) } };
+}
+var PUBLISH_APPROVAL_MS = 60 * 6e4;
+function publishApproved(answer, now, maxMs = PUBLISH_APPROVAL_MS) {
+  const r = answer?.reply;
+  return !!r && r.choice === "publish" && now - r.at < maxMs;
+}
+function publishChoiceLine(answer) {
+  const r = answer?.reply;
+  if (!r) return null;
+  return r.choice === "publish" ? "O dono escolheu: publicar (resposta \xE0 sua \xFAltima pergunta de publicar). Publique agora e conte na tarefa quando estiver no ar." : "O dono escolheu: n\xE3o publicar (resposta \xE0 sua \xFAltima pergunta de publicar). N\xE3o publique; leia o coment\xE1rio dele para ver se pediu outra coisa.";
 }
 
 // src/tasks.ts
@@ -96658,6 +96758,7 @@ var FIXED_RULES = [
   "- Antes de trabalhar numa tarefa, chame `comecar_tarefa`. Para tirar d\xFAvida, use `perguntar_ao_dono` e pare at\xE9 o dono responder. A autonomia que vale \xE9 a da tarefa (veja em `ler_tarefa`).",
   "- Tarefa sem descri\xE7\xE3o: n\xE3o comece; pergunte ao dono, com `perguntar_ao_dono`, o que deve ser feito.",
   "- Nunca fa\xE7a nada irrevers\xEDvel (apagar dados, publicar, enviar, gastar, alterar produ\xE7\xE3o) sem perguntar ao dono antes, qualquer que seja a autonomia.",
+  '- Terminou uma mudan\xE7a que est\xE1 salva mas que o dono ainda n\xE3o v\xEA (site, app no ar)? Pergunte com `perguntar_se_publica` se deve publicar e pare at\xE9 ele escolher; a escolha aparece em `ler_tarefa` ("O dono escolheu: ...").',
   "- N\xE3o conclua a tarefa principal. Ao terminar, use `devolver_ao_dono` com um resumo do que foi feito; o dono revisa e conclui.",
   "- Voc\xEA pode comentar, criar subtarefas e concluir subtarefas. N\xE3o h\xE1 como excluir, mover nem alterar projetos, frentes ou se\xE7\xF5es.",
   "- Cada coment\xE1rio seu (inclusive os de `comecar_tarefa`, `perguntar_ao_dono` e `devolver_ao_dono`) avisa o dono na caixa de entrada dele: comente quando houver algo a dizer, sem repetir o que j\xE1 disse.",
@@ -96852,7 +96953,9 @@ async function readTask(ctx, taskId) {
     out.push(`- ${formatTimestamp(c.createdAt)} \xB7 ${author}${tag}:`, indent(text));
   }
   if (view.hiddenOthers > 0) out.push(`(h\xE1 ${view.hiddenOthers} coment\xE1rio(s) de outras pessoas, ocultos)`);
-  const message = ownerMessagePending(activity, ctx.uid, ctx.agent.ownerId);
+  const choice = publishChoiceLine(lastPublishAnswer(activity, ctx.uid, ctx.agent.ownerId));
+  if (choice) out.push("", choice);
+  const message = ownerCommentedSinceAgent(activity, ctx.uid, ctx.agent.ownerId);
   if (message.pending) {
     out.push(
       "",
@@ -96963,6 +97066,20 @@ async function askOwner(ctx, taskId, question) {
   }
   await waitForOwner(ctx, task, question, "gravar a pergunta");
   return `Pergunta gravada na tarefa [${task.id}] ${task.name}, que agora mostra "Aguardando voc\xEA" para o dono. PARE de trabalhar nesta tarefa at\xE9 o dono responder: n\xE3o fa\xE7a mais nada nela nesta sess\xE3o. Quando ele comentar, a tarefa volta para a sua fila; leia a resposta com \`ler_tarefa\` antes de seguir.`;
+}
+var PUBLISH_MARK = { ask: "publish" };
+async function askPublish(ctx, taskId, whatChanges, where3) {
+  if (!whatChanges.trim()) throw new ToolError("Diga o que muda para o dono quando publicar.");
+  if (!where3.trim()) throw new ToolError("Diga onde a mudan\xE7a est\xE1 salva agora e para onde vai ao publicar.");
+  const task = await getTask(ctx, taskId);
+  if (task.completed) throw new ToolError(`A tarefa [${task.id}] ${task.name} j\xE1 est\xE1 conclu\xEDda.`);
+  if (task.assigneeId !== ctx.uid) {
+    throw new ToolError(
+      `A tarefa [${task.id}] ${task.name} n\xE3o est\xE1 atribu\xEDda a voc\xEA. Para falar com o dono sobre ela, use \`comentar\`.`
+    );
+  }
+  await waitForOwner(ctx, task, publishQuestion(whatChanges, where3), "gravar a pergunta de publicar", PUBLISH_MARK);
+  return `Pergunta de publicar gravada na tarefa [${task.id}] ${task.name}, que agora mostra "Aguardando voc\xEA" para o dono, com os bot\xF5es "Publicar" e "N\xE3o publicar". PARE de trabalhar nesta tarefa e N\xC3O publique at\xE9 o dono responder. Quando ele responder, a tarefa volta para a sua fila; leia a resposta com \`ler_tarefa\` (a linha "O dono escolheu: ..." diz o que ele decidiu) antes de seguir.`;
 }
 async function addComment(ctx, taskId, text) {
   if (!text.trim()) throw new ToolError("O coment\xE1rio est\xE1 vazio.");
@@ -97544,8 +97661,8 @@ var str = (v) => typeof v === "string" && v.trim() ? v : null;
 function mcpLabel(name5) {
   const m = /^mcp__(.+?)__(.+)$/.exec(name5);
   if (!m) return null;
-  const words2 = m[1].replace(/^plugin_/, "").split(/[_-]+/).filter(Boolean);
-  const server2 = words2.filter((w, i) => w !== words2[i - 1]).join(" ");
+  const words3 = m[1].replace(/^plugin_/, "").split(/[_-]+/).filter(Boolean);
+  const server2 = words3.filter((w, i) => w !== words3[i - 1]).join(" ");
   return `usar ${lit(server2, 60)} (${lit(m[2].replace(/[_-]+/g, " "), 60)})`;
 }
 function inputSummary(input2) {
@@ -97633,10 +97750,19 @@ function permissionWhat(p) {
   }
   return mcpLabel(tool) ?? `usar a ferramenta ${lit(tool.replace(/[_-]+/g, " "), 60)}${inputSummary(input2)}`;
 }
+function publishKind(command2) {
+  if (/\b(deploy|publish|release)\b/i.test(command2)) return "publish";
+  if (/\bgit\s+push\b/i.test(command2)) return "push";
+  return null;
+}
+function isPublishAction(tool, input2) {
+  return tool === "Bash" && typeof input2.command === "string" && publishKind(input2.command) !== null;
+}
 function blockedText(reason, command2) {
   const r = reason.toLowerCase();
   const why = r.includes("irreversible") ? " porque achou que ela pode apagar algo sem volta" : r.includes("destructive") || r.includes("unwanted") ? " porque achou que ela pode mudar ou apagar algo de um jeito dif\xEDcil de desfazer" : "";
-  const effect = /\b(deploy|publish|release)\b/i.test(command2) ? " Pelo comando, isso deve publicar algo na internet (por exemplo, colocar o site no ar)." : /\bgit\s+push\b/i.test(command2) ? " Pelo comando, isso envia as mudan\xE7as para o reposit\xF3rio na internet." : "";
+  const kind = publishKind(command2);
+  const effect = kind === "publish" ? " Pelo comando, isso deve publicar algo na internet (por exemplo, colocar o site no ar)." : kind === "push" ? " Pelo comando, isso envia as mudan\xE7as para o reposit\xF3rio na internet." : "";
   return `O Claude Code, o programa em que eu rodo, barrou esta a\xE7\xE3o sozinho por seguran\xE7a${why}.${effect} Se voc\xEA permitir, eu fa\xE7o exatamente isso agora, uma vez.`;
 }
 function permissionQuestion(p) {
@@ -98560,12 +98686,12 @@ function realBlockedDeps(home = (0, import_node_os4.homedir)()) {
 // src/plantao/permission.ts
 var YES = /* @__PURE__ */ new Set(["sim", "s", "pode", "ok", "autorizo", "permito", "libero"]);
 var NO = /* @__PURE__ */ new Set(["nao", "n", "negado", "recuso"]);
-function words(text) {
+function words2(text) {
   return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
 }
 function parseAnswer(raw) {
   const text = oneLine(raw, 1e3);
-  const w = words(text);
+  const w = words2(text);
   const starts = (...seq) => seq.every((s, i) => w[i] === s);
   if (starts("sim", "para", "tudo") || starts("sim", "pra", "tudo") || starts("pode", "tudo")) return { kind: "all" };
   if (w.length && YES.has(w[0])) return { kind: "yes" };
@@ -98578,8 +98704,7 @@ function decisionJson(a) {
   return JSON.stringify({ hookSpecificOutput: { hookEventName: "PermissionRequest", decision } });
 }
 function replyText(body) {
-  const strip = (n) => ({ ...n, ...n.content ? { content: n.content.filter((c) => c.type !== "mention").map(strip) } : {} });
-  return body && typeof body === "object" ? tiptapToPlainText(strip(body)) : "";
+  return plainTextWithoutMentions(body);
 }
 function ownerReply(activity, ownerId, after) {
   const first = activity.filter((a) => a.type === "comment" && a.authorId === ownerId && a.createdAt > after).sort((a, b) => a.createdAt - b.createdAt)[0];
@@ -98656,6 +98781,15 @@ async function pedirPermissao(d) {
     const what = { tool: req.tool, input: req.input, host: d.host, cwd: req.cwd, fileExists: fileExists2, ...blocked ? { blocked: { reason: blocked.reason } } : {} };
     const task = await d.openTask(s.agentId, s.taskId);
     const name5 = `${task.agentName} \xB7 ${who}`;
+    if (isPublishAction(req.tool, req.input) && task.publishAnswer && publishApproved(await task.publishAnswer().catch(() => null), Date.now())) {
+      if (blocked) await markAllowed(Date.now()).catch(() => {
+      });
+      await d.log(
+        `${name5}: a a\xE7\xE3o "${oneLine(permissionWhat(what), 200)}", de publicar, foi liberada porque o dono escolheu Publicar na tarefa${blocked ? " (a\xE7\xE3o que o Claude Code barrou por seguran\xE7a)" : ""}.`
+      );
+      await d.stdout(decisionJson({ kind: "yes" }));
+      return 0;
+    }
     askedAt = await task.ask(permissionQuestion(what));
     const at = askedAt;
     await updateState(d.paths.state, (st) => ({
@@ -98758,7 +98892,8 @@ async function realOpenTask(agentId, taskId) {
     agentName: ctx.agent.name,
     ask: (markdown) => waitForOwner(ctx, task, markdown, "pedir permiss\xE3o ao dono", PERMISSION_MARK),
     waitReply: (after, ms) => waitOwnerReply(ctx, taskId, after, ms),
-    resume: (askedAt) => resumeFromWait(ctx, taskId, askedAt)
+    resume: (askedAt) => resumeFromWait(ctx, taskId, askedAt),
+    publishAnswer: async () => lastPublishAnswer(await getActivity(ctx, taskId), ctx.uid, ctx.agent.ownerId)
   };
 }
 function realPermissionDeps(home = (0, import_node_os5.homedir)(), program = "claude") {
@@ -100527,7 +100662,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.13";
+var VERSION = "0.6.14";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
@@ -100672,6 +100807,21 @@ server.registerTool(
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true }
   },
   ({ taskId, pergunta, agente }) => onTask(taskId, agente, true, (ctx) => askOwner(ctx, taskId, pergunta))
+);
+server.registerTool(
+  "perguntar_se_publica",
+  {
+    title: "Perguntar se publica",
+    description: 'Quando voc\xEA termina uma mudan\xE7a que j\xE1 est\xE1 salva mas que o dono ainda n\xE3o v\xEA (site, app no ar), pergunte com esta ferramenta, numa tarefa atribu\xEDda a voc\xEA, se deve publicar. A pergunta sai em linguagem simples, mencionando o dono, e o app mostra os bot\xF5es "Publicar" e "N\xE3o publicar"; a tarefa passa a mostrar "Aguardando voc\xEA". Depois de perguntar, PARE e n\xE3o publique at\xE9 o dono responder; leia a escolha com `ler_tarefa` (linha "O dono escolheu: ...").',
+    inputSchema: {
+      taskId: id("Id da tarefa."),
+      o_que: external_exports.string().min(1).describe('O que muda para o dono quando publicar, em linguagem de quem n\xE3o \xE9 programador (ex.: "o bot\xE3o Exportar aparece na tela de relat\xF3rios").'),
+      onde: external_exports.string().min(1).describe('Onde a mudan\xE7a est\xE1 salva agora e para onde vai ao publicar (ex.: "salvo no GitHub; publicar coloca no site frentes-tarefas-7d5a.web.app").'),
+      agente: agentParam(AGENTE_TAREFA)
+    },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true }
+  },
+  ({ taskId, o_que, onde, agente }) => onTask(taskId, agente, true, (ctx) => askPublish(ctx, taskId, o_que, onde))
 );
 server.registerTool(
   "criar_subtarefa",
