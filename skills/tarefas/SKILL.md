@@ -39,9 +39,13 @@ pedir.
    Uma **subtarefa atribuída a você pelo dono** é trabalhada como uma tarefa: leia também a tarefa-mãe (indicada em
    "Subtarefa de") para o contexto, comece, pergunte e, no fim, devolva a subtarefa ao dono com `devolver_ao_dono`;
    não a conclua.
-5. Se a tarefa pede trabalho em arquivos, chame **`pasta_do_projeto`**. Sem pasta ligada, pergunte ao dono qual é e
-   grave com **`definir_pasta_do_projeto`**. Nunca adivinhe nem procure uma pasta no disco. Tarefa que não precisa
-   de arquivos (escrever, pesquisar) é feita sem pasta.
+5. Se a tarefa pede trabalho em arquivos, chame **`pasta_do_projeto`**. Sem pasta ligada, ela mesma procura nos
+   lugares prováveis deste computador; você **não** sai varrendo o disco por conta própria. Se ela achar uma pasta
+   sozinha, trabalhe nela e diga ao dono, no seu próximo comentário, qual pasta está usando. Se achar mais de uma,
+   pergunte ao dono listando as opções; se não achar nenhuma, pergunte qual é. Com a resposta, grave com
+   **`definir_pasta_do_projeto`**. Se a janela abriu na pasta neutra do Frentes (`~/.frentes/trabalho`) e a pasta do
+   projeto veio depois, trabalhe nela pelo caminho completo. Tarefa que não precisa de arquivos (escrever,
+   pesquisar) é feita sem pasta.
 6. **Antes de trabalhar, chame `comecar_tarefa`**, dizendo em `onde` onde vai trabalhar (a pasta do projeto, ou
    "nesta conversa"). A tarefa passa a mostrar "Agente trabalhando" para o dono. Se quiser, comente em
    seguida o que entendeu e o que pretende fazer.
