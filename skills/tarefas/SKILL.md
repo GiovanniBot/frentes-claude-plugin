@@ -35,7 +35,9 @@ pedir.
    pergunta.
 3. Se houver várias, use **`listar_tarefas_do_projeto`** para ver se há tarefas próximas (mesma tela, mesmo arquivo,
    mesmo assunto) que valha a pena fazer juntas. Proponha o pacote ao dono antes de começar.
-4. **`ler_tarefa`** antes de qualquer coisa. Leia a descrição inteira e os comentários. Ela mostra também a
+4. **`ler_tarefa`** antes de qualquer coisa. Leia a descrição inteira e os comentários. Quando o texto citar
+   "[imagem N]", olhe a imagem com **`ver_imagens`** (onde="descricao" ou o id do comentário) antes de perguntar ao
+   dono o que ela mostra. Ela mostra também a
    **autonomia que vale nesta tarefa**: o dono pode ter ajustado só para ela, e esse ajuste vence o padrão do agente.
    Uma **subtarefa atribuída a você pelo dono** é trabalhada como uma tarefa: leia também a tarefa-mãe (indicada em
    "Subtarefa de") para o contexto, comece, pergunte e, no fim, devolva a subtarefa ao dono com `devolver_ao_dono`;
