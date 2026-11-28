@@ -98640,7 +98640,7 @@ var Plantao = class {
       if (rec) this.state.sessions = { ...this.state.sessions, [c.key]: { ...rec, closedAt: Date.now() } };
       const done = c.why === "concluida" ? "o dono concluiu a tarefa" : "a tarefa foi exclu\xEDda";
       if (closed === null) await this.r.log(`${name5} \xB7 tarefa ${tid}: ${done}, mas n\xE3o consegui fechar a janela dela (n\xE3o consegui listar os processos).`);
-      else await this.r.log(`${name5} \xB7 tarefa ${tid}: ${done}; ${closed ? "fechei a janela dela" : "a janela dela j\xE1 estava fechada"}.`);
+      else await this.r.log(`${name5} \xB7 tarefa ${tid}: ${done}; ${closed > 0 ? "fechei a janela dela" : "a janela dela j\xE1 estava fechada"}.`);
     }
     await this.saveState();
   }
@@ -98743,12 +98743,21 @@ var Plantao = class {
       "-NonInteractive",
       "-Command",
       [
+        // Sem isto o console troca aspas curvas e acentos da linha de comando e o JSON sai inválido.
+        "[Console]::OutputEncoding = [Text.Encoding]::UTF8",
         "$a = @(Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name,CommandLine)",
         "$s = @($a | Where-Object { $_.CommandLine -like '*sessao-*' } | ForEach-Object { $_.ProcessId })",
         "ConvertTo-Json -Compress -InputObject @($a | Where-Object { ($s -contains $_.ProcessId) -or ($s -contains $_.ParentProcessId) })"
       ].join("; ")
     ]) : await runCapture("ps", ["-eo", "pid=,ppid=,pgid=,args="]);
     if (!r || r.code !== 0) return null;
+    if (win) {
+      try {
+        JSON.parse(r.stdout.trim() || "[]");
+      } catch {
+        return null;
+      }
+    }
     return win ? parseWinProcesses(r.stdout) : parsePs(r.stdout);
   }
   /**
@@ -99571,7 +99580,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.5";
+var VERSION = "0.6.6";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
