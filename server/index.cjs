@@ -100343,7 +100343,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.11";
+var VERSION = "0.6.12";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;

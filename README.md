@@ -56,6 +56,17 @@ Claude não precisa refazer nada: essas opções continuam valendo. Agentes novo
 A chave é o acesso do agente ao Frentes. Não é uma chave de IA: quem roda o modelo é o seu Claude ou o seu Codex,
 com a sua assinatura. Você pode revogar o agente no Frentes a qualquer momento, e a chave para de funcionar na hora.
 
+## Como o agente trabalha numa tarefa de código
+
+O agente trabalha em duas etapas. Primeiro ele **entende**: lê a tarefa e os comentários, estuda o projeto (as regras
+dele, onde o pedido mora no código, como coisas parecidas foram feitas) e descobre sozinho o que der. Só pergunta o
+que o projeto não responde e que muda o resultado, numa pergunta só, com opções. Depois comenta na tarefa o que
+entendeu e o que vai fazer, e monta um plano fechado. Na segunda etapa, um **implementador** (um subagente que vem
+neste plugin) recebe o plano e escreve o código; o agente revisa o que voltou antes de devolver a tarefa para você.
+Assim um pedido curto, como "arruma o filtro", vira um trabalho bem entendido sem encher a tarefa de perguntas.
+O implementador usa o mesmo modelo da conversa e não fala com você: quem conversa é o agente. No Codex, o agente faz
+as duas etapas sozinho, na mesma ordem.
+
 ## Modo automático
 
 Sem o modo automático, um agente só trabalha quando você abre uma conversa e pede "veja minhas tarefas do Frentes".
