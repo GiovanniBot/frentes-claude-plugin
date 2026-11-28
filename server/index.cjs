@@ -97037,13 +97037,18 @@ function parseWinProcesses(json2) {
     return [];
   }
   const list = Array.isArray(v) ? v : v ? [v] : [];
-  return list.map((r) => r).filter((r) => Number.isInteger(r.ProcessId) && typeof r.CommandLine === "string").map((r) => ({ pid: r.ProcessId, cmd: r.CommandLine }));
+  return list.map((r) => r).filter((r) => Number.isInteger(r.ProcessId) && (typeof r.CommandLine === "string" || Number.isInteger(r.ParentProcessId))).map((r) => ({
+    pid: r.ProcessId,
+    ...Number.isInteger(r.ParentProcessId) ? { ppid: r.ParentProcessId } : {},
+    ...typeof r.Name === "string" ? { name: r.Name } : {},
+    cmd: typeof r.CommandLine === "string" ? r.CommandLine : ""
+  }));
 }
 function parsePs(text) {
   const out = [];
   for (const line of text.split("\n")) {
-    const m = /^\s*(\d+)\s+(\d+)\s+(.*)$/.exec(line);
-    if (m) out.push({ pid: Number(m[1]), pgid: Number(m[2]), cmd: m[3].trim() });
+    const m = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(.*)$/.exec(line);
+    if (m) out.push({ pid: Number(m[1]), ppid: Number(m[2]), pgid: Number(m[3]), cmd: m[4].trim() });
   }
   return out;
 }
@@ -97052,14 +97057,47 @@ function sessionProcesses(rows, script, selfPid) {
   const re = new RegExp(`(^|[^A-Za-z0-9_-])${script.replace(/[.]/g, "\\.")}($|[^A-Za-z0-9_-])`);
   return rows.filter((r) => r.pid !== selfPid && re.test(r.cmd));
 }
+function closeMarkFile(scriptDir, script, platform = process.platform) {
+  const p = platform === "win32" ? import_node_path2.default.win32 : import_node_path2.default.posix;
+  return p.join(scriptDir, script.replace(/\.(cmd|sh)$/, "") + ".fechar");
+}
+var CONSOLE_HOSTS = /* @__PURE__ */ new Set(["conhost.exe", "openconsole.exe"]);
+function windowClosePlan(rows, script, selfPid) {
+  const found = sessionProcesses(rows, script, selfPid);
+  const named = found.filter((r) => r.name !== void 0);
+  const shells = named.length ? named.filter((r) => r.name.toLowerCase() === "cmd.exe") : found;
+  const shellPids = new Set(shells.map((r) => r.pid));
+  const foundPids = new Set(found.map((r) => r.pid));
+  const programs = rows.filter(
+    (r) => r.ppid !== void 0 && shellPids.has(r.ppid) && !foundPids.has(r.pid) && r.pid !== selfPid && !CONSOLE_HOSTS.has((r.name ?? "").toLowerCase())
+  );
+  return { found, shells, programs };
+}
+function closeWaitStep(shellAlive, elapsedMs, waitMs = CLOSE_WAIT_MS) {
+  if (!shellAlive) return "fechou";
+  return elapsedMs >= waitMs ? "forcar" : "esperar";
+}
+var CLOSE_WAIT_MS = 8e3;
 
 // src/plantao/files.ts
+var BUSY_CODES = /* @__PURE__ */ new Set(["EPERM", "EBUSY", "EACCES"]);
+async function renameRetry(from, to, ren = import_promises2.rename, waitsMs = [20, 50, 100, 200, 400]) {
+  for (let i = 0; ; i++) {
+    try {
+      return await ren(from, to);
+    } catch (e) {
+      const code = e.code;
+      if (i >= waitsMs.length || !code || !BUSY_CODES.has(code)) throw e;
+      await new Promise((r) => setTimeout(r, waitsMs[i]));
+    }
+  }
+}
 async function writeAtomic(file2, content) {
   await (0, import_promises2.mkdir)(import_node_path3.default.dirname(file2), { recursive: true });
   const tmp = `${file2}.${process.pid}.${Date.now()}.tmp`;
   await (0, import_promises2.writeFile)(tmp, content, typeof content === "string" ? { encoding: "utf8", mode: 384 } : { mode: 384 });
   try {
-    await (0, import_promises2.rename)(tmp, file2);
+    await renameRetry(tmp, file2);
   } catch (e) {
     await (0, import_promises2.rm)(tmp, { force: true }).catch(() => {
     });
@@ -97156,7 +97194,8 @@ function frentesPaths(home, platform = process.platform) {
     work: p.join(dir, "trabalho"),
     watchers: p.join(dir, "vigias"),
     calls: p.join(dir, "chamados"),
-    signals: p.join(dir, "sinais")
+    signals: p.join(dir, "sinais"),
+    vigiaLog: p.join(dir, "vigias.log")
   };
 }
 
@@ -97242,8 +97281,12 @@ function windowsScript(s) {
     `set "FRENTES_AUTO=1"`,
     `set "FRENTES_TASK_ID=${cleanId(s.env.FRENTES_TASK_ID)}"`,
     `set "FRENTES_AGENT_ID=${cleanId(s.env.FRENTES_AGENT_ID)}"`,
+    // Marca de "o plantão fechou" (DP-036): o caminho do próprio roteiro, lido antes do `cd`.
+    'set "FRENTES_FECHAR=%~dpn0.fechar"',
     `cd /d ${batQuoted(s.folder)}`,
     [s.program, ...programArgs(s)].map(batQuoted).join(" "),
+    // Fechado pelo plantão: apaga a marca e sai do cmd com 0, o que fecha a aba do Windows Terminal.
+    'if exist "%FRENTES_FECHAR%" (del /f /q "%FRENTES_FECHAR%" >nul 2>&1 & exit 0)',
     "echo.",
     `echo ${DONE}`
   ];
@@ -97254,8 +97297,12 @@ function shScript(s, keepOpen) {
     "#!/bin/sh",
     `printf '\\033]0;%s\\007' ${shQuote(cleanText(s.title, 200))}`,
     `export FRENTES_AUTO=1 FRENTES_TASK_ID=${shQuote(cleanId(s.env.FRENTES_TASK_ID))} FRENTES_AGENT_ID=${shQuote(cleanId(s.env.FRENTES_AGENT_ID))}`,
+    // Marca de "o plantão fechou" (DP-036): ao lado do roteiro, lida antes do `cd`.
+    'frentes_fechar="${0%.sh}.fechar"',
     `cd ${shQuote(s.folder)} || exit 1`,
     [s.program, ...programArgs(s)].map(shQuote).join(" "),
+    // Fechado pelo plantão: apaga a marca e sai com 0, sem deixar o shell aberto.
+    'if [ -f "$frentes_fechar" ]; then rm -f "$frentes_fechar"; exit 0; fi',
     "echo",
     `echo ${shQuote(DONE)}`
   ];
@@ -97624,8 +97671,9 @@ function vigiaStart(env, existing, now, alive, selfPid) {
 }
 function vigiaTick(t) {
   if (!t.windowAlive) return { kind: "sair", why: "janela_fechada" };
-  if (t.presence && t.presence.pid !== t.selfPid) return { kind: "sair", why: "outro_vigia" };
+  if (t.presence && t.presence.pid !== t.selfPid) return { kind: "sair", why: "outro_vigia", pid: t.presence.pid };
   if (t.call) return { kind: "acordar", call: t.call };
+  if (!t.presence) return { kind: "regravar" };
   return { kind: "esperar" };
 }
 var SHELLS = /* @__PURE__ */ new Set(["bash", "sh", "zsh", "dash", "fish", "ksh", "cmd", "powershell", "pwsh", "env", "nohup"]);
@@ -97703,14 +97751,22 @@ function hookSessionId(stdin) {
     return null;
   }
 }
+var errText = (e) => cleanText(e instanceof Error ? `${e.code ?? e.name}: ${e.message}` : String(e), 300);
 async function aguardarChamado(d) {
   const s = autoSession(d.env);
   if (!s) return 0;
   const files = watchFiles(d.paths, s.agentId, s.taskId);
-  const start = vigiaStart(d.env, await readPresence(files.presence), d.now(), d.alive, d.pid);
-  if (start.kind === "sair") return 0;
+  const say = (line) => d.log ? d.log(`vigia ${d.pid} \xB7 tarefa ${s.taskId} \xB7 agente ${s.agentId}: ${line}`).catch(() => {
+  }) : Promise.resolve();
+  const existing = await readPresence(files.presence);
+  const start = vigiaStart(d.env, existing, d.now(), d.alive, d.pid);
+  if (start.kind === "sair") {
+    await say(`n\xE3o come\xE7ou: outro vigia vivo (pid ${existing?.pid ?? "?"})`);
+    return 0;
+  }
   const sessionId = hookSessionId(await d.stdin().catch(() => ""));
-  const windowPid = await d.windowPid().catch(() => 0);
+  const target = await d.window().catch(() => ({ pid: 0, name: "" }));
+  const windowPid = target.pid;
   const startedAt = d.now();
   const me = () => ({ pid: d.pid, sessionId, startedAt, beatAt: d.now() });
   const leave = async () => {
@@ -97718,8 +97774,20 @@ async function aguardarChamado(d) {
     if (cur?.pid === d.pid) await (0, import_promises3.rm)(files.presence, { force: true }).catch(() => {
     });
   };
+  let failing = false;
+  const beat = async () => {
+    try {
+      await writeAtomic(files.presence, JSON.stringify(me()) + "\n");
+      if (failing) await say("voltou a gravar a presen\xE7a");
+      failing = false;
+    } catch (e) {
+      if (!failing) await say(`n\xE3o consegui gravar a presen\xE7a (${errText(e)}); tento de novo`);
+      failing = true;
+    }
+  };
   try {
-    await writeAtomic(files.presence, JSON.stringify(me()) + "\n");
+    await say(`come\xE7ou; vigia o pid ${windowPid || "?"} (${cleanText(target.name, 80) || "?"}), sess\xE3o ${sessionId ?? "?"}`);
+    await beat();
     let lastBeat = d.now();
     for (; ; ) {
       await d.sleep(d.pollMs ?? POLL_MS);
@@ -97731,7 +97799,10 @@ async function aguardarChamado(d) {
         selfPid: d.pid
       });
       if (step2.kind === "sair") {
-        if (step2.why === "janela_fechada") await leave();
+        if (step2.why === "janela_fechada") {
+          await leave();
+          await say(`saiu: a janela morreu (pid ${windowPid})`);
+        } else await say(`saiu: outro vigia vivo (pid ${step2.pid ?? "?"})`);
         return 0;
       }
       if (step2.kind === "acordar") {
@@ -97739,16 +97810,24 @@ async function aguardarChamado(d) {
         });
         await writeAtomic(files.receipt, step2.call.id);
         await leave();
+        await say(`saiu: chamado recebido (${cleanText(step2.call.id, 80)})`);
         await d.stderr(step2.call.prompt);
         return 2;
       }
+      if (step2.kind === "regravar") {
+        if (!failing) await say("a presen\xE7a sumiu; regravei");
+        lastBeat = d.now();
+        await beat();
+        continue;
+      }
       if (d.now() - lastBeat >= (d.beatMs ?? BEAT_EVERY_MS)) {
         lastBeat = d.now();
-        await writeAtomic(files.presence, JSON.stringify(me()) + "\n");
+        await beat();
       }
     }
-  } catch {
+  } catch (e) {
     await leave();
+    await say(`saiu: erro (${errText(e)})`);
     return 0;
   }
 }
@@ -97802,7 +97881,7 @@ function processAlive(pid) {
     return e.code === "EPERM";
   }
 }
-async function realWindowPid() {
+async function realWindow() {
   const rows = process.platform === "win32" ? parseWinTree(
     await capture("powershell.exe", [
       "-NoProfile",
@@ -97811,8 +97890,10 @@ async function realWindowPid() {
       "Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name | ConvertTo-Json -Compress"
     ]) ?? ""
   ) : parsePsTree(await capture("ps", ["-eo", "pid=,ppid=,comm="]) ?? "");
-  return pickWatchPid(rows, process.pid, process.ppid);
+  const pid = pickWatchPid(rows, process.pid, process.ppid);
+  return { pid, name: rows.find((r) => r.pid === pid)?.name ?? "" };
 }
+var VIGIA_LOG_MAX_BYTES = 2e5;
 function realVigiaDeps(paths) {
   return {
     paths,
@@ -97821,9 +97902,10 @@ function realVigiaDeps(paths) {
     now: Date.now,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
     alive: processAlive,
-    windowPid: realWindowPid,
+    window: realWindow,
     stdin: () => readHookStdin(),
-    stderr: (text) => new Promise((r) => process.stderr.write(text.endsWith("\n") ? text : text + "\n", () => r()))
+    stderr: (text) => new Promise((r) => process.stderr.write(text.endsWith("\n") ? text : text + "\n", () => r())),
+    log: createLog(paths.vigiaLog, void 0, VIGIA_LOG_MAX_BYTES)
   };
 }
 function wakeOrOpen(t) {
@@ -98650,15 +98732,22 @@ var Plantao = class {
     if (plan2.close) await this.closeWindow(plan2.close, w.agent.name, item2.taskId);
     return plan2;
   }
-  /** Processos que rodam roteiros de sessão (`sessao-…`), ou null se não deu para listar. */
+  /**
+   * Processos que rodam roteiros de sessão (`sessao-…`) e os filhos diretos
+   * deles (o programa da janela), com o pai de cada um; null se não deu para listar.
+   */
   async listSessionRows() {
     const win = this.r.platform === "win32";
     const r = win ? await runCapture("powershell.exe", [
       "-NoProfile",
       "-NonInteractive",
       "-Command",
-      `Get-CimInstance Win32_Process -Filter "CommandLine like '%sessao-%'" | Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress`
-    ]) : await runCapture("ps", ["-eo", "pid=,pgid=,args="]);
+      [
+        "$a = @(Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name,CommandLine)",
+        "$s = @($a | Where-Object { $_.CommandLine -like '*sessao-*' } | ForEach-Object { $_.ProcessId })",
+        "ConvertTo-Json -Compress -InputObject @($a | Where-Object { ($s -contains $_.ProcessId) -or ($s -contains $_.ParentProcessId) })"
+      ].join("; ")
+    ]) : await runCapture("ps", ["-eo", "pid=,ppid=,pgid=,args="]);
     if (!r || r.code !== 0) return null;
     return win ? parseWinProcesses(r.stdout) : parsePs(r.stdout);
   }
@@ -98753,19 +98842,53 @@ var Plantao = class {
     }
   }
   /**
-   * Encerra os processos da janela que roda o roteiro `script`. Devolve quantos
+   * Fecha a janela que roda o roteiro `script`. Devolve quantos processos
    * fechou, -1 se a janela já não existia, null se não deu para listar os processos.
+   *
+   * Com o programa vivo: grava a marca ao lado do roteiro e encerra só o
+   * programa (e os filhos dele); o roteiro vê a marca e sai com código 0, e o
+   * Windows Terminal fecha a aba (com a saída de um `taskkill` no shell ela fica
+   * aberta). Se o shell não sair sozinho em alguns segundos (roteiro antigo, sem
+   * a marca, ou algo travado), encerra à força como antes e anota no diário.
    */
   async killWindow(script) {
-    const win = this.r.platform === "win32";
     const rows = await this.listSessionRows();
     if (!rows) return null;
-    const found = sessionProcesses(rows, script, process.pid);
-    if (!found.length) return -1;
+    const plan2 = windowClosePlan(rows, script, process.pid);
+    if (!plan2.found.length) return -1;
+    if (!plan2.programs.length) return this.forceKill(plan2.found, rows);
+    const mark = closeMarkFile(this.r.paths.sessions, script, this.r.platform);
+    await writeAtomic(mark, "").catch(() => {
+    });
+    for (const p of plan2.programs) {
+      if (this.r.platform === "win32") await killTree(p.pid);
+      else {
+        try {
+          process.kill(p.pid, "SIGTERM");
+        } catch {
+        }
+      }
+    }
+    const started = Date.now();
+    for (; ; ) {
+      const step2 = closeWaitStep(plan2.shells.some((x) => processAlive2(x.pid)), Date.now() - started);
+      if (step2 === "fechou") return plan2.found.length;
+      if (step2 === "forcar") break;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    await (0, import_promises5.rm)(mark, { force: true }).catch(() => {
+    });
+    const closed = await this.forceKill(plan2.found, rows);
+    await this.r.log(`A janela do roteiro ${script} n\xE3o saiu sozinha depois de encerrar o programa; fechei \xE0 for\xE7a e a aba pode ter ficado aberta.`);
+    return closed;
+  }
+  /** Encerra à força os processos do roteiro (Windows: a árvore inteira; fora dele, o grupo). */
+  async forceKill(found, rows) {
     const ownGroup = rows.find((x) => x.pid === process.pid)?.pgid;
     let closed = 0;
     for (const p of found) {
-      if (win) closed += await killTree(p.pid) ? 1 : 0;
+      if (!processAlive2(p.pid)) continue;
+      if (this.r.platform === "win32") closed += await killTree(p.pid) ? 1 : 0;
       else {
         try {
           if (p.pgid && p.pgid !== ownGroup) process.kill(-p.pgid, "SIGTERM");
@@ -98852,8 +98975,16 @@ var Plantao = class {
   /** Apaga presenças de vigias mortos, chamados e recibos antigos e sinais de vida velhos. */
   async cleanWatchFiles() {
     const entries = await listWatchEntries(this.r.paths).catch(() => []);
-    for (const f of orphanFiles(entries, Date.now(), processAlive2)) await (0, import_promises5.rm)(f, { force: true }).catch(() => {
-    });
+    for (const f of orphanFiles(entries, Date.now(), processAlive2)) {
+      await (0, import_promises5.rm)(f, { force: true }).catch(() => {
+      });
+      const e = entries.find((x) => x.file === f);
+      if (e?.kind === "presenca") {
+        const p = parsePresence(e.text);
+        const why = !p ? "ileg\xEDvel" : processAlive2(p.pid) ? `sem batimento desde ${new Date(p.beatAt).toLocaleTimeString()}` : `o processo ${p.pid} n\xE3o existe mais`;
+        await this.r.log(`Limpei a presen\xE7a do vigia ${import_node_path9.default.basename(f, ".json")} (${why}).`);
+      }
+    }
     const signals = [];
     for (const name5 of await (0, import_promises5.readdir)(this.r.paths.signals).catch(() => [])) {
       const file2 = import_node_path9.default.join(this.r.paths.signals, name5);
@@ -98900,8 +99031,11 @@ var Plantao = class {
       if (this.r.platform !== "win32") await (0, import_promises5.chmod)(launch.script.path, 448).catch(() => {
       });
       const sp = launch.spawn;
+      const env = { ...process.env };
+      delete env.NoDefaultCurrentDirectoryInExePath;
       const child = (0, import_node_child_process2.spawn)(sp.command, sp.args, {
         cwd: sp.cwd,
+        env,
         detached: true,
         stdio: "ignore",
         windowsVerbatimArguments: sp.verbatim,
@@ -99437,7 +99571,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.4";
+var VERSION = "0.6.5";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
@@ -99705,9 +99839,16 @@ if (command === "conectar") {
     () => process.exit(0)
   );
 } else if (command === "aguardar-chamado") {
-  void aguardarChamado(realVigiaDeps(frentesPaths((0, import_node_os5.homedir)()))).then(
+  const deps = realVigiaDeps(frentesPaths((0, import_node_os5.homedir)()));
+  const crash = (what) => (e) => {
+    const msg = e instanceof Error ? e.message : String(e);
+    void deps.log(`vigia ${process.pid}: saiu: ${what} (${msg.replace(/\s+/g, " ").slice(0, 300)})`).finally(() => process.exit(0));
+  };
+  process.on("uncaughtException", crash("erro n\xE3o tratado"));
+  process.on("unhandledRejection", crash("promessa rejeitada sem tratamento"));
+  void aguardarChamado(deps).then(
     (code) => process.exit(code),
-    () => process.exit(0)
+    crash("erro")
   );
 } else {
   main().catch((e) => {
