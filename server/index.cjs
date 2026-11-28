@@ -97141,6 +97141,17 @@ function step(prev, pending, snapshot, now, canOpen = () => true) {
   }
   return { state, open: open2, released, waiting };
 }
+function stuckWindowReply(item2, q, waits, permissionHeld) {
+  const k = taskKey(item2);
+  const at = waits[k];
+  if (at === void 0 || permissionHeld || !(item2.eventAt > at)) return false;
+  return Object.values(q.active).some((s) => taskKey(s.item) === k);
+}
+function replaceActive(q, item2, now) {
+  const k = taskKey(item2);
+  const active = Object.fromEntries(Object.entries(q.active).filter(([, s]) => taskKey(s.item) !== k));
+  return { active: { ...active, [queueKey(item2)]: { item: item2, openedAt: now } }, handled: { ...q.handled, [k]: item2.eventAt } };
+}
 function pruneHandled(state, pending, now, maxAgeMs = 30 * 864e5) {
   const keep = new Set(pending.map(taskKey));
   const handled = Object.fromEntries(Object.entries(state.handled).filter(([k, at]) => keep.has(k) || now - at < maxAgeMs));
@@ -99012,6 +99023,10 @@ var Plantao = class {
   issues = /* @__PURE__ */ new Map();
   /** Respostas a pedidos de permissão que o plantão já deixou para o gancho (para anotar uma vez só). */
   permissionHeld = /* @__PURE__ */ new Set();
+  /** Comentários do dono que já trocaram uma janela travada numa aprovação (`<agente>/<tarefa>@<evento>`). */
+  stuckDone = /* @__PURE__ */ new Set();
+  /** Os mesmos, quando fechar a janela falhou (para anotar no diário uma vez só). */
+  stuckLogged = /* @__PURE__ */ new Set();
   programs;
   logins = new LoginCache(checkLogin);
   apiKeyWarned = /* @__PURE__ */ new Set();
@@ -99187,7 +99202,11 @@ var Plantao = class {
       }
       return !hold;
     });
-    const res = step(this.state.queue, pending, (i) => this.watches.has(i.agentId) ? snapshot(i) : null, now, canOpen);
+    const reopen = await this.replaceStuckWindows(pending, waits, canOpen, now);
+    const reopenKeys = new Set(reopen.map(taskKey));
+    const toStep = pending.filter((i) => !reopenKeys.has(taskKey(i)));
+    const res = step(this.state.queue, toStep, (i) => this.watches.has(i.agentId) ? snapshot(i) : null, now, canOpen);
+    for (const item2 of reopen) res.open.unshift(item2);
     let changed = res.open.length > 0 || res.released.length > 0;
     for (const { item: item2, why } of res.released) await this.onRelease(item2, why);
     const pruned = pruneHandled(res.state, pending, now);
@@ -99206,6 +99225,61 @@ var Plantao = class {
       ...res.waiting.map((i) => ({ ...this.queueRow(i), state: "esperando", since: i.eventAt }))
     ];
     this.writeStatusSoon();
+  }
+  /**
+   * O dono comentou numa tarefa cuja janela está parada esperando uma aprovação
+   * na tela (aviso de espera em `waits`): fecha essa janela e põe o item na vez
+   * dela, para abrir outra continuando a conversa neste mesmo passo (a nova já
+   * pergunta as permissões pela tarefa, DP-042). Uma tentativa por comentário;
+   * sem conseguir fechar, não abre outra (nunca duas janelas da mesma tarefa) e
+   * tenta de novo no passo seguinte, com uma linha só no diário. Apaga a tarefa
+   * de `waits` (no objeto recebido também, que o passo da fila usa).
+   */
+  async replaceStuckWindows(pending, waits, canOpen, now) {
+    const reopen = [];
+    for (const i of pending) {
+      const key = taskKey(i);
+      const ev = `${key}@${i.eventAt}`;
+      if (this.stuckDone.has(ev) || reopen.some((r) => taskKey(r) === key)) continue;
+      if (!stuckWindowReply(i, this.state.queue, waits, false) || !canOpen(i)) continue;
+      const name5 = this.watches.get(i.agentId)?.agent.name ?? i.agentId;
+      const rec = this.state.sessions[key];
+      if (!rec) {
+        this.stuckDone.add(ev);
+        await this.r.log(`${name5} \xB7 tarefa ${i.taskId}: o dono comentou e a janela estava parada esperando uma aprova\xE7\xE3o na tela, mas n\xE3o tenho o registro dessa janela para fech\xE1-la.`);
+        continue;
+      }
+      const closed = await this.killWindow(rec.script).catch(() => null);
+      if (closed === null || closed === 0) {
+        if (!this.stuckLogged.has(ev)) {
+          this.stuckLogged.add(ev);
+          const why = closed === null ? "n\xE3o consegui listar os processos" : "a janela n\xE3o fechou";
+          await this.r.log(`${name5} \xB7 tarefa ${i.taskId}: o dono comentou e a janela estava parada esperando uma aprova\xE7\xE3o na tela, mas n\xE3o consegui fech\xE1-la (${why}); tento de novo.`);
+        }
+        continue;
+      }
+      this.stuckDone.add(ev);
+      const files = watchFiles(this.r.paths, i.agentId, i.taskId);
+      await (0, import_promises7.rm)(files.presence, { force: true }).catch(() => {
+      });
+      await (0, import_promises7.rm)(signalFile(this.r.paths, i.agentId, i.taskId), { force: true }).catch(() => {
+      });
+      delete waits[key];
+      await updateState(this.r.paths.state, (s) => {
+        const w = { ...s.waits };
+        delete w[key];
+        return { ...s, waits: w };
+      }).catch((e) => this.r.log(`N\xE3o consegui tirar o aviso de espera da tarefa ${key} (${e.message}).`));
+      this.state = {
+        ...this.state,
+        waits: { ...waits },
+        sessions: { ...this.state.sessions, [key]: { ...rec, closedAt: Date.now() } },
+        queue: replaceActive(this.state.queue, i, now)
+      };
+      await this.r.log(`${name5} \xB7 tarefa ${i.taskId}: o dono comentou e a janela estava parada esperando uma aprova\xE7\xE3o na tela; fechei essa janela e abri outra para continuar.`);
+      reopen.push(i);
+    }
+    return reopen;
   }
   /**
    * Fecha as janelas das tarefas concluídas ou excluídas (passo lento, a cada
@@ -100269,7 +100343,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.10";
+var VERSION = "0.6.11";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
