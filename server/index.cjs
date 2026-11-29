@@ -96396,6 +96396,12 @@ function startCommentText(where3) {
   const w = where3?.trim();
   return w ? `Comecei a trabalhar nesta tarefa. Onde estou trabalhando: ${markdownLiteral(w)}` : "Comecei a trabalhar nesta tarefa.";
 }
+function canResumeAfterWait(task, agentId, waitingAt) {
+  if (task.completed || task.assigneeId !== agentId) return false;
+  const s = task.agentState ?? null;
+  if (!s) return true;
+  return s.agentId === agentId && s.status === "waiting" && s.at === waitingAt;
+}
 
 // src/assignment.ts
 function assignedByOwner(task, activities, ownerId, agentId) {
@@ -97242,10 +97248,7 @@ async function commentWithState(ctx, task, body, status, kind, what, mark = {}) 
 }
 async function resumeFromWait(ctx, taskId, waitingAt) {
   const task = await getTask(ctx, taskId);
-  const s = task.agentState;
-  if (task.completed || task.assigneeId !== ctx.uid || !s || s.agentId !== ctx.uid || s.status !== "waiting" || s.at !== waitingAt) {
-    return false;
-  }
+  if (!canResumeAfterWait(task, ctx.uid, waitingAt)) return false;
   const now = Date.now();
   const batch = writeBatch(ctx.db);
   batch.update(doc(tasksCol(ctx), task.id), { agentState: { agentId: ctx.uid, status: "working", at: now }, updatedAt: now });
@@ -101222,7 +101225,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.23";
+var VERSION = "0.6.24";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
