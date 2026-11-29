@@ -96381,7 +96381,9 @@ function startRefusal(task, agentId, kind, hasDescription2) {
     return `${name5} \xE9 uma subtarefa que voc\xEA criou. Chame \`comecar_tarefa\` na tarefa principal; as suas subtarefas s\xE3o passos dela.`;
   }
   if (task.completed) return `${name5} j\xE1 est\xE1 conclu\xEDda.`;
-  if (task.assigneeId !== agentId) return `${name5} n\xE3o est\xE1 atribu\xEDda a voc\xEA.`;
+  if (task.assigneeId !== agentId) {
+    return `${name5} n\xE3o est\xE1 atribu\xEDda a voc\xEA, e o dono n\xE3o marcou voc\xEA (@) num coment\xE1rio dela depois da \xFAltima troca de respons\xE1vel. Sem isso voc\xEA n\xE3o a pega; fale com o dono com \`comentar\`.`;
+  }
   if (kind !== "owner") {
     return `${name5} foi atribu\xEDda a voc\xEA por outra pessoa, n\xE3o pelo dono. N\xE3o trabalhe nela; avise o dono.`;
   }
@@ -96396,18 +96398,27 @@ function startCommentText(where3) {
 }
 
 // src/assignment.ts
-function assignedByOwner(task, activities, ownerId) {
+function assignedByOwner(task, activities, ownerId, agentId) {
   let latest = null;
   for (const a of activities) {
     if (a.type !== "assigned") continue;
     if (!latest || a.createdAt >= latest.createdAt) latest = a;
   }
-  return latest ? latest.authorId === ownerId : task.ownerId === ownerId;
+  if (!latest) return task.ownerId === ownerId;
+  if (agentId && latest.authorId === agentId && latest.calledBy === ownerId) return true;
+  return latest.authorId === ownerId;
+}
+function canTakeTask(task, activities, who, mentions) {
+  if (task.completed || !who.ownerId) return false;
+  if (task.assigneeId && task.assigneeId !== who.ownerId) return false;
+  let lastAssigned2 = -Infinity;
+  for (const a of activities) if (a.type === "assigned" && a.createdAt > lastAssigned2) lastAssigned2 = a.createdAt;
+  return activities.some((a) => a.type === "comment" && a.authorId === who.ownerId && a.createdAt > lastAssigned2 && mentions(a.body));
 }
 function classifyAssignment(task, activities, who) {
   const hasAssigned = activities.some((a) => a.type === "assigned");
   if (!hasAssigned && task.parentTaskId && task.ownerId === who.agentId) return "own_subtask";
-  return assignedByOwner(task, activities, who.ownerId) ? "owner" : "other";
+  return assignedByOwner(task, activities, who.ownerId, who.agentId) ? "owner" : "other";
 }
 function canCompleteSubtask(task, taskActivity, parent, parentActivity, who) {
   if (!task.parentTaskId) return { ok: false, reason: "main" };
@@ -96910,6 +96921,7 @@ var FIXED_RULES = [
   "- N\xE3o conclua a tarefa principal. Ao terminar, use `devolver_ao_dono` com um resumo do que foi feito; o dono revisa e conclui.",
   "- Voc\xEA pode comentar, criar subtarefas e concluir subtarefas. N\xE3o h\xE1 como excluir, mover nem alterar projetos, frentes ou se\xE7\xF5es.",
   '- Escreva tudo o que o dono pode ler (coment\xE1rios, perguntas, resumos e a descri\xE7\xE3o curta de cada comando que voc\xEA roda, que aparece nos pedidos de permiss\xE3o) no idioma em que o dono fala com voc\xEA: o idioma da descri\xE7\xE3o da tarefa e dos coment\xE1rios dele. N\xE3o troque para ingl\xEAs por conta pr\xF3pria: se o dono escreve em portugu\xEAs, \xE9 "Publicar o site no Firebase", n\xE3o "Deploy the site to Firebase hosting".',
+  "- Se o dono marcou voc\xEA (@) pedindo trabalho numa tarefa que n\xE3o est\xE1 com voc\xEA (devolvida, ou que ele esqueceu de atribuir), n\xE3o pe\xE7a para ele atribuir: chame `comecar_tarefa`, que passa a tarefa para o seu nome, e fa\xE7a o que ele pediu.",
   "- Quando o dono passa uma tarefa pedindo para voc\xEA fazer as subtarefas dela, trabalhe por essa tarefa principal e fa\xE7a as subtarefas uma por vez, na ordem: ao come\xE7ar cada uma, chame `comecar_tarefa` nela (n\xE3o gera aviso ao dono); ao termin\xE1-la, `concluir_subtarefa`, sem esperar o fim. Antes de devolver a principal, releia-a com `ler_tarefa` e fa\xE7a tamb\xE9m as subtarefas que o dono tiver acrescentado no meio; n\xE3o espere abrir outra janela para elas. S\xF3 a principal fica para o dono concluir. Subtarefa que chegou sozinha para voc\xEA (a principal n\xE3o \xE9 sua) \xE9 devolvida com `devolver_ao_dono`, n\xE3o conclu\xEDda.",
   "- Cada coment\xE1rio seu (inclusive os de `comecar_tarefa`, `perguntar_ao_dono` e `devolver_ao_dono`) avisa o dono na caixa de entrada dele: comente quando houver algo a dizer, sem repetir o que j\xE1 disse.",
   "- Quando a tarefa ou um coment\xE1rio citar [imagem N], olhe com `ver_imagens` antes de perguntar ao dono o que ela mostra.",
@@ -96977,7 +96989,7 @@ function openSubtasksNotice(subtasks, agentId) {
   const list = open2.map((s) => `[${s.id}] ${s.name || "(sem nome)"}`).join("; ");
   return `Aten\xE7\xE3o: ${open2.length === 1 ? "ficou aberta 1 subtarefa atribu\xEDda" : `ficaram abertas ${open2.length} subtarefas atribu\xEDdas`} a voc\xEA: ${list}. Se j\xE1 terminou alguma, marque com \`concluir_subtarefa\`; se n\xE3o, conte ao dono num coment\xE1rio o que ficou por fazer.`;
 }
-var NOT_YOURS = "Esta tarefa n\xE3o est\xE1 com voc\xEA: leia e responda, mas s\xF3 volte a trabalhar nela se o dono pedir e atribu\xED-la a voc\xEA de novo.";
+var NOT_YOURS = "Esta tarefa n\xE3o est\xE1 com voc\xEA: leia e responda. Se o dono marcou voc\xEA (@) pedindo trabalho nela, n\xE3o pe\xE7a para ele atribuir: chame `comecar_tarefa`, que passa a tarefa para o seu nome, e fa\xE7a o que ele pediu.";
 async function listMyTasks(ctx) {
   const [assignedRes, participantRes] = await Promise.allSettled([
     getDocs(query(tasksCol(ctx), where("assigneeId", "==", ctx.uid))),
@@ -97247,9 +97259,35 @@ async function startTask(ctx, taskId, where3) {
       return startPackageSubtask(ctx, task, parent);
     }
   }
-  const activity = await getActivity(ctx, task.id);
-  const kind = classifyAssignment(task, activity, { ownerId: ctx.agent.ownerId, agentId: ctx.uid });
-  const refusal = startRefusal(task, ctx.uid, kind, hasDescription(task));
+  let activity = await getActivity(ctx, task.id);
+  const who = { ownerId: ctx.agent.ownerId, agentId: ctx.uid };
+  let taken = false;
+  if (task.assigneeId !== ctx.uid && canTakeTask(task, activity, who, (body) => mentionsAgent(body, ctx.uid))) {
+    const now = Date.now();
+    const assigned = {
+      type: "assigned",
+      authorId: ctx.uid,
+      text: `pegou esta tarefa para si, a pedido de ${ctx.agent.ownerName || "seu dono"}`,
+      calledBy: who.ownerId,
+      createdAt: now
+    };
+    const batch = writeBatch(ctx.db);
+    const collaboratorIds = withCollaborators(task, ctx.uid, who.ownerId);
+    batch.update(doc(tasksCol(ctx), task.id), {
+      assigneeId: ctx.uid,
+      myTasksSection: "recent",
+      myTasksOrder: -now,
+      ...collaboratorIds ? { collaboratorIds } : {},
+      updatedAt: now
+    });
+    batch.set(doc(activityCol(ctx, task.id)), assigned);
+    await commit(batch, "pegar a tarefa para voc\xEA");
+    task.assigneeId = ctx.uid;
+    activity = [...activity, assigned];
+    taken = true;
+  }
+  const kind = classifyAssignment(task, activity, who);
+  const refusal = startRefusal(task, ctx.uid, kind, taken || hasDescription(task));
   if (refusal) throw new ToolError(refusal);
   await commentWithState(
     ctx,
@@ -100946,7 +100984,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.20";
+var VERSION = "0.6.21";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
@@ -101069,7 +101107,7 @@ server.registerTool(
   "comecar_tarefa",
   {
     title: "Come\xE7ar tarefa",
-    description: 'Avisa o dono que voc\xEA come\xE7ou a trabalhar numa tarefa: a tarefa passa a mostrar "Agente trabalhando" e ganha um registro dizendo onde voc\xEA est\xE1 trabalhando. Chame antes de trabalhar em qualquer tarefa. S\xF3 vale para tarefa (ou subtarefa) atribu\xEDda a voc\xEA pelo dono e com descri\xE7\xE3o, n\xE3o para as subtarefas que voc\xEA mesmo criou; sem descri\xE7\xE3o, use `perguntar_ao_dono`. Nas subtarefas da tarefa que o dono passou a voc\xEA, chame ao come\xE7ar cada uma: ela s\xF3 passa a "Agente trabalhando", sem coment\xE1rio nem aviso ao dono (basta a descri\xE7\xE3o da principal).',
+    description: 'Avisa o dono que voc\xEA come\xE7ou a trabalhar numa tarefa: a tarefa passa a mostrar "Agente trabalhando" e ganha um registro dizendo onde voc\xEA est\xE1 trabalhando. Chame antes de trabalhar em qualquer tarefa. Vale para tarefa (ou subtarefa) atribu\xEDda a voc\xEA pelo dono e com descri\xE7\xE3o, e tamb\xE9m para a tarefa que est\xE1 com o dono (ou sem respons\xE1vel) em que ele marcou voc\xEA (@) pedindo trabalho: nesse caso a ferramenta passa a tarefa para o seu nome sozinha. N\xE3o vale para as subtarefas que voc\xEA mesmo criou; sem descri\xE7\xE3o, use `perguntar_ao_dono`. Nas subtarefas da tarefa que o dono passou a voc\xEA, chame ao come\xE7ar cada uma: ela s\xF3 passa a "Agente trabalhando", sem coment\xE1rio nem aviso ao dono (basta a descri\xE7\xE3o da principal).',
     inputSchema: {
       taskId: id("Id da tarefa principal."),
       onde: external_exports.string().trim().max(300).optional().describe('Opcional. Onde voc\xEA est\xE1 trabalhando, em poucas palavras (ex.: a pasta do projeto, ou "nesta conversa").'),

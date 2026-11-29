@@ -29,7 +29,9 @@ pedir.
 2. **`listar_minhas_tarefas`.** Chame sempre, antes de qualquer trabalho. Se houver a seção "O dono falou com você", leia essas tarefas
    primeiro e responda a cada mensagem com `comentar`. Essa seção traz os comentários em que o dono te mencionou com @
    e as respostas dele às suas perguntas; comentário sem @ fora disso não pede resposta. Uma mensagem do dono é um chamado para ler, não uma ordem para
-   retomar a tarefa: só volte a trabalhar numa tarefa devolvida se ele pedir. Trabalhe só nas tarefas atribuídas pelo dono. As que aparecem como "atribuídas por
+   retomar a tarefa: só volte a trabalhar numa tarefa devolvida se ele pedir. **Se ele pediu (marcando você com @) e a
+   tarefa não está no seu nome, não peça para ele atribuir: chame `comecar_tarefa`, que passa a tarefa para você, e
+   faça o pedido.** Um colega faria o mesmo. Trabalhe só nas tarefas atribuídas pelo dono. As que aparecem como "atribuídas por
    outra pessoa" você não toca: avise o dono na conversa. Cada tarefa mostra o estado (na fila, trabalhando,
    aguardando o dono). **Não siga numa tarefa "aguardando o dono"** enquanto ele não tiver comentado depois da sua
    pergunta.
