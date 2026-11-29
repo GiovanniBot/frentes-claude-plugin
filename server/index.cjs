@@ -97834,6 +97834,18 @@ function readPermissionMarks(v) {
   }
   return out;
 }
+function readToolAsks(v) {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return {};
+  const out = {};
+  const list = (x) => Array.isArray(x) ? x.filter((s) => typeof s === "string") : [];
+  for (const [k, raw] of Object.entries(v)) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+    const r = raw;
+    if (typeof r.agentId !== "string" || typeof r.taskId !== "string" || num(r.askedAt) === void 0) continue;
+    out[k] = { agentId: r.agentId, taskId: r.taskId, askedAt: num(r.askedAt), servers: list(r.servers), projects: list(r.projects) };
+  }
+  return out;
+}
 async function readState(file2) {
   const d = await readJson(file2);
   const q = d?.queue ?? {};
@@ -97842,7 +97854,8 @@ async function readState(file2) {
     queue: { active: obj(q.active), handled: obj(q.handled) },
     waits: obj(d?.waits),
     sessions: readSessionRecords(d?.sessions),
-    permissions: readPermissionMarks(d?.permissions)
+    permissions: readPermissionMarks(d?.permissions),
+    ...d?.toolAsks ? { toolAsks: readToolAsks(d.toolAsks) } : {}
   };
 }
 var writeState = (file2, s) => writeAtomic(file2, JSON.stringify(s, null, 2) + "\n");
@@ -97899,13 +97912,14 @@ function frentesPaths(home, platform = process.platform) {
     calls: p.join(dir, "chamados"),
     signals: p.join(dir, "sinais"),
     vigiaLog: p.join(dir, "vigias.log"),
-    claudeSettings: p.join(dir, "claude-janela.json")
+    claudeSettings: p.join(dir, "claude-janela.json"),
+    toolChoices: p.join(dir, "ferramentas-projeto.json")
   };
 }
 
 // src/plantao/run.ts
 var import_node_child_process2 = require("node:child_process");
-var import_node_crypto3 = require("node:crypto");
+var import_node_crypto4 = require("node:crypto");
 var import_node_fs = require("node:fs");
 var import_promises7 = require("node:fs/promises");
 var import_node_os6 = require("node:os");
@@ -98232,154 +98246,8 @@ function describeSpawn(sp) {
   return [sp.command, ...sp.args].map((a) => /[\s"]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a).join(" ");
 }
 
-// src/plantao/login.ts
-var UNKNOWN = { state: "nao_sei" };
-function parseClaudeAuth(r) {
-  if (!r) return UNKNOWN;
-  const start = r.stdout.indexOf("{");
-  const end = r.stdout.lastIndexOf("}");
-  if (start < 0 || end <= start) return UNKNOWN;
-  let j;
-  try {
-    j = JSON.parse(r.stdout.slice(start, end + 1));
-  } catch {
-    return UNKNOWN;
-  }
-  if (!j || typeof j !== "object") return UNKNOWN;
-  const projectsDirectory = typeof j.projectsDirectory === "string" && j.projectsDirectory ? j.projectsDirectory : void 0;
-  const extra = projectsDirectory ? { projectsDirectory } : {};
-  if (j.loggedIn === false) return { state: "sem_login", ...extra };
-  if (j.loggedIn !== true) return UNKNOWN;
-  const method = typeof j.authMethod === "string" ? j.authMethod : "";
-  return { state: "logado", apiKey: /api|key|console/i.test(method), ...extra };
-}
-function parseCodexLogin(r) {
-  if (!r || r.code === null) return UNKNOWN;
-  if (r.code !== 0) return { state: "sem_login" };
-  const out = r.stdout.trim();
-  if (/not logged in/i.test(out)) return { state: "sem_login" };
-  if (/logged in/i.test(out)) return { state: "logado", apiKey: /api key/i.test(out) };
-  return UNKNOWN;
-}
-var parseLogin = (provider, r) => provider === "openai" ? parseCodexLogin(r) : parseClaudeAuth(r);
-var LOGIN_ARGS = { anthropic: ["auth", "status"], openai: ["login", "status"] };
-var LoginCache = class {
-  constructor(run3, okMs = 2 * 6e4, retryMs = 6e4) {
-    this.run = run3;
-    this.okMs = okMs;
-    this.retryMs = retryMs;
-  }
-  run;
-  okMs;
-  retryMs;
-  checks = /* @__PURE__ */ new Map();
-  async get(provider, program, now) {
-    const cur = this.checks.get(provider);
-    if (cur && cur.program === program && now - cur.at < (cur.check.state === "logado" ? this.okMs : this.retryMs)) return cur.check;
-    const check2 = await this.run(provider, program).catch(() => UNKNOWN);
-    this.checks.set(provider, { program, check: check2, at: now });
-    return check2;
-  }
-  /** Última conferência, sem rodar nada (undefined: ainda não conferiu). */
-  peek(provider) {
-    return this.checks.get(provider)?.check;
-  }
-};
-var loginAllowsOpen = (check2) => check2?.state !== "sem_login";
-
-// src/plantao/models.ts
-var MODELS = {
-  "fable-5.2": { provider: "anthropic", id: "fable" },
-  "opus-5.5": { provider: "anthropic", id: "opus" },
-  "sonnet-5.5": { provider: "anthropic", id: "sonnet" },
-  "haiku-5.5": { provider: "anthropic", id: "haiku" },
-  "gpt-6.2-astra": { provider: "openai", id: "gpt-6.2-astra" },
-  "gpt-6.2-sol": { provider: "openai", id: "gpt-6.2-sol" },
-  "gpt-6.1-terra": { provider: "openai", id: "gpt-6.1-terra" },
-  "gpt-6-luna": { provider: "openai", id: "gpt-6-luna" }
-};
-function providerOf(model) {
-  const known = model ? MODELS[model] : void 0;
-  if (known) return known.provider;
-  return /^gpt-/i.test(model ?? "") ? "openai" : "anthropic";
-}
-var PROGRAM_NAME = { anthropic: "Claude Code", openai: "Codex" };
-function modelArgs(model) {
-  const known = model ? MODELS[model] : void 0;
-  if (!known || !/^[a-z0-9][a-z0-9.-]*$/.test(known.id)) return [];
-  return known.provider === "anthropic" ? ["--model", known.id] : ["-m", known.id];
-}
-
-// src/plantao/program.ts
-var import_node_path7 = __toESM(require("node:path"), 1);
-function findOnPath(name5, d) {
-  const win = d.platform === "win32";
-  const p = win ? import_node_path7.default.win32 : import_node_path7.default.posix;
-  const raw = d.env.PATH ?? d.env.Path ?? "";
-  const dirs = raw.split(win ? ";" : ":").map((s) => s.trim().replace(/^"(.*)"$/, "$1")).filter(Boolean);
-  const exts = win ? (d.env.PATHEXT ?? ".COM;.EXE;.BAT;.CMD").split(";").map((e) => e.trim().toLowerCase()).filter(Boolean) : [""];
-  for (const dir of dirs) {
-    for (const ext of exts) {
-      const file2 = p.join(dir, name5 + ext);
-      if (d.exists(file2)) return file2;
-    }
-  }
-  return null;
-}
-function codexInAppPackage(installLocation) {
-  const loc = installLocation?.trim();
-  return loc ? import_node_path7.default.win32.join(loc, "app", "resources", "codex.exe") : null;
-}
-async function resolveProgram(provider, d) {
-  const name5 = provider === "openai" ? "codex" : "claude";
-  const found = findOnPath(name5, d);
-  if (found) return found;
-  const fresh = await d.freshPath?.().catch(() => null);
-  if (fresh) {
-    const again = findOnPath(name5, { ...d, env: { ...d.env, PATH: fresh, Path: void 0 } });
-    if (again) return again;
-  }
-  if (provider === "openai" && d.platform === "win32") {
-    const exe = codexInAppPackage(await d.codexAppLocation().catch(() => null));
-    if (exe && d.exists(exe)) return exe;
-  }
-  return null;
-}
-function resolveTerminal(d) {
-  if (d.platform === "win32") {
-    const wt = findOnPath("wt", d);
-    return wt ? { kind: "wt", path: wt } : { kind: "cmd" };
-  }
-  if (d.platform === "darwin") return { kind: "mac" };
-  for (const name5 of LINUX_TERMINALS) {
-    const found = findOnPath(name5, d);
-    if (found) return { kind: "linux", name: name5, path: found };
-  }
-  return null;
-}
-var ProgramCache = class {
-  constructor(resolve, retryMs = 5 * 6e4, exists = () => true) {
-    this.resolve = resolve;
-    this.retryMs = retryMs;
-    this.exists = exists;
-  }
-  resolve;
-  retryMs;
-  exists;
-  found = /* @__PURE__ */ new Map();
-  async get(provider, now) {
-    const cur = this.found.get(provider);
-    if (cur?.path && this.exists(cur.path)) return cur.path;
-    if (cur && !cur.path && now - cur.at < this.retryMs) return null;
-    const p = await this.resolve(provider);
-    this.found.set(provider, { path: p, at: now });
-    return p;
-  }
-  /** Último resultado conhecido, sem resolver (undefined: ainda não tentou). */
-  peek(provider) {
-    return this.found.get(provider)?.path;
-  }
-};
+// src/plantao/mcpServers.ts
+var import_node_crypto2 = require("node:crypto");
 
 // src/plantao/permission.ts
 var import_promises5 = require("node:fs/promises");
@@ -98392,13 +98260,13 @@ var import_node_os4 = require("node:os");
 // src/plantao/vigia.ts
 var import_node_child_process = require("node:child_process");
 var import_promises4 = require("node:fs/promises");
-var import_node_path9 = __toESM(require("node:path"), 1);
+var import_node_path8 = __toESM(require("node:path"), 1);
 
 // src/plantao/wait.ts
 var import_node_os3 = require("node:os");
 
 // src/plantao/stall.ts
-var import_node_path8 = __toESM(require("node:path"), 1);
+var import_node_path7 = __toESM(require("node:path"), 1);
 var SILENCE_MS = 30 * 6e4;
 var TURN_ENDED_MS = 5 * 6e4;
 var WINDOW_SCAN_MS = 6e4;
@@ -98406,7 +98274,7 @@ var WINDOW_GRACE_MS = 6e4;
 var WINDOW_MISSES = 2;
 var SIGNAL_MAX_AGE_MS = 24 * 60 * 6e4;
 function signalFile(paths, agentId, taskId) {
-  return import_node_path8.default.join(paths.signals, `${watchName(agentId, taskId)}.json`);
+  return import_node_path7.default.join(paths.signals, `${watchName(agentId, taskId)}.json`);
 }
 function parseSignal(text) {
   if (!text) return null;
@@ -98564,9 +98432,9 @@ function watchName(agentId, taskId) {
 function watchFiles(paths, agentId, taskId) {
   const name5 = watchName(agentId, taskId);
   return {
-    presence: import_node_path9.default.join(paths.watchers, `${name5}.json`),
-    call: import_node_path9.default.join(paths.calls, `${name5}.json`),
-    receipt: import_node_path9.default.join(paths.calls, `${name5}.recebido`)
+    presence: import_node_path8.default.join(paths.watchers, `${name5}.json`),
+    call: import_node_path8.default.join(paths.calls, `${name5}.json`),
+    receipt: import_node_path8.default.join(paths.calls, `${name5}.recebido`)
   };
 }
 function parsePresence(text) {
@@ -98606,7 +98474,7 @@ function vigiaTick(t) {
   return { kind: "esperar" };
 }
 var SHELLS = /* @__PURE__ */ new Set(["bash", "sh", "zsh", "dash", "fish", "ksh", "cmd", "powershell", "pwsh", "env", "nohup"]);
-var baseName2 = (name5) => import_node_path9.default.win32.basename(name5.replace(/\\/g, "/").split("/").pop() ?? name5).toLowerCase().replace(/\.exe$/, "");
+var baseName2 = (name5) => import_node_path8.default.win32.basename(name5.replace(/\\/g, "/").split("/").pop() ?? name5).toLowerCase().replace(/\.exe$/, "");
 function pickWatchPid(rows, selfPid, fallbackPpid) {
   const byPid = new Map(rows.map((r) => [r.pid, r]));
   let cur = byPid.get(selfPid);
@@ -98662,7 +98530,7 @@ async function listWatchEntries(paths) {
     for (const name5 of await (0, import_promises4.readdir)(dir).catch(() => [])) {
       const kind = pick2(name5);
       if (!kind) continue;
-      const file2 = import_node_path9.default.join(dir, name5);
+      const file2 = import_node_path8.default.join(dir, name5);
       const s = await (0, import_promises4.stat)(file2).catch(() => null);
       if (!s?.isFile()) continue;
       out.push({ file: file2, kind, text: kind === "recibo" ? null : await readText(file2), mtimeMs: s.mtimeMs });
@@ -99237,10 +99105,268 @@ function realPermissionDeps(home = (0, import_node_os5.homedir)(), program = "cl
   };
 }
 
+// src/plantao/mcpServers.ts
+var SERVER_NAME = /^[A-Za-z0-9_-]+$/;
+function folderKey(folder) {
+  let f = folder.trim().replace(/\\/g, "/");
+  while (f.length > 1 && f.endsWith("/") && !/^[A-Za-z]:\/$/.test(f)) f = f.slice(0, -1);
+  return /^[a-z]:/.test(f) ? f[0].toUpperCase() + f.slice(1) : f;
+}
+function sameFolder(a, b) {
+  const ka = folderKey(a);
+  const kb = folderKey(b);
+  return /^[A-Za-z]:/.test(ka) ? ka.toLowerCase() === kb.toLowerCase() : ka === kb;
+}
+function mcpJsonServers(text) {
+  if (!text) return [];
+  try {
+    const d = JSON.parse(text);
+    const s = d?.mcpServers;
+    return s && typeof s === "object" && !Array.isArray(s) ? Object.keys(s) : [];
+  } catch {
+    return [];
+  }
+}
+var strings = (v) => Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+function claudeDecided(claudeJson, folder) {
+  const projects = claudeJson?.projects;
+  if (!projects || typeof projects !== "object") return { all: false, enabled: [], disabled: [] };
+  const entry = Object.entries(projects).find(([k]) => sameFolder(k, folder))?.[1];
+  if (!entry || typeof entry !== "object") return { all: false, enabled: [], disabled: [] };
+  return { all: entry.enableAllProjectMcpServers === true, enabled: strings(entry.enabledMcpjsonServers), disabled: strings(entry.disabledMcpjsonServers) };
+}
+function parseToolChoices(text) {
+  if (!text) return {};
+  let d;
+  try {
+    d = JSON.parse(text);
+  } catch {
+    return {};
+  }
+  if (!d || typeof d !== "object" || Array.isArray(d)) return {};
+  const out = {};
+  for (const [folder, raw] of Object.entries(d)) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+    const m = {};
+    for (const [server2, c] of Object.entries(raw)) if (c === "usar" || c === "nao_usar") m[server2] = c;
+    if (Object.keys(m).length) out[folderKey(folder)] = m;
+  }
+  return out;
+}
+function choicesFor(choices, folder) {
+  return Object.entries(choices).find(([k]) => sameFolder(k, folder))?.[1] ?? {};
+}
+function withToolChoice(choices, folder, servers, choice) {
+  const key = Object.keys(choices).find((k) => sameFolder(k, folder)) ?? folderKey(folder);
+  const cur = { ...choices[key] ?? {} };
+  for (const s of servers) cur[s] = choice;
+  return { ...choices, [key]: cur };
+}
+function undecidedServers(servers, claude, frentes) {
+  if (claude.all) return [];
+  return servers.filter((s) => !claude.enabled.includes(s) && !claude.disabled.includes(s) && !(s in frentes));
+}
+function windowSettingsFor(servers, claude, frentes) {
+  if (!servers.length || claude.all) return { ...WINDOW_SETTINGS };
+  const valid = (s) => SERVER_NAME.test(s);
+  const enabled = new Set(claude.enabled.filter(valid));
+  const disabled = new Set(claude.disabled.filter(valid));
+  for (const [s, c] of Object.entries(frentes)) {
+    if (!valid(s) || enabled.has(s) || disabled.has(s)) continue;
+    (c === "usar" ? enabled : disabled).add(s);
+  }
+  return { ...WINDOW_SETTINGS, enabledMcpjsonServers: [...enabled].sort(), disabledMcpjsonServers: [...disabled].sort() };
+}
+function windowSettingsName(folder) {
+  const k = folderKey(folder);
+  const id2 = (0, import_node_crypto2.createHash)("sha256").update(/^[A-Za-z]:/.test(k) ? k.toLowerCase() : k).digest("hex").slice(0, 12);
+  return `janela-${id2}.json`;
+}
+function toolChoiceFromAnswer(text) {
+  if (/^\s*permitir\b/i.test(text)) return "usar";
+  return parseAnswer(text).kind === "no" ? "nao_usar" : "usar";
+}
+function toolQuestion(folder, servers) {
+  const names = servers.map((s) => `**${markdownLiteral(s)}**`);
+  const list = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} e ${names.at(-1)}`;
+  const which = servers.length === 1 ? "uma ferramenta extra" : `${servers.length} ferramentas extras`;
+  const lit2 = markdownLiteral(folder);
+  return [
+    `Antes de come\xE7ar, preciso saber se posso usar ${which} que a pasta ${lit2} tem configurada${servers.length === 1 ? "" : "s"}: ${list}.`,
+    "",
+    `Ferramentas assim podem rodar programas no seu computador. Se voc\xEA permitir, eu ${servers.length === 1 ? "uso" : "uso essas ferramentas"} quando precisar; se recusar, trabalho sem ${servers.length === 1 ? "ela" : "elas"}. A escolha fica guardada para esta pasta.`,
+    "",
+    "Responda **sim** para permitir ou **n\xE3o** para recusar."
+  ].join("\n");
+}
+function toolGate(undecided, ask) {
+  if (!undecided.length) return "abrir";
+  return ask ? "esperar" : "perguntar";
+}
+function heldByToolAsk(item2, asks) {
+  return asks.some(
+    (a) => a.agentId === item2.agentId && a.taskId === item2.taskId ? item2.eventAt <= a.askedAt : !!item2.projectId && a.projects.includes(item2.projectId)
+  );
+}
+function staleToolAsk(snap, agentId) {
+  if (snap === void 0) return false;
+  if (!snap || snap.completed) return true;
+  return snap.assigneeId !== agentId && snap.status !== "waiting";
+}
+
+// src/plantao/login.ts
+var UNKNOWN = { state: "nao_sei" };
+function parseClaudeAuth(r) {
+  if (!r) return UNKNOWN;
+  const start = r.stdout.indexOf("{");
+  const end = r.stdout.lastIndexOf("}");
+  if (start < 0 || end <= start) return UNKNOWN;
+  let j;
+  try {
+    j = JSON.parse(r.stdout.slice(start, end + 1));
+  } catch {
+    return UNKNOWN;
+  }
+  if (!j || typeof j !== "object") return UNKNOWN;
+  const projectsDirectory = typeof j.projectsDirectory === "string" && j.projectsDirectory ? j.projectsDirectory : void 0;
+  const extra = projectsDirectory ? { projectsDirectory } : {};
+  if (j.loggedIn === false) return { state: "sem_login", ...extra };
+  if (j.loggedIn !== true) return UNKNOWN;
+  const method = typeof j.authMethod === "string" ? j.authMethod : "";
+  return { state: "logado", apiKey: /api|key|console/i.test(method), ...extra };
+}
+function parseCodexLogin(r) {
+  if (!r || r.code === null) return UNKNOWN;
+  if (r.code !== 0) return { state: "sem_login" };
+  const out = r.stdout.trim();
+  if (/not logged in/i.test(out)) return { state: "sem_login" };
+  if (/logged in/i.test(out)) return { state: "logado", apiKey: /api key/i.test(out) };
+  return UNKNOWN;
+}
+var parseLogin = (provider, r) => provider === "openai" ? parseCodexLogin(r) : parseClaudeAuth(r);
+var LOGIN_ARGS = { anthropic: ["auth", "status"], openai: ["login", "status"] };
+var LoginCache = class {
+  constructor(run3, okMs = 2 * 6e4, retryMs = 6e4) {
+    this.run = run3;
+    this.okMs = okMs;
+    this.retryMs = retryMs;
+  }
+  run;
+  okMs;
+  retryMs;
+  checks = /* @__PURE__ */ new Map();
+  async get(provider, program, now) {
+    const cur = this.checks.get(provider);
+    if (cur && cur.program === program && now - cur.at < (cur.check.state === "logado" ? this.okMs : this.retryMs)) return cur.check;
+    const check2 = await this.run(provider, program).catch(() => UNKNOWN);
+    this.checks.set(provider, { program, check: check2, at: now });
+    return check2;
+  }
+  /** Última conferência, sem rodar nada (undefined: ainda não conferiu). */
+  peek(provider) {
+    return this.checks.get(provider)?.check;
+  }
+};
+var loginAllowsOpen = (check2) => check2?.state !== "sem_login";
+
+// src/plantao/models.ts
+var MODELS = {
+  "fable-5.2": { provider: "anthropic", id: "fable" },
+  "opus-5.5": { provider: "anthropic", id: "opus" },
+  "sonnet-5.5": { provider: "anthropic", id: "sonnet" },
+  "haiku-5.5": { provider: "anthropic", id: "haiku" },
+  "gpt-6.2-astra": { provider: "openai", id: "gpt-6.2-astra" },
+  "gpt-6.2-sol": { provider: "openai", id: "gpt-6.2-sol" },
+  "gpt-6.1-terra": { provider: "openai", id: "gpt-6.1-terra" },
+  "gpt-6-luna": { provider: "openai", id: "gpt-6-luna" }
+};
+function providerOf(model) {
+  const known = model ? MODELS[model] : void 0;
+  if (known) return known.provider;
+  return /^gpt-/i.test(model ?? "") ? "openai" : "anthropic";
+}
+var PROGRAM_NAME = { anthropic: "Claude Code", openai: "Codex" };
+function modelArgs(model) {
+  const known = model ? MODELS[model] : void 0;
+  if (!known || !/^[a-z0-9][a-z0-9.-]*$/.test(known.id)) return [];
+  return known.provider === "anthropic" ? ["--model", known.id] : ["-m", known.id];
+}
+
+// src/plantao/program.ts
+var import_node_path9 = __toESM(require("node:path"), 1);
+function findOnPath(name5, d) {
+  const win = d.platform === "win32";
+  const p = win ? import_node_path9.default.win32 : import_node_path9.default.posix;
+  const raw = d.env.PATH ?? d.env.Path ?? "";
+  const dirs = raw.split(win ? ";" : ":").map((s) => s.trim().replace(/^"(.*)"$/, "$1")).filter(Boolean);
+  const exts = win ? (d.env.PATHEXT ?? ".COM;.EXE;.BAT;.CMD").split(";").map((e) => e.trim().toLowerCase()).filter(Boolean) : [""];
+  for (const dir of dirs) {
+    for (const ext of exts) {
+      const file2 = p.join(dir, name5 + ext);
+      if (d.exists(file2)) return file2;
+    }
+  }
+  return null;
+}
+function codexInAppPackage(installLocation) {
+  const loc = installLocation?.trim();
+  return loc ? import_node_path9.default.win32.join(loc, "app", "resources", "codex.exe") : null;
+}
+async function resolveProgram(provider, d) {
+  const name5 = provider === "openai" ? "codex" : "claude";
+  const found = findOnPath(name5, d);
+  if (found) return found;
+  const fresh = await d.freshPath?.().catch(() => null);
+  if (fresh) {
+    const again = findOnPath(name5, { ...d, env: { ...d.env, PATH: fresh, Path: void 0 } });
+    if (again) return again;
+  }
+  if (provider === "openai" && d.platform === "win32") {
+    const exe = codexInAppPackage(await d.codexAppLocation().catch(() => null));
+    if (exe && d.exists(exe)) return exe;
+  }
+  return null;
+}
+function resolveTerminal(d) {
+  if (d.platform === "win32") {
+    const wt = findOnPath("wt", d);
+    return wt ? { kind: "wt", path: wt } : { kind: "cmd" };
+  }
+  if (d.platform === "darwin") return { kind: "mac" };
+  for (const name5 of LINUX_TERMINALS) {
+    const found = findOnPath(name5, d);
+    if (found) return { kind: "linux", name: name5, path: found };
+  }
+  return null;
+}
+var ProgramCache = class {
+  constructor(resolve, retryMs = 5 * 6e4, exists = () => true) {
+    this.resolve = resolve;
+    this.retryMs = retryMs;
+    this.exists = exists;
+  }
+  resolve;
+  retryMs;
+  exists;
+  found = /* @__PURE__ */ new Map();
+  async get(provider, now) {
+    const cur = this.found.get(provider);
+    if (cur?.path && this.exists(cur.path)) return cur.path;
+    if (cur && !cur.path && now - cur.at < this.retryMs) return null;
+    const p = await this.resolve(provider);
+    this.found.set(provider, { path: p, at: now });
+    return p;
+  }
+  /** Último resultado conhecido, sem resolver (undefined: ainda não tentou). */
+  peek(provider) {
+    return this.found.get(provider)?.path;
+  }
+};
+
 // src/plantao/stableCopy.ts
-var import_node_crypto2 = require("node:crypto");
+var import_node_crypto3 = require("node:crypto");
 var import_promises6 = require("node:fs/promises");
-var sha256 = (b) => (0, import_node_crypto2.createHash)("sha256").update(b).digest("hex");
+var sha256 = (b) => (0, import_node_crypto3.createHash)("sha256").update(b).digest("hex");
 async function ensureStableCopy(self2, paths) {
   if (!self2 || !/\.cjs$/i.test(self2)) return "nao_empacotado";
   const icon = Buffer.from(FRENTES_ICO_BASE64, "base64");
@@ -99485,8 +99611,7 @@ var RELEASE_TEXT = {
   concluida: "a tarefa foi conclu\xEDda",
   sem_resposta: "a janela abriu, mas o agente n\xE3o come\xE7ou em 10 minutos; n\xE3o vou tentar de novo este mesmo pedido sozinho"
 };
-async function ensureWindowSettings(file2) {
-  const want = windowSettingsJson();
+async function ensureWindowSettings(file2, want = windowSettingsJson()) {
   const cur = await (0, import_promises7.readFile)(file2, "utf8").catch(() => null);
   if (cur !== want) await writeAtomic(file2, want);
 }
@@ -99828,9 +99953,11 @@ var Plantao = class {
       else if (!loginAllowsOpen(this.logins.peek(p))) this.setIssue(aid, "sem_login", `o ${PROGRAM_NAME[p]} est\xE1 sem login neste computador`);
       else if (issue2 === "programa_ausente" || issue2 === "sem_login") this.setIssue(aid, null);
     }
+    await this.dropStaleToolAsks();
+    const toolAsks = Object.values(this.state.toolAsks ?? {});
     const canOpen = (i) => {
       const p = providers.get(i.agentId) ?? "anthropic";
-      return !!this.terminal && !!this.programs.peek(p) && loginAllowsOpen(this.logins.peek(p));
+      return !!this.terminal && !!this.programs.peek(p) && loginAllowsOpen(this.logins.peek(p)) && !heldByToolAsk(i, toolAsks);
     };
     const disk = await readState(this.r.paths.state);
     const { waits, permissions } = disk;
@@ -100101,7 +100228,7 @@ var Plantao = class {
     if (prev?.sessionId && prev.provider === provider) {
       exists = provider === "anthropic" ? claudeConversationExists(this.claudeProjectsDir(), prev.folder, prev.sessionId, { exists: fileExists, listDirs: listDirsSync }) : await codexConversationExists(prev.sessionId, codexLookup);
     }
-    const plan2 = planSession(prev, { provider, folder }, exists, import_node_crypto3.randomUUID);
+    const plan2 = planSession(prev, { provider, folder }, exists, import_node_crypto4.randomUUID);
     if (plan2.close) await this.closeWindow(plan2.close, w.agent.name, item2.taskId);
     return plan2;
   }
@@ -100321,7 +100448,7 @@ var Plantao = class {
       }
     }
     try {
-      const id2 = (0, import_node_crypto3.randomUUID)();
+      const id2 = (0, import_node_crypto4.randomUUID)();
       const prompt = wakePrompt({ agentName: w.agent.name, agentId: w.id, taskId: item2.taskId, reason: item2.reason, replied: item2.replied, publish: item2.publish });
       await (0, import_promises7.rm)(files.receipt, { force: true }).catch(() => {
       });
@@ -100404,6 +100531,97 @@ var Plantao = class {
     const now = Date.now();
     return entries.filter((e) => e.kind === "presenca" && presenceAlive(parsePresence(e.text), now, processAlive3)).length;
   }
+  /**
+   * Ferramentas extras da pasta (`.mcp.json`) antes de abrir a janela do Claude
+   * Code (DP-065): o que nem o Claude Code nem o Frentes decidiram vira uma
+   * pergunta ao dono na tarefa (uma por pasta por vez), e a janela não abre. A
+   * resposta do dono fica guardada para a pasta e vai no `--settings` da janela.
+   * Devolve o arquivo e o conteúdo do `--settings`, ou `open: false`.
+   */
+  async toolsGate(item2, w, folder) {
+    const who = `${w.agent.name} \xB7 tarefa ${item2.taskId}`;
+    const servers = mcpJsonServers(await (0, import_promises7.readFile)(import_node_path10.default.join(folder, ".mcp.json"), "utf8").catch(() => null));
+    if (!servers.length) return { open: true, file: this.r.paths.claudeSettings, settings: { ...WINDOW_SETTINGS } };
+    const claudeJson = await (0, import_promises7.readFile)(import_node_path10.default.join(import_node_path10.default.dirname(this.r.paths.dir), ".claude.json"), "utf8").then((t) => JSON.parse(t)).catch(() => null);
+    const claude = claudeDecided(claudeJson, folder);
+    let choices = parseToolChoices(await (0, import_promises7.readFile)(this.r.paths.toolChoices, "utf8").catch(() => null));
+    const key = folderKey(folder);
+    const asks = { ...this.state.toolAsks ?? {} };
+    let ask = asks[key];
+    if (ask && ask.agentId === item2.agentId && ask.taskId === item2.taskId) {
+      const reply = ownerReply(await getActivity(w.ctx, item2.taskId).catch(() => []), w.agent.ownerId, ask.askedAt);
+      if (reply) {
+        const choice = toolChoiceFromAnswer(reply.text);
+        choices = withToolChoice(choices, folder, ask.servers, choice);
+        await writeAtomic(this.r.paths.toolChoices, JSON.stringify(choices, null, 2) + "\n").catch(
+          (e) => this.r.log(`${who}: n\xE3o consegui gravar a escolha em ${this.r.paths.toolChoices} (${e.message}); vale s\xF3 para esta janela.`)
+        );
+        const what = choice === "usar" ? "permitiu usar" : "recusou";
+        await this.r.log(`${who}: o dono ${what} as ferramentas extras ${ask.servers.join(", ")} da pasta ${folder}; a escolha ficou guardada para a pasta.`);
+        delete asks[key];
+        ask = void 0;
+      }
+    }
+    const frentes = choicesFor(choices, folder);
+    const undecided = undecidedServers(servers, claude, frentes);
+    const gate = toolGate(undecided, ask);
+    if (gate === "abrir") {
+      if (ask) delete asks[key];
+      this.state = { ...this.state, toolAsks: asks };
+      return { open: true, file: import_node_path10.default.join(this.r.paths.dir, windowSettingsName(folder)), settings: windowSettingsFor(servers, claude, frentes) };
+    }
+    if (gate === "esperar" && ask) {
+      if (item2.projectId && !ask.projects.includes(item2.projectId)) ask = { ...ask, projects: [...ask.projects, item2.projectId] };
+      asks[key] = ask;
+      this.state = { ...this.state, toolAsks: asks };
+      this.dropFromQueue(item2, true);
+      const mine = ask.agentId === item2.agentId && ask.taskId === item2.taskId;
+      await this.r.log(`${who}: ${mine ? "a pergunta sobre as ferramentas extras da pasta ainda espera o dono" : `espera a resposta do dono sobre as ferramentas extras da pasta ${folder} (perguntada na tarefa ${ask.taskId})`}; n\xE3o abri a janela.`);
+      return { open: false };
+    }
+    const task = w.task(item2.taskId);
+    if (!task) {
+      this.state = { ...this.state, toolAsks: asks };
+      this.dropFromQueue(item2, false);
+      await this.r.log(`${who}: a pasta ${folder} tem ferramentas extras sem decis\xE3o (${undecided.join(", ")}), mas n\xE3o consegui ler a tarefa para perguntar; n\xE3o abri a janela.`);
+      return { open: false };
+    }
+    try {
+      const askedAt = await waitForOwner(w.ctx, task, toolQuestion(folder, undecided), "perguntar sobre as ferramentas da pasta", PERMISSION_MARK);
+      asks[key] = { agentId: item2.agentId, taskId: item2.taskId, askedAt, servers: undecided, projects: item2.projectId ? [item2.projectId] : [] };
+      this.state = { ...this.state, toolAsks: asks };
+      await this.r.log(`${who}: a pasta ${folder} tem ferramentas extras que ningu\xE9m decidiu (${undecided.join(", ")}); perguntei ao dono na tarefa se posso us\xE1-las e n\xE3o abri a janela.`);
+    } catch (e) {
+      this.state = { ...this.state, toolAsks: asks };
+      this.dropFromQueue(item2, false);
+      await this.r.log(`${who}: a pasta ${folder} tem ferramentas extras sem decis\xE3o (${undecided.join(", ")}) e n\xE3o consegui perguntar na tarefa (${e.message}); n\xE3o abri a janela.`);
+    }
+    return { open: false };
+  }
+  /** Esquece as perguntas de ferramentas cuja tarefa sumiu, foi concluída ou saiu do agente (a pasta não fica presa). */
+  async dropStaleToolAsks() {
+    const asks = this.state.toolAsks ?? {};
+    for (const [k, a] of Object.entries(asks)) {
+      const w = this.watches.get(a.agentId);
+      if (!w || !staleToolAsk(w.snapshot(a.taskId), a.agentId)) continue;
+      const { [k]: _gone, ...rest } = this.state.toolAsks ?? {};
+      this.state = { ...this.state, toolAsks: rest };
+      await this.r.log(`${w.agent.name} \xB7 tarefa ${a.taskId}: a pergunta sobre as ferramentas extras da pasta ${k} perdeu o sentido (a tarefa n\xE3o espera mais o dono); a pasta est\xE1 livre de novo.`);
+      await this.saveState();
+    }
+  }
+  /**
+   * Tira a tarefa da vez na fila sem abrir janela (o projeto fica livre). `retry`:
+   * o evento volta a ficar pendente (para quando a resposta chegar); senão, ele
+   * conta como atendido (sem repetir a cada passo uma tentativa que falhou).
+   */
+  dropFromQueue(item2, retry) {
+    const k = taskKey(item2);
+    const active = Object.fromEntries(Object.entries(this.state.queue.active).filter(([, s]) => taskKey(s.item) !== k));
+    const handled = { ...this.state.queue.handled };
+    if (retry) delete handled[k];
+    this.state = { ...this.state, queue: { active, handled } };
+  }
   /** Plano B: fecha a janela anterior desta tarefa (se houver) e abre outra, continuando a conversa quando dá. */
   async openWindow(item2, resolved) {
     const w = this.watches.get(item2.agentId);
@@ -100414,16 +100632,18 @@ var Plantao = class {
       const program = this.programs.peek(provider);
       if (!program) return;
       const folder = resolved ?? await this.folderFor(item2, w);
+      const tools = provider === "anthropic" ? await this.toolsGate(item2, w, folder) : null;
+      if (tools && !tools.open) return;
       const plan2 = await this.planFor(item2, w, provider, folder);
       const openedAt = Date.now();
       const name5 = `sessao-${openedAt.toString(36)}-${cleanId(item2.taskId).slice(0, 24)}`;
       let settingsFile;
-      if (provider === "anthropic") {
+      if (tools?.open) {
         try {
-          await ensureWindowSettings(this.r.paths.claudeSettings);
-          settingsFile = this.r.paths.claudeSettings;
+          await ensureWindowSettings(tools.file, JSON.stringify(tools.settings, null, 2) + "\n");
+          settingsFile = tools.file;
         } catch (e) {
-          await this.r.log(`${w.agent.name} \xB7 tarefa ${item2.taskId}: n\xE3o consegui gravar ${this.r.paths.claudeSettings} (${e.message}); abro a janela sem desligar a oferta do /auto-mode-setup.`);
+          await this.r.log(`${w.agent.name} \xB7 tarefa ${item2.taskId}: n\xE3o consegui gravar ${tools.file} (${e.message}); abro a janela sem o arquivo de configura\xE7\xE3o da janela.`);
         }
       }
       const launch = buildSessionLaunch({
@@ -101002,7 +101222,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.22";
+var VERSION = "0.6.23";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;

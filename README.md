@@ -95,6 +95,11 @@ tarefa, a janela do Codex não mostra o pedido; ela só mostra se a pergunta pel
 agente avisa na tarefa que agora é preciso responder lá. E o Codex só roda os ganchos do plugin depois que você os
 revisa e confia neles (em `/hooks`), de novo a cada versão nova do plugin; até lá, o pedido aparece só na janela.
 
+**Ferramentas extras da pasta:** se a pasta do projeto tem servidores MCP no `.mcp.json` que você ainda não aprovou
+nem recusou no Claude Code, o agente pergunta na tarefa, antes de abrir a janela, se pode usá-los; "sim" (ou "sim
+para tudo") permite, "não" recusa, e a escolha fica guardada para a pasta em `~/.frentes/ferramentas-projeto.json`
+e vai junto em toda janela do Claude Code aberta ali, que assim não para esperando um Enter.
+
 **Ligar:** o Frentes mostra o comando em Agentes → "Como ligar". Antes, abra ao menos uma vez uma conversa do
 Claude Code ou do Codex com o plugin 0.6.0 ou mais novo: é quando a cópia do programa do plantão é criada em
 `~/.frentes/bin/frentes.cjs`. O comando chama essa cópia com `plantao ligar`:
