@@ -2,7 +2,7 @@
   "name": "frentes",
   "displayName": "Frentes",
   "description": "Liga um agente do Frentes ao Claude: ele lê as tarefas atribuídas a ele, comenta, cria subtarefas e devolve o trabalho ao dono para revisão.",
-  "version": "0.6.19",
+  "version": "0.6.20",
   "author": {
     "name": "Frentes"
   },

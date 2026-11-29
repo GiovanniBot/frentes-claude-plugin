@@ -97394,9 +97394,22 @@ async function completeSubtask(ctx, taskId, completed) {
   const now = Date.now();
   const batch = writeBatch(ctx.db);
   const clearState = completed && task.agentState?.agentId === ctx.uid ? { agentState: null } : {};
-  batch.update(doc(tasksCol(ctx), task.id), { completed, completedAt: completed ? now : null, ...clearState, updatedAt: now });
+  const { ownerId, ownerName } = ctx.agent;
+  const handBack = completed && task.assigneeId === ctx.uid && !!ownerId && classifyAssignment(task, activity, who) !== "own_subtask";
+  const collaboratorIds = handBack ? withCollaborators(task, ctx.uid, ownerId) : null;
+  const toOwner = handBack ? { assigneeId: ownerId, myTasksSection: "recent", myTasksOrder: -now, ...collaboratorIds ? { collaboratorIds } : {} } : {};
+  batch.update(doc(tasksCol(ctx), task.id), { completed, completedAt: completed ? now : null, ...clearState, ...toOwner, updatedAt: now });
   batch.set(doc(activityCol(ctx, task.id)), { type: completed ? "completed" : "uncompleted", authorId: ctx.uid, createdAt: now });
+  if (handBack) {
+    batch.set(doc(activityCol(ctx, task.id)), {
+      type: "assigned",
+      authorId: ctx.uid,
+      text: `atribuiu esta tarefa a ${ownerName || "algu\xE9m"}`,
+      createdAt: now + 1
+    });
+  }
   await commit(batch, completed ? "concluir a subtarefa" : "reabrir a subtarefa");
+  if (handBack) return `Subtarefa [${task.id}] ${task.name} conclu\xEDda e atribu\xEDda a ${ownerName || "seu dono"}.`;
   return `Subtarefa [${task.id}] ${task.name} ${completed ? "conclu\xEDda" : "reaberta"}.`;
 }
 async function returnToOwner(ctx, taskId, summary) {
@@ -100933,7 +100946,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.19";
+var VERSION = "0.6.20";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
@@ -101128,7 +101141,7 @@ server.registerTool(
   "concluir_subtarefa",
   {
     title: "Concluir subtarefa",
-    description: "Marca uma subtarefa como conclu\xEDda (ou reaberta, com concluida=false). Vale para as subtarefas que voc\xEA criou e para as subtarefas da tarefa que o dono passou a voc\xEA: fa\xE7a-as uma por vez e conclua cada uma assim que terminar (a etiqueta de agente some dela). A tarefa principal voc\xEA n\xE3o conclui: devolva-a ao dono com `devolver_ao_dono`. Subtarefa que chegou sozinha para voc\xEA (a principal n\xE3o \xE9 sua) tamb\xE9m \xE9 devolvida, n\xE3o conclu\xEDda.",
+    description: "Marca uma subtarefa como conclu\xEDda (ou reaberta, com concluida=false). Vale para as subtarefas que voc\xEA criou e para as subtarefas da tarefa que o dono passou a voc\xEA: fa\xE7a-as uma por vez e conclua cada uma assim que terminar (a etiqueta de agente some dela e, se ela estava atribu\xEDda a voc\xEA, passa para o dono). Quando todas estiverem conclu\xEDdas, devolva a principal. A tarefa principal voc\xEA n\xE3o conclui: devolva-a ao dono com `devolver_ao_dono`. Subtarefa que chegou sozinha para voc\xEA (a principal n\xE3o \xE9 sua) tamb\xE9m \xE9 devolvida, n\xE3o conclu\xEDda.",
     inputSchema: {
       taskId: id("Id da subtarefa."),
       concluida: external_exports.boolean().optional().describe("true para concluir (padr\xE3o), false para reabrir."),
