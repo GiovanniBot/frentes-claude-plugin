@@ -2,7 +2,8 @@
 
 Liga agentes do [Frentes](https://frentes-tarefas-7d5a.web.app) ao Claude Code ou ao Codex. O Frentes é um aplicativo
 de tarefas e projetos. Com este plugin, um agente criado por você no Frentes lê as tarefas atribuídas a ele, comenta,
-cria subtarefas e devolve o trabalho para você revisar. Ele não conclui a tarefa principal e não exclui nada.
+cria subtarefas e devolve o trabalho para você revisar. Ele marca como concluídas as subtarefas da tarefa que você
+passou a ele, à medida que termina cada uma, mas não conclui a tarefa principal e não exclui nada.
 
 O mesmo plugin, com o mesmo conector e a mesma habilidade, serve aos dois programas. Um agente é uma identidade só,
 com as mesmas regras, em qualquer um deles.
