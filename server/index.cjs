@@ -96445,6 +96445,67 @@ function orderAtEnd(items) {
   return Math.max(...items.map((i) => i.order)) + 1024;
 }
 
+// src/publish.ts
+var PUBLISH_ANSWER_LINE = "Responda \u201CPublicar\u201D ou \u201CN\xE3o publicar\u201D";
+function publishQuestion(whatChanges, where3) {
+  return [
+    "Terminei uma mudan\xE7a que j\xE1 est\xE1 salva, mas que voc\xEA ainda n\xE3o v\xEA. Posso publicar?",
+    "",
+    `**O que muda para voc\xEA quando eu publicar:** ${whatChanges.trim()}`,
+    "",
+    `**Onde est\xE1 agora e para onde vai:** ${where3.trim()}`,
+    "",
+    `${PUBLISH_ANSWER_LINE}.`
+  ].join("\n");
+}
+function words(text) {
+  return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+}
+var PUBLISH_WORDS = /* @__PURE__ */ new Set(["publicar", "publica", "publique", "sim", "s", "ok", "sobe", "suba", "subir"]);
+function parsePublishChoice(text) {
+  const [first, second] = words(text);
+  if (first === void 0) return "skip";
+  if (PUBLISH_WORDS.has(first)) return "publish";
+  if (first === "pode" && (second === void 0 || PUBLISH_WORDS.has(second))) return "publish";
+  return "skip";
+}
+function lastPublishAnswer(activities, agentId, ownerId) {
+  let askedAt;
+  for (const a of activities) {
+    if (a.type === "comment" && a.authorId === agentId && a.ask === "publish" && (askedAt === void 0 || a.createdAt > askedAt)) askedAt = a.createdAt;
+  }
+  if (askedAt === void 0) return null;
+  let first;
+  for (const a of activities) {
+    if (a.type !== "comment" || a.authorId !== ownerId || a.createdAt <= askedAt) continue;
+    if (!first || a.createdAt < first.createdAt) first = a;
+  }
+  if (!first) return { askedAt, reply: null };
+  const text = plainTextWithoutMentions(first.body);
+  return { askedAt, reply: { at: first.createdAt, text, choice: parsePublishChoice(text) } };
+}
+function ownerChosePublish(activities, agentId, ownerId) {
+  let lastAgent;
+  let lastOwner;
+  for (const a of activities) {
+    if (a.authorId === agentId && (!lastAgent || a.createdAt > lastAgent.createdAt)) lastAgent = a;
+    if (a.type === "comment" && a.authorId === ownerId && (!lastOwner || a.createdAt > lastOwner.createdAt)) lastOwner = a;
+  }
+  if (!lastAgent || lastAgent.type !== "comment" || lastAgent.ask !== "publish") return false;
+  if (!lastOwner || lastOwner.createdAt <= lastAgent.createdAt) return false;
+  return parsePublishChoice(plainTextWithoutMentions(lastOwner.body)) === "publish";
+}
+var PUBLISH_APPROVAL_MS = 60 * 6e4;
+function publishApproved(answer, now, maxMs = PUBLISH_APPROVAL_MS) {
+  const r = answer?.reply;
+  return !!r && r.choice === "publish" && now - r.at < maxMs;
+}
+function publishChoiceLine(answer) {
+  const r = answer?.reply;
+  if (!r) return null;
+  return r.choice === "publish" ? "O dono escolheu: publicar (resposta \xE0 sua \xFAltima pergunta de publicar). Publique agora e conte na tarefa quando estiver no ar." : "O dono escolheu: n\xE3o publicar (resposta \xE0 sua \xFAltima pergunta de publicar). N\xE3o publique; leia o coment\xE1rio dele para ver se pediu outra coisa.";
+}
+
 // src/pending.ts
 function openAssigned(tasks) {
   return tasks.filter((t) => !t.completed).sort((a, b) => a.myTasksOrder - b.myTasksOrder);
@@ -96494,7 +96555,8 @@ function pendingWork(groups, who) {
   for (const c of groups.called) {
     seen.add(c.t.id);
     const since = c.message.since ?? 0;
-    out.push(inQueue(c, who) && !packaged.has(c.t.id) ? item(c, who, "fila", since, true) : item(c, who, "dono_falou", since, false));
+    const it = inQueue(c, who) && !packaged.has(c.t.id) ? item(c, who, "fila", since, true) : item(c, who, "dono_falou", since, false);
+    out.push(ownerChosePublish(c.activity, who.agentId, who.ownerId) ? { ...it, publish: true } : it);
   }
   for (const c of groups.mine) {
     if (seen.has(c.t.id) || !inQueue(c, who) || agentStatusFor(c.t, who.agentId) !== "queued") continue;
@@ -96712,56 +96774,6 @@ function retryWithoutInbox(errorCode, hadInbox) {
   return hadInbox && errorCode === "permission-denied";
 }
 
-// src/publish.ts
-var PUBLISH_ANSWER_LINE = "Responda \u201CPublicar\u201D ou \u201CN\xE3o publicar\u201D";
-function publishQuestion(whatChanges, where3) {
-  return [
-    "Terminei uma mudan\xE7a que j\xE1 est\xE1 salva, mas que voc\xEA ainda n\xE3o v\xEA. Posso publicar?",
-    "",
-    `**O que muda para voc\xEA quando eu publicar:** ${whatChanges.trim()}`,
-    "",
-    `**Onde est\xE1 agora e para onde vai:** ${where3.trim()}`,
-    "",
-    `${PUBLISH_ANSWER_LINE}.`
-  ].join("\n");
-}
-function words(text) {
-  return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
-}
-var PUBLISH_WORDS = /* @__PURE__ */ new Set(["publicar", "publica", "publique", "sim", "s", "ok", "sobe", "suba", "subir"]);
-function parsePublishChoice(text) {
-  const [first, second] = words(text);
-  if (first === void 0) return "skip";
-  if (PUBLISH_WORDS.has(first)) return "publish";
-  if (first === "pode" && (second === void 0 || PUBLISH_WORDS.has(second))) return "publish";
-  return "skip";
-}
-function lastPublishAnswer(activities, agentId, ownerId) {
-  let askedAt;
-  for (const a of activities) {
-    if (a.type === "comment" && a.authorId === agentId && a.ask === "publish" && (askedAt === void 0 || a.createdAt > askedAt)) askedAt = a.createdAt;
-  }
-  if (askedAt === void 0) return null;
-  let first;
-  for (const a of activities) {
-    if (a.type !== "comment" || a.authorId !== ownerId || a.createdAt <= askedAt) continue;
-    if (!first || a.createdAt < first.createdAt) first = a;
-  }
-  if (!first) return { askedAt, reply: null };
-  const text = plainTextWithoutMentions(first.body);
-  return { askedAt, reply: { at: first.createdAt, text, choice: parsePublishChoice(text) } };
-}
-var PUBLISH_APPROVAL_MS = 60 * 6e4;
-function publishApproved(answer, now, maxMs = PUBLISH_APPROVAL_MS) {
-  const r = answer?.reply;
-  return !!r && r.choice === "publish" && now - r.at < maxMs;
-}
-function publishChoiceLine(answer) {
-  const r = answer?.reply;
-  if (!r) return null;
-  return r.choice === "publish" ? "O dono escolheu: publicar (resposta \xE0 sua \xFAltima pergunta de publicar). Publique agora e conte na tarefa quando estiver no ar." : "O dono escolheu: n\xE3o publicar (resposta \xE0 sua \xFAltima pergunta de publicar). N\xE3o publique; leia o coment\xE1rio dele para ver se pediu outra coisa.";
-}
-
 // src/tasks.ts
 var log2 = (...args) => console.error("[frentes-mcp]", ...args);
 var ToolError = class extends Error {
@@ -96917,7 +96929,7 @@ var FIXED_RULES = [
   "- Antes de trabalhar numa tarefa, chame `comecar_tarefa`. Para tirar d\xFAvida, use `perguntar_ao_dono` e pare at\xE9 o dono responder. A autonomia que vale \xE9 a da tarefa (veja em `ler_tarefa`).",
   "- Tarefa sem descri\xE7\xE3o: n\xE3o comece; pergunte ao dono, com `perguntar_ao_dono`, o que deve ser feito.",
   "- Nunca fa\xE7a nada irrevers\xEDvel (apagar dados, publicar, enviar, gastar, alterar produ\xE7\xE3o) sem perguntar ao dono antes, qualquer que seja a autonomia.",
-  '- Terminou uma mudan\xE7a que est\xE1 salva mas que o dono ainda n\xE3o v\xEA (site, app no ar)? Pergunte com `perguntar_se_publica` se deve publicar e pare at\xE9 ele escolher; a escolha aparece em `ler_tarefa` ("O dono escolheu: ...").',
+  '- Terminou uma mudan\xE7a que est\xE1 salva mas que o dono ainda n\xE3o v\xEA (site, app no ar)? Pergunte com `perguntar_se_publica` se deve publicar e pare at\xE9 ele escolher; a escolha aparece em `ler_tarefa` ("O dono escolheu: ..."). Ao publicar, nunca publique trabalho que n\xE3o \xE9 seu: se a pasta tem mudan\xE7as n\xE3o salvas de outra pessoa ou de outra janela, publique a partir de uma c\xF3pia limpa do seu commit (git worktree numa pasta tempor\xE1ria) e apague a c\xF3pia no fim.',
   "- N\xE3o conclua a tarefa principal. Ao terminar, use `devolver_ao_dono` com um resumo do que foi feito; o dono revisa e conclui.",
   "- Voc\xEA pode comentar, criar subtarefas e concluir subtarefas. N\xE3o h\xE1 como excluir, mover nem alterar projetos, frentes ou se\xE7\xF5es.",
   '- Escreva tudo o que o dono pode ler (coment\xE1rios, perguntas, resumos e a descri\xE7\xE3o curta de cada comando que voc\xEA roda, que aparece nos pedidos de permiss\xE3o) no idioma em que o dono fala com voc\xEA: o idioma da descri\xE7\xE3o da tarefa e dos coment\xE1rios dele. N\xE3o troque para ingl\xEAs por conta pr\xF3pria: se o dono escreve em portugu\xEAs, \xE9 "Publicar o site no Firebase", n\xE3o "Deploy the site to Firebase hosting".',
@@ -97498,7 +97510,11 @@ var import_node_path4 = __toESM(require("node:path"), 1);
 
 // src/plantao/queue.ts
 var START_TIMEOUT_MS = 10 * 6e4;
-var queueKey = (i) => i.projectId ? `p:${i.projectId}` : `a:${i.agentId}`;
+var queueKey = (i) => {
+  const base = i.projectId ? `p:${i.projectId}` : `a:${i.agentId}`;
+  if (!i.publish) return base;
+  return i.projectId ? `pub:${i.projectId}` : `pub:a:${i.agentId}`;
+};
 var taskKey = (i) => `${i.agentId}/${i.taskId}`;
 function releaseReason(s, snap, now) {
   if (snap === void 0) return null;
@@ -97508,7 +97524,7 @@ function releaseReason(s, snap, now) {
   const acted = snap.lastAgentAt > openedAt;
   const fresh = snap.stateAt > openedAt;
   const assigned = snap.assigneeId === item2.agentId;
-  if (item2.reason === "fila") {
+  if (item2.reason === "fila" && !item2.publish) {
     if (!assigned) return snap.status === "review" ? "devolveu" : "saiu";
     if (snap.status === "waiting" && fresh) return "perguntou";
     if (snap.status === "review") return "devolveu";
@@ -97919,16 +97935,18 @@ var REASON_TEXT = {
   respondeu: "o dono respondeu \xE0 sua pergunta nesta tarefa",
   dono_falou: "o dono comentou nesta tarefa"
 };
+var PUBLISH_SESSION_TEXT = "O dono escolheu Publicar. Sua tarefa nesta janela \xE9 s\xF3 publicar o que voc\xEA j\xE1 terminou nesta tarefa. Outra janela pode estar trabalhando agora na mesma pasta: n\xE3o mexa em arquivos, n\xE3o fa\xE7a commit de nada que n\xE3o seja seu. Se a pasta tiver mudan\xE7as n\xE3o salvas que n\xE3o s\xE3o suas, publique a partir de uma c\xF3pia limpa do seu \xFAltimo commit (git worktree numa pasta tempor\xE1ria, ligando as depend\xEAncias e copiando os arquivos de configura\xE7\xE3o locais que a publica\xE7\xE3o usa), e apague a c\xF3pia no fim. Depois de publicar, confira e devolva a tarefa ao dono com o link.";
 function sessionPrompt(p) {
   const agentId = cleanId(p.agentId);
   const taskId = cleanId(p.taskId);
   const name5 = cleanText(p.agentName, 40) || "agente";
-  const motive = REASON_TEXT[p.reason === "dono_falou" ? "dono_falou" : p.replied ? "respondeu" : "fila"];
+  const motive = p.publish ? "o dono escolheu Publicar nesta tarefa" : REASON_TEXT[p.reason === "dono_falou" ? "dono_falou" : p.replied ? "respondeu" : "fila"];
   const parts = [
     `Modo autom\xE1tico do Frentes. Voc\xEA \xE9 o agente \u201C${name5}\u201D (id ${agentId}). Tarefa ${taskId}: ${motive}.`,
     `Siga a habilidade de tarefas do plugin do Frentes, come\xE7ando por minhas_instrucoes e depois ler_tarefa da tarefa ${taskId}.`
   ];
-  if (p.reason === "dono_falou") parts.push("Leia a mensagem do dono e responda com um coment\xE1rio. S\xF3 volte a trabalhar se ele pedir.");
+  if (p.publish) parts.push(PUBLISH_SESSION_TEXT);
+  else if (p.reason === "dono_falou") parts.push("Leia a mensagem do dono e responda com um coment\xE1rio. S\xF3 volte a trabalhar se ele pedir.");
   parts.push("Quando perguntar ao dono ou devolver a tarefa, pare: n\xE3o pegue outra tarefa nesta sess\xE3o.");
   return parts.join(" ");
 }
@@ -100304,7 +100322,7 @@ var Plantao = class {
     }
     try {
       const id2 = (0, import_node_crypto3.randomUUID)();
-      const prompt = wakePrompt({ agentName: w.agent.name, agentId: w.id, taskId: item2.taskId, reason: item2.reason, replied: item2.replied });
+      const prompt = wakePrompt({ agentName: w.agent.name, agentId: w.id, taskId: item2.taskId, reason: item2.reason, replied: item2.replied, publish: item2.publish });
       await (0, import_promises7.rm)(files.receipt, { force: true }).catch(() => {
       });
       await writeAtomic(files.call, JSON.stringify({ id: id2, prompt, createdAt: now }) + "\n");
@@ -100417,7 +100435,7 @@ var Plantao = class {
         args: modelArgs(w.agent.model),
         session: { provider, mode: plan2.mode, id: plan2.sessionId },
         settingsFile,
-        prompt: sessionPrompt({ agentName: w.agent.name, agentId: w.id, taskId: item2.taskId, reason: item2.reason, replied: item2.replied }),
+        prompt: sessionPrompt({ agentName: w.agent.name, agentId: w.id, taskId: item2.taskId, reason: item2.reason, replied: item2.replied, publish: item2.publish }),
         scriptDir: this.r.paths.sessions,
         name: name5,
         env: { FRENTES_AUTO: "1", FRENTES_TASK_ID: item2.taskId, FRENTES_AGENT_ID: w.id }
@@ -100443,7 +100461,7 @@ var Plantao = class {
         ...this.state.sessions,
         [taskKey(item2)]: { provider, sessionId: plan2.sessionId, folder, script: import_node_path10.default.basename(launch.script.path), openedAt, version: this.r.version }
       };
-      const motive = item2.reason === "dono_falou" ? "o dono comentou" : item2.replied ? "o dono respondeu" : "tarefa atribu\xEDda";
+      const motive = item2.publish ? "o dono escolheu Publicar" : item2.reason === "dono_falou" ? "o dono comentou" : item2.replied ? "o dono respondeu" : "tarefa atribu\xEDda";
       const talk = plan2.mode === "resume" ? "continuando a conversa desta tarefa" : "conversa nova";
       await this.r.log(`${w.agent.name} \xB7 tarefa ${item2.taskId} (${motive}): abri a janela do ${PROGRAM_NAME[provider]} em ${folder}, ${talk} [fila ${queueKey(item2)}] \u2014 ${describeSpawn(sp)}`);
     } catch (e) {
@@ -100984,7 +101002,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.21";
+var VERSION = "0.6.22";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;

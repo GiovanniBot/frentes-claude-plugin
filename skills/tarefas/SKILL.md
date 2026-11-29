@@ -70,7 +70,10 @@ pedir.
     use **`perguntar_se_publica`** antes de devolver, dizendo em linguagem simples o que muda para ele e para onde vai.
     Ele responde com os botões "Publicar" ou "Não publicar" (`ler_tarefa` mostra a escolha). Publicar: publique do
     jeito do projeto, confira que a mudança aparece e então devolva. Não publicar: devolva dizendo que ficou salvo e
-    ainda não aparece. Se o dono já tinha mandado publicar na tarefa, não pergunte de novo.
+    ainda não aparece. Se o dono já tinha mandado publicar na tarefa, não pergunte de novo. **Nunca publique trabalho
+    que não é seu:** a janela de publicar pode rodar ao lado de outra que trabalha na mesma pasta; se a pasta tiver
+    mudanças não salvas de outra pessoa, publique a partir de uma cópia limpa do seu commit (git worktree numa pasta
+    temporária) e apague a cópia no fim.
 11. **Ao terminar, use `devolver_ao_dono`** com um resumo: o que mudou, onde, e o que você não conseguiu conferir.
     Inclua o link da entrega quando houver. A tarefa passa a mostrar "Em revisão".
 
