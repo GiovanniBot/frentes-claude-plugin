@@ -118,6 +118,10 @@ Tarefa que não é de código (escrever um texto, pesquisar) segue os passos 1 a
   de novo uma vez só, exatamente o mesmo comando, e não tente outro caminho para fazer a mesma coisa. Se ele recusar,
   ou se o bloqueio voltar, conte na tarefa, em linguagem simples, o que ficou pronto, o que ficou faltando e o que isso
   muda para ele (por exemplo: "a mudança está salva, mas ainda não aparece no site").
+- **Feche as abas que você abriu no navegador.** Se usou o Chrome (ou outro navegador) para conferir ou pesquisar,
+  feche todas as abas e janelas que você abriu antes de perguntar ao dono ou devolver a tarefa, e também ao terminar
+  de usar o navegador no meio do trabalho. Não feche abas que já estavam abertas antes de você. Cada aba esquecida
+  fica ocupando memória do computador do dono.
 - **Diga só o que está de fato pronto para o dono.** Antes de escrever "feito" ou "já subiu", confira se ele consegue
   ver a mudança (no site, no aplicativo, no arquivo). Se só está salva no código ou no GitHub, diga isso com essas
   palavras.
