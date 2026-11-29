@@ -35,9 +35,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/codegen/code.js
+// node_modules/ajv/dist/compile/codegen/code.js
 var require_code = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/codegen/code.js"(exports2) {
+  "node_modules/ajv/dist/compile/codegen/code.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.regexpCode = exports2.getEsmExportName = exports2.getProperty = exports2.safeStringify = exports2.stringify = exports2.strConcat = exports2.addCodeArg = exports2.str = exports2._ = exports2.nil = exports2._Code = exports2.Name = exports2.IDENTIFIER = exports2._CodeOrName = void 0;
@@ -189,9 +189,9 @@ var require_code = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/codegen/scope.js
+// node_modules/ajv/dist/compile/codegen/scope.js
 var require_scope = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/codegen/scope.js"(exports2) {
+  "node_modules/ajv/dist/compile/codegen/scope.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ValueScope = exports2.ValueScopeName = exports2.Scope = exports2.varKinds = exports2.UsedValueState = void 0;
@@ -334,9 +334,9 @@ var require_scope = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/codegen/index.js
+// node_modules/ajv/dist/compile/codegen/index.js
 var require_codegen = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/codegen/index.js"(exports2) {
+  "node_modules/ajv/dist/compile/codegen/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.or = exports2.and = exports2.not = exports2.CodeGen = exports2.operators = exports2.varKinds = exports2.ValueScopeName = exports2.ValueScope = exports2.Scope = exports2.Name = exports2.regexpCode = exports2.stringify = exports2.getProperty = exports2.nil = exports2.strConcat = exports2.str = exports2._ = void 0;
@@ -1054,9 +1054,9 @@ var require_codegen = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/util.js
+// node_modules/ajv/dist/compile/util.js
 var require_util = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/util.js"(exports2) {
+  "node_modules/ajv/dist/compile/util.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.checkStrictMode = exports2.getErrorPath = exports2.Type = exports2.useFunc = exports2.setEvaluated = exports2.evaluatedPropsToName = exports2.mergeEvaluated = exports2.eachItem = exports2.unescapeJsonPointer = exports2.escapeJsonPointer = exports2.escapeFragment = exports2.unescapeFragment = exports2.schemaRefOrVal = exports2.schemaHasRulesButRef = exports2.schemaHasRules = exports2.checkUnknownRules = exports2.alwaysValidSchema = exports2.toHash = void 0;
@@ -1221,9 +1221,9 @@ var require_util = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/names.js
+// node_modules/ajv/dist/compile/names.js
 var require_names = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/names.js"(exports2) {
+  "node_modules/ajv/dist/compile/names.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -1260,9 +1260,9 @@ var require_names = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/errors.js
+// node_modules/ajv/dist/compile/errors.js
 var require_errors = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/errors.js"(exports2) {
+  "node_modules/ajv/dist/compile/errors.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.extendErrors = exports2.resetErrorsCount = exports2.reportExtraError = exports2.reportError = exports2.keyword$DataError = exports2.keywordError = void 0;
@@ -1382,9 +1382,9 @@ var require_errors = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/boolSchema.js
+// node_modules/ajv/dist/compile/validate/boolSchema.js
 var require_boolSchema = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/boolSchema.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/boolSchema.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.boolOrEmptySchema = exports2.topBoolOrEmptySchema = void 0;
@@ -1433,9 +1433,9 @@ var require_boolSchema = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/rules.js
+// node_modules/ajv/dist/compile/rules.js
 var require_rules = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/rules.js"(exports2) {
+  "node_modules/ajv/dist/compile/rules.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getRules = exports2.isJSONType = void 0;
@@ -1464,9 +1464,9 @@ var require_rules = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/applicability.js
+// node_modules/ajv/dist/compile/validate/applicability.js
 var require_applicability = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/applicability.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/applicability.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.shouldUseRule = exports2.shouldUseGroup = exports2.schemaHasRulesForType = void 0;
@@ -1487,9 +1487,9 @@ var require_applicability = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/dataType.js
+// node_modules/ajv/dist/compile/validate/dataType.js
 var require_dataType = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/dataType.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/dataType.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.reportTypeError = exports2.checkDataTypes = exports2.checkDataType = exports2.coerceAndCheckDataType = exports2.getJSONTypes = exports2.getSchemaTypes = exports2.DataType = void 0;
@@ -1671,9 +1671,9 @@ var require_dataType = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/defaults.js
+// node_modules/ajv/dist/compile/validate/defaults.js
 var require_defaults = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/defaults.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/defaults.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.assignDefaults = void 0;
@@ -1708,9 +1708,9 @@ var require_defaults = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/code.js
+// node_modules/ajv/dist/vocabularies/code.js
 var require_code2 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/code.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/code.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateUnion = exports2.validateArray = exports2.usePattern = exports2.callValidateCode = exports2.schemaProperties = exports2.allSchemaProperties = exports2.noPropertyInData = exports2.propertyInData = exports2.isOwnProperty = exports2.hasPropFunc = exports2.reportMissingProp = exports2.checkMissingProp = exports2.checkReportMissingProp = void 0;
@@ -1841,9 +1841,9 @@ var require_code2 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/keyword.js
+// node_modules/ajv/dist/compile/validate/keyword.js
 var require_keyword = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/keyword.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/keyword.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateKeywordUsage = exports2.validSchemaType = exports2.funcKeywordCode = exports2.macroKeywordCode = void 0;
@@ -1959,9 +1959,9 @@ var require_keyword = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/subschema.js
+// node_modules/ajv/dist/compile/validate/subschema.js
 var require_subschema = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/subschema.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/subschema.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.extendSubschemaMode = exports2.extendSubschemaData = exports2.getSubschema = void 0;
@@ -2042,9 +2042,9 @@ var require_subschema = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/fast-deep-equal/index.js
+// node_modules/fast-deep-equal/index.js
 var require_fast_deep_equal = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/fast-deep-equal/index.js"(exports2, module2) {
+  "node_modules/fast-deep-equal/index.js"(exports2, module2) {
     "use strict";
     module2.exports = function equal(a, b) {
       if (a === b) return true;
@@ -2077,9 +2077,9 @@ var require_fast_deep_equal = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/json-schema-traverse/index.js
+// node_modules/json-schema-traverse/index.js
 var require_json_schema_traverse = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/json-schema-traverse/index.js"(exports2, module2) {
+  "node_modules/json-schema-traverse/index.js"(exports2, module2) {
     "use strict";
     var traverse = module2.exports = function(schema, opts, cb) {
       if (typeof opts == "function") {
@@ -2165,9 +2165,9 @@ var require_json_schema_traverse = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/resolve.js
+// node_modules/ajv/dist/compile/resolve.js
 var require_resolve = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/resolve.js"(exports2) {
+  "node_modules/ajv/dist/compile/resolve.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getSchemaRefs = exports2.resolveUrl = exports2.normalizeId = exports2._getFullPath = exports2.getFullPath = exports2.inlineRef = void 0;
@@ -2321,9 +2321,9 @@ var require_resolve = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/index.js
+// node_modules/ajv/dist/compile/validate/index.js
 var require_validate = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/validate/index.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getData = exports2.KeywordCxt = exports2.validateFunctionCode = void 0;
@@ -2829,9 +2829,9 @@ var require_validate = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/runtime/validation_error.js
+// node_modules/ajv/dist/runtime/validation_error.js
 var require_validation_error = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/runtime/validation_error.js"(exports2) {
+  "node_modules/ajv/dist/runtime/validation_error.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var ValidationError = class extends Error {
@@ -2845,9 +2845,9 @@ var require_validation_error = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/ref_error.js
+// node_modules/ajv/dist/compile/ref_error.js
 var require_ref_error = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/ref_error.js"(exports2) {
+  "node_modules/ajv/dist/compile/ref_error.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var resolve_1 = require_resolve();
@@ -2862,9 +2862,9 @@ var require_ref_error = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/index.js
+// node_modules/ajv/dist/compile/index.js
 var require_compile = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/compile/index.js"(exports2) {
+  "node_modules/ajv/dist/compile/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.resolveSchema = exports2.getCompilingSchema = exports2.resolveRef = exports2.compileSchema = exports2.SchemaEnv = void 0;
@@ -3086,9 +3086,9 @@ var require_compile = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/refs/data.json
+// node_modules/ajv/dist/refs/data.json
 var require_data = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/refs/data.json"(exports2, module2) {
+  "node_modules/ajv/dist/refs/data.json"(exports2, module2) {
     module2.exports = {
       $id: "https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json#",
       description: "Meta-schema for $data reference (JSON AnySchema extension proposal)",
@@ -3105,9 +3105,9 @@ var require_data = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/fast-uri/lib/utils.js
+// node_modules/fast-uri/lib/utils.js
 var require_utils = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/fast-uri/lib/utils.js"(exports2, module2) {
+  "node_modules/fast-uri/lib/utils.js"(exports2, module2) {
     "use strict";
     var isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
     var isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/u);
@@ -3639,9 +3639,9 @@ var require_utils = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/fast-uri/lib/schemes.js
+// node_modules/fast-uri/lib/schemes.js
 var require_schemes = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/fast-uri/lib/schemes.js"(exports2, module2) {
+  "node_modules/fast-uri/lib/schemes.js"(exports2, module2) {
     "use strict";
     var { isUUID } = require_utils();
     var URN_REG = /^([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-./:;=@]|%[\da-f]{2})+)$/iu;
@@ -3850,9 +3850,9 @@ var require_schemes = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/fast-uri/index.js
+// node_modules/fast-uri/index.js
 var require_fast_uri = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/fast-uri/index.js"(exports2, module2) {
+  "node_modules/fast-uri/index.js"(exports2, module2) {
     "use strict";
     var { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
     var { SCHEMES, getSchemeHandler } = require_schemes();
@@ -4280,9 +4280,9 @@ var require_fast_uri = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/runtime/uri.js
+// node_modules/ajv/dist/runtime/uri.js
 var require_uri = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/runtime/uri.js"(exports2) {
+  "node_modules/ajv/dist/runtime/uri.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var uri = require_fast_uri();
@@ -4291,9 +4291,9 @@ var require_uri = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/core.js
+// node_modules/ajv/dist/core.js
 var require_core = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/core.js"(exports2) {
+  "node_modules/ajv/dist/core.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CodeGen = exports2.Name = exports2.nil = exports2.stringify = exports2.str = exports2._ = exports2.KeywordCxt = void 0;
@@ -4902,9 +4902,9 @@ var require_core = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/core/id.js
+// node_modules/ajv/dist/vocabularies/core/id.js
 var require_id = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/core/id.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/core/id.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var def = {
@@ -4917,9 +4917,9 @@ var require_id = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/core/ref.js
+// node_modules/ajv/dist/vocabularies/core/ref.js
 var require_ref = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/core/ref.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/core/ref.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.callRef = exports2.getValidate = void 0;
@@ -5039,9 +5039,9 @@ var require_ref = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/core/index.js
+// node_modules/ajv/dist/vocabularies/core/index.js
 var require_core2 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/core/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/core/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var id_1 = require_id();
@@ -5060,9 +5060,9 @@ var require_core2 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/limitNumber.js
+// node_modules/ajv/dist/vocabularies/validation/limitNumber.js
 var require_limitNumber = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5092,9 +5092,9 @@ var require_limitNumber = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/multipleOf.js
+// node_modules/ajv/dist/vocabularies/validation/multipleOf.js
 var require_multipleOf = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5120,9 +5120,9 @@ var require_multipleOf = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/runtime/ucs2length.js
+// node_modules/ajv/dist/runtime/ucs2length.js
 var require_ucs2length = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/runtime/ucs2length.js"(exports2) {
+  "node_modules/ajv/dist/runtime/ucs2length.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     function ucs2length(str2) {
@@ -5146,9 +5146,9 @@ var require_ucs2length = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/limitLength.js
+// node_modules/ajv/dist/vocabularies/validation/limitLength.js
 var require_limitLength = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5178,9 +5178,9 @@ var require_limitLength = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/pattern.js
+// node_modules/ajv/dist/vocabularies/validation/pattern.js
 var require_pattern = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -5215,9 +5215,9 @@ var require_pattern = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/limitProperties.js
+// node_modules/ajv/dist/vocabularies/validation/limitProperties.js
 var require_limitProperties = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5244,9 +5244,9 @@ var require_limitProperties = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/required.js
+// node_modules/ajv/dist/vocabularies/validation/required.js
 var require_required = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/required.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/required.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -5326,9 +5326,9 @@ var require_required = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/limitItems.js
+// node_modules/ajv/dist/vocabularies/validation/limitItems.js
 var require_limitItems = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5355,9 +5355,9 @@ var require_limitItems = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/runtime/equal.js
+// node_modules/ajv/dist/runtime/equal.js
 var require_equal = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/runtime/equal.js"(exports2) {
+  "node_modules/ajv/dist/runtime/equal.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var equal = require_fast_deep_equal();
@@ -5366,9 +5366,9 @@ var require_equal = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
+// node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
 var require_uniqueItems = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var dataType_1 = require_dataType();
@@ -5433,9 +5433,9 @@ var require_uniqueItems = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/const.js
+// node_modules/ajv/dist/vocabularies/validation/const.js
 var require_const = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/const.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/const.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5462,9 +5462,9 @@ var require_const = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/enum.js
+// node_modules/ajv/dist/vocabularies/validation/enum.js
 var require_enum = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/enum.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/enum.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5511,9 +5511,9 @@ var require_enum = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/index.js
+// node_modules/ajv/dist/vocabularies/validation/index.js
 var require_validation = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/validation/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var limitNumber_1 = require_limitNumber();
@@ -5549,9 +5549,9 @@ var require_validation = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
+// node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
 var require_additionalItems = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateAdditionalItems = void 0;
@@ -5602,9 +5602,9 @@ var require_additionalItems = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/items.js
+// node_modules/ajv/dist/vocabularies/applicator/items.js
 var require_items = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/items.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/items.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateTuple = void 0;
@@ -5659,9 +5659,9 @@ var require_items = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
+// node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
 var require_prefixItems = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var items_1 = require_items();
@@ -5676,9 +5676,9 @@ var require_prefixItems = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/items2020.js
+// node_modules/ajv/dist/vocabularies/applicator/items2020.js
 var require_items2020 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5711,9 +5711,9 @@ var require_items2020 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/contains.js
+// node_modules/ajv/dist/vocabularies/applicator/contains.js
 var require_contains = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5805,9 +5805,9 @@ var require_contains = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/dependencies.js
+// node_modules/ajv/dist/vocabularies/applicator/dependencies.js
 var require_dependencies = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateSchemaDeps = exports2.validatePropertyDeps = exports2.error = void 0;
@@ -5899,9 +5899,9 @@ var require_dependencies = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
+// node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
 var require_propertyNames = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5942,9 +5942,9 @@ var require_propertyNames = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
+// node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
 var require_additionalProperties = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6048,9 +6048,9 @@ var require_additionalProperties = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/properties.js
+// node_modules/ajv/dist/vocabularies/applicator/properties.js
 var require_properties = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var validate_1 = require_validate();
@@ -6106,9 +6106,9 @@ var require_properties = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
+// node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
 var require_patternProperties = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6180,9 +6180,9 @@ var require_patternProperties = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/not.js
+// node_modules/ajv/dist/vocabularies/applicator/not.js
 var require_not = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/not.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/not.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6211,9 +6211,9 @@ var require_not = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/anyOf.js
+// node_modules/ajv/dist/vocabularies/applicator/anyOf.js
 var require_anyOf = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6228,9 +6228,9 @@ var require_anyOf = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/oneOf.js
+// node_modules/ajv/dist/vocabularies/applicator/oneOf.js
 var require_oneOf = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6286,9 +6286,9 @@ var require_oneOf = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/allOf.js
+// node_modules/ajv/dist/vocabularies/applicator/allOf.js
 var require_allOf = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6313,9 +6313,9 @@ var require_allOf = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/if.js
+// node_modules/ajv/dist/vocabularies/applicator/if.js
 var require_if = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/if.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/if.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6382,9 +6382,9 @@ var require_if = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/thenElse.js
+// node_modules/ajv/dist/vocabularies/applicator/thenElse.js
 var require_thenElse = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6400,9 +6400,9 @@ var require_thenElse = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/index.js
+// node_modules/ajv/dist/vocabularies/applicator/index.js
 var require_applicator = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/applicator/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var additionalItems_1 = require_additionalItems();
@@ -6448,9 +6448,9 @@ var require_applicator = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/format/format.js
+// node_modules/ajv/dist/vocabularies/format/format.js
 var require_format = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/format/format.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/format/format.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6538,9 +6538,9 @@ var require_format = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/format/index.js
+// node_modules/ajv/dist/vocabularies/format/index.js
 var require_format2 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/format/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/format/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var format_1 = require_format();
@@ -6549,9 +6549,9 @@ var require_format2 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/metadata.js
+// node_modules/ajv/dist/vocabularies/metadata.js
 var require_metadata = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/metadata.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/metadata.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.contentVocabulary = exports2.metadataVocabulary = void 0;
@@ -6572,9 +6572,9 @@ var require_metadata = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/draft7.js
+// node_modules/ajv/dist/vocabularies/draft7.js
 var require_draft7 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/draft7.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/draft7.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var core_1 = require_core2();
@@ -6594,9 +6594,9 @@ var require_draft7 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/discriminator/types.js
+// node_modules/ajv/dist/vocabularies/discriminator/types.js
 var require_types = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.DiscrError = void 0;
@@ -6608,9 +6608,9 @@ var require_types = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/discriminator/index.js
+// node_modules/ajv/dist/vocabularies/discriminator/index.js
 var require_discriminator = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6713,9 +6713,9 @@ var require_discriminator = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/refs/json-schema-draft-07.json
+// node_modules/ajv/dist/refs/json-schema-draft-07.json
 var require_json_schema_draft_07 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports2, module2) {
+  "node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports2, module2) {
     module2.exports = {
       $schema: "http://json-schema.org/draft-07/schema#",
       $id: "http://json-schema.org/draft-07/schema#",
@@ -6870,9 +6870,9 @@ var require_json_schema_draft_07 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/ajv.js
+// node_modules/ajv/dist/ajv.js
 var require_ajv = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv/dist/ajv.js"(exports2, module2) {
+  "node_modules/ajv/dist/ajv.js"(exports2, module2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.MissingRefError = exports2.ValidationError = exports2.CodeGen = exports2.Name = exports2.nil = exports2.stringify = exports2.str = exports2._ = exports2.KeywordCxt = exports2.Ajv = void 0;
@@ -6940,9 +6940,9 @@ var require_ajv = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv-formats/dist/formats.js
+// node_modules/ajv-formats/dist/formats.js
 var require_formats = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv-formats/dist/formats.js"(exports2) {
+  "node_modules/ajv-formats/dist/formats.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.formatNames = exports2.fastFormats = exports2.fullFormats = void 0;
@@ -7143,9 +7143,9 @@ var require_formats = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv-formats/dist/limit.js
+// node_modules/ajv-formats/dist/limit.js
 var require_limit = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv-formats/dist/limit.js"(exports2) {
+  "node_modules/ajv-formats/dist/limit.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.formatLimitDefinition = void 0;
@@ -7215,9 +7215,9 @@ var require_limit = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv-formats/dist/index.js
+// node_modules/ajv-formats/dist/index.js
 var require_dist = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/ajv-formats/dist/index.js"(exports2, module2) {
+  "node_modules/ajv-formats/dist/index.js"(exports2, module2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var formats_1 = require_formats();
@@ -7257,9 +7257,9 @@ var require_dist = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/constants.js
+// node_modules/@grpc/grpc-js/build/src/constants.js
 var require_constants = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/constants.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/constants.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.DEFAULT_MAX_RECEIVE_MESSAGE_LENGTH = exports2.DEFAULT_MAX_SEND_MESSAGE_LENGTH = exports2.Propagate = exports2.LogVerbosity = exports2.Status = void 0;
@@ -7303,9 +7303,9 @@ var require_constants = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/package.json
+// node_modules/@grpc/grpc-js/package.json
 var require_package = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/package.json"(exports2, module2) {
+  "node_modules/@grpc/grpc-js/package.json"(exports2, module2) {
     module2.exports = {
       name: "@grpc/grpc-js",
       version: "1.9.16",
@@ -7394,9 +7394,9 @@ var require_package = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/logging.js
+// node_modules/@grpc/grpc-js/build/src/logging.js
 var require_logging = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/logging.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/logging.js"(exports2) {
     "use strict";
     var _a4;
     var _b;
@@ -7495,9 +7495,9 @@ var require_logging = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/error.js
+// node_modules/@grpc/grpc-js/build/src/error.js
 var require_error = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/error.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/error.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getErrorMessage = getErrorMessage;
@@ -7519,9 +7519,9 @@ var require_error = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/metadata.js
+// node_modules/@grpc/grpc-js/build/src/metadata.js
 var require_metadata2 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/metadata.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/metadata.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.Metadata = void 0;
@@ -7740,9 +7740,9 @@ var require_metadata2 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/call-credentials.js
+// node_modules/@grpc/grpc-js/build/src/call-credentials.js
 var require_call_credentials = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/call-credentials.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/call-credentials.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CallCredentials = void 0;
@@ -7873,9 +7873,9 @@ var require_call_credentials = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/tls-helpers.js
+// node_modules/@grpc/grpc-js/build/src/tls-helpers.js
 var require_tls_helpers = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/tls-helpers.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/tls-helpers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CIPHER_SUITES = void 0;
@@ -7896,9 +7896,9 @@ var require_tls_helpers = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/channel-credentials.js
+// node_modules/@grpc/grpc-js/build/src/channel-credentials.js
 var require_channel_credentials = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/channel-credentials.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/channel-credentials.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ChannelCredentials = void 0;
@@ -8048,9 +8048,9 @@ var require_channel_credentials = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/load-balancer.js
+// node_modules/@grpc/grpc-js/build/src/load-balancer.js
 var require_load_balancer = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/load-balancer.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/load-balancer.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.createChildChannelControlHelper = createChildChannelControlHelper;
@@ -8126,9 +8126,9 @@ var require_load_balancer = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/service-config.js
+// node_modules/@grpc/grpc-js/build/src/service-config.js
 var require_service_config = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/service-config.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/service-config.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateRetryThrottling = validateRetryThrottling;
@@ -8455,9 +8455,9 @@ var require_service_config = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/connectivity-state.js
+// node_modules/@grpc/grpc-js/build/src/connectivity-state.js
 var require_connectivity_state = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/connectivity-state.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/connectivity-state.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ConnectivityState = void 0;
@@ -8472,9 +8472,9 @@ var require_connectivity_state = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/uri-parser.js
+// node_modules/@grpc/grpc-js/build/src/uri-parser.js
 var require_uri_parser = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/uri-parser.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/uri-parser.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.parseUri = parseUri;
@@ -8554,9 +8554,9 @@ var require_uri_parser = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/resolver.js
+// node_modules/@grpc/grpc-js/build/src/resolver.js
 var require_resolver = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/resolver.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/resolver.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.registerResolver = registerResolver;
@@ -8604,9 +8604,9 @@ var require_resolver = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/picker.js
+// node_modules/@grpc/grpc-js/build/src/picker.js
 var require_picker = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/picker.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/picker.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.QueuePicker = exports2.UnavailablePicker = exports2.PickResultType = void 0;
@@ -8660,9 +8660,9 @@ var require_picker = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/backoff-timeout.js
+// node_modules/@grpc/grpc-js/build/src/backoff-timeout.js
 var require_backoff_timeout = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/backoff-timeout.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/backoff-timeout.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.BackoffTimeout = void 0;
@@ -8789,9 +8789,9 @@ var require_backoff_timeout = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/load-balancer-child-handler.js
+// node_modules/@grpc/grpc-js/build/src/load-balancer-child-handler.js
 var require_load_balancer_child_handler = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/load-balancer-child-handler.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/load-balancer-child-handler.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ChildLoadBalancerHandler = void 0;
@@ -8919,9 +8919,9 @@ var require_load_balancer_child_handler = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/resolving-load-balancer.js
+// node_modules/@grpc/grpc-js/build/src/resolving-load-balancer.js
 var require_resolving_load_balancer = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/resolving-load-balancer.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/resolving-load-balancer.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ResolvingLoadBalancer = void 0;
@@ -9162,9 +9162,9 @@ var require_resolving_load_balancer = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/channel-options.js
+// node_modules/@grpc/grpc-js/build/src/channel-options.js
 var require_channel_options = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/channel-options.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/channel-options.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.recognizedOptions = void 0;
@@ -9216,9 +9216,9 @@ var require_channel_options = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/subchannel-address.js
+// node_modules/@grpc/grpc-js/build/src/subchannel-address.js
 var require_subchannel_address = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/subchannel-address.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/subchannel-address.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.isTcpSubchannelAddress = isTcpSubchannelAddress;
@@ -9265,9 +9265,9 @@ var require_subchannel_address = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/admin.js
+// node_modules/@grpc/grpc-js/build/src/admin.js
 var require_admin = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/admin.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/admin.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.registerAdminService = registerAdminService;
@@ -9284,9 +9284,9 @@ var require_admin = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/call.js
+// node_modules/@grpc/grpc-js/build/src/call.js
 var require_call = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/call.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/call.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ClientDuplexStreamImpl = exports2.ClientWritableStreamImpl = exports2.ClientReadableStreamImpl = exports2.ClientUnaryCallImpl = void 0;
@@ -9405,9 +9405,9 @@ ${callerStack}`;
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/call-interface.js
+// node_modules/@grpc/grpc-js/build/src/call-interface.js
 var require_call_interface = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/call-interface.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/call-interface.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.InterceptingListenerImpl = void 0;
@@ -9473,9 +9473,9 @@ var require_call_interface = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/client-interceptors.js
+// node_modules/@grpc/grpc-js/build/src/client-interceptors.js
 var require_client_interceptors = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/client-interceptors.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/client-interceptors.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.InterceptingCall = exports2.RequesterBuilder = exports2.ListenerBuilder = exports2.InterceptorConfigurationError = void 0;
@@ -9820,9 +9820,9 @@ var require_client_interceptors = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/client.js
+// node_modules/@grpc/grpc-js/build/src/client.js
 var require_client = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/client.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/client.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.Client = void 0;
@@ -10192,9 +10192,9 @@ var require_client = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/make-client.js
+// node_modules/@grpc/grpc-js/build/src/make-client.js
 var require_make_client = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/make-client.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/make-client.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.makeClientConstructor = makeClientConstructor;
@@ -10287,9 +10287,9 @@ var require_make_client = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/lodash.camelcase/index.js
+// node_modules/lodash.camelcase/index.js
 var require_lodash = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/lodash.camelcase/index.js"(exports2, module2) {
+  "node_modules/lodash.camelcase/index.js"(exports2, module2) {
     var INFINITY = 1 / 0;
     var symbolTag = "[object Symbol]";
     var reAsciiWord = /[^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f]+/g;
@@ -10662,9 +10662,9 @@ var require_lodash = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/aspromise/index.js
+// node_modules/@protobufjs/aspromise/index.js
 var require_aspromise = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/aspromise/index.js"(exports2, module2) {
+  "node_modules/@protobufjs/aspromise/index.js"(exports2, module2) {
     "use strict";
     module2.exports = asPromise;
     function asPromise(fn, ctx) {
@@ -10698,9 +10698,9 @@ var require_aspromise = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/base64/index.js
+// node_modules/@protobufjs/base64/index.js
 var require_base64 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/base64/index.js"(exports2) {
+  "node_modules/@protobufjs/base64/index.js"(exports2) {
     "use strict";
     var base644 = exports2;
     base644.length = function length(string4) {
@@ -10798,9 +10798,9 @@ var require_base64 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/eventemitter/index.js
+// node_modules/@protobufjs/eventemitter/index.js
 var require_eventemitter = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/eventemitter/index.js"(exports2, module2) {
+  "node_modules/@protobufjs/eventemitter/index.js"(exports2, module2) {
     "use strict";
     module2.exports = EventEmitter;
     function EventEmitter() {
@@ -10846,9 +10846,9 @@ var require_eventemitter = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/float/index.js
+// node_modules/@protobufjs/float/index.js
 var require_float = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/float/index.js"(exports2, module2) {
+  "node_modules/@protobufjs/float/index.js"(exports2, module2) {
     "use strict";
     module2.exports = factory(factory);
     function factory(exports3) {
@@ -11040,9 +11040,9 @@ var require_float = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/utf8/index.js
+// node_modules/@protobufjs/utf8/index.js
 var require_utf8 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/utf8/index.js"(exports2) {
+  "node_modules/@protobufjs/utf8/index.js"(exports2) {
     "use strict";
     var utf8 = exports2;
     var replacementCharCode = 65533;
@@ -11125,9 +11125,9 @@ var require_utf8 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/pool/index.js
+// node_modules/@protobufjs/pool/index.js
 var require_pool = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/pool/index.js"(exports2, module2) {
+  "node_modules/@protobufjs/pool/index.js"(exports2, module2) {
     "use strict";
     module2.exports = pool;
     function pool(alloc, slice, size) {
@@ -11151,9 +11151,9 @@ var require_pool = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/util/longbits.js
+// node_modules/protobufjs/src/util/longbits.js
 var require_longbits = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/util/longbits.js"(exports2, module2) {
+  "node_modules/protobufjs/src/util/longbits.js"(exports2, module2) {
     "use strict";
     module2.exports = LongBits;
     var util2 = require_minimal();
@@ -11253,9 +11253,9 @@ var require_longbits = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/long/umd/index.js
+// node_modules/long/umd/index.js
 var require_umd = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/long/umd/index.js"(exports2, module2) {
+  "node_modules/long/umd/index.js"(exports2, module2) {
     (function(global2, factory) {
       function preferDefault(exports3) {
         return exports3.default || exports3;
@@ -12231,9 +12231,9 @@ var require_umd = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/util/minimal.js
+// node_modules/protobufjs/src/util/minimal.js
 var require_minimal = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/util/minimal.js"(exports2) {
+  "node_modules/protobufjs/src/util/minimal.js"(exports2) {
     "use strict";
     var util2 = exports2;
     util2.asPromise = require_aspromise();
@@ -12432,9 +12432,9 @@ var require_minimal = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/writer.js
+// node_modules/protobufjs/src/writer.js
 var require_writer = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/writer.js"(exports2, module2) {
+  "node_modules/protobufjs/src/writer.js"(exports2, module2) {
     "use strict";
     module2.exports = Writer;
     var util2 = require_minimal();
@@ -12624,9 +12624,9 @@ var require_writer = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/writer_buffer.js
+// node_modules/protobufjs/src/writer_buffer.js
 var require_writer_buffer = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/writer_buffer.js"(exports2, module2) {
+  "node_modules/protobufjs/src/writer_buffer.js"(exports2, module2) {
     "use strict";
     module2.exports = BufferWriter;
     var Writer = require_writer();
@@ -12674,9 +12674,9 @@ var require_writer_buffer = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/reader.js
+// node_modules/protobufjs/src/reader.js
 var require_reader = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/reader.js"(exports2, module2) {
+  "node_modules/protobufjs/src/reader.js"(exports2, module2) {
     "use strict";
     module2.exports = Reader;
     var util2 = require_minimal();
@@ -12920,9 +12920,9 @@ var require_reader = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/reader_buffer.js
+// node_modules/protobufjs/src/reader_buffer.js
 var require_reader_buffer = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/reader_buffer.js"(exports2, module2) {
+  "node_modules/protobufjs/src/reader_buffer.js"(exports2, module2) {
     "use strict";
     module2.exports = BufferReader;
     var Reader = require_reader();
@@ -12943,9 +12943,9 @@ var require_reader_buffer = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/rpc/service.js
+// node_modules/protobufjs/src/rpc/service.js
 var require_service = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/rpc/service.js"(exports2, module2) {
+  "node_modules/protobufjs/src/rpc/service.js"(exports2, module2) {
     "use strict";
     module2.exports = Service;
     var util2 = require_minimal();
@@ -13018,26 +13018,26 @@ var require_service = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/rpc.js
+// node_modules/protobufjs/src/rpc.js
 var require_rpc = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/rpc.js"(exports2) {
+  "node_modules/protobufjs/src/rpc.js"(exports2) {
     "use strict";
     var rpc = exports2;
     rpc.Service = require_service();
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/roots.js
+// node_modules/protobufjs/src/roots.js
 var require_roots = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/roots.js"(exports2, module2) {
+  "node_modules/protobufjs/src/roots.js"(exports2, module2) {
     "use strict";
     module2.exports = /* @__PURE__ */ Object.create(null);
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/index-minimal.js
+// node_modules/protobufjs/src/index-minimal.js
 var require_index_minimal = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/index-minimal.js"(exports2) {
+  "node_modules/protobufjs/src/index-minimal.js"(exports2) {
     "use strict";
     var protobuf = exports2;
     protobuf.build = "minimal";
@@ -13058,9 +13058,9 @@ var require_index_minimal = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/codegen/index.js
+// node_modules/@protobufjs/codegen/index.js
 var require_codegen2 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/codegen/index.js"(exports2, module2) {
+  "node_modules/@protobufjs/codegen/index.js"(exports2, module2) {
     "use strict";
     module2.exports = codegen;
     var reservedRe = /^(?:do|if|in|for|let|new|try|var|case|else|enum|eval|false|null|this|true|void|with|break|catch|class|const|super|throw|while|yield|delete|export|import|public|return|static|switch|typeof|default|extends|finally|package|private|continue|debugger|function|arguments|interface|protected|implements|instanceof)$/;
@@ -13131,9 +13131,9 @@ var require_codegen2 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/fetch/util/fs.js
+// node_modules/@protobufjs/fetch/util/fs.js
 var require_fs = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/fetch/util/fs.js"(exports2, module2) {
+  "node_modules/@protobufjs/fetch/util/fs.js"(exports2, module2) {
     "use strict";
     var fs = null;
     try {
@@ -13149,9 +13149,9 @@ var require_fs = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/fetch/index.js
+// node_modules/@protobufjs/fetch/index.js
 var require_fetch = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/fetch/index.js"(exports2, module2) {
+  "node_modules/@protobufjs/fetch/index.js"(exports2, module2) {
     "use strict";
     module2.exports = fetch2;
     var asPromise = require_aspromise();
@@ -13199,9 +13199,9 @@ var require_fetch = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/path/index.js
+// node_modules/@protobufjs/path/index.js
 var require_path = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@protobufjs/path/index.js"(exports2) {
+  "node_modules/@protobufjs/path/index.js"(exports2) {
     "use strict";
     var path12 = exports2;
     var isAbsolute = (
@@ -13253,9 +13253,9 @@ var require_path = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/util/patterns.js
+// node_modules/protobufjs/src/util/patterns.js
 var require_patterns = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/util/patterns.js"(exports2) {
+  "node_modules/protobufjs/src/util/patterns.js"(exports2) {
     "use strict";
     var patterns = exports2;
     patterns.numberRe = /^(?![eE])[0-9]*(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?$/;
@@ -13264,9 +13264,9 @@ var require_patterns = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/util/fs.js
+// node_modules/protobufjs/src/util/fs.js
 var require_fs2 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/util/fs.js"(exports2, module2) {
+  "node_modules/protobufjs/src/util/fs.js"(exports2, module2) {
     "use strict";
     var fs = null;
     try {
@@ -13282,9 +13282,9 @@ var require_fs2 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/namespace.js
+// node_modules/protobufjs/src/namespace.js
 var require_namespace = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/namespace.js"(exports2, module2) {
+  "node_modules/protobufjs/src/namespace.js"(exports2, module2) {
     "use strict";
     module2.exports = Namespace;
     var ReflectionObject = require_object();
@@ -13561,9 +13561,9 @@ var require_namespace = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/mapfield.js
+// node_modules/protobufjs/src/mapfield.js
 var require_mapfield = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/mapfield.js"(exports2, module2) {
+  "node_modules/protobufjs/src/mapfield.js"(exports2, module2) {
     "use strict";
     module2.exports = MapField;
     var Field2 = require_field();
@@ -13617,9 +13617,9 @@ var require_mapfield = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/method.js
+// node_modules/protobufjs/src/method.js
 var require_method = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/method.js"(exports2, module2) {
+  "node_modules/protobufjs/src/method.js"(exports2, module2) {
     "use strict";
     module2.exports = Method;
     var ReflectionObject = require_object();
@@ -13685,9 +13685,9 @@ var require_method = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/service.js
+// node_modules/protobufjs/src/service.js
 var require_service2 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/service.js"(exports2, module2) {
+  "node_modules/protobufjs/src/service.js"(exports2, module2) {
     "use strict";
     module2.exports = Service;
     var Namespace = require_namespace();
@@ -13798,9 +13798,9 @@ var require_service2 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/message.js
+// node_modules/protobufjs/src/message.js
 var require_message = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/message.js"(exports2, module2) {
+  "node_modules/protobufjs/src/message.js"(exports2, module2) {
     "use strict";
     module2.exports = Message;
     var util2 = require_minimal();
@@ -13843,9 +13843,9 @@ var require_message = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/decoder.js
+// node_modules/protobufjs/src/decoder.js
 var require_decoder = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/decoder.js"(exports2, module2) {
+  "node_modules/protobufjs/src/decoder.js"(exports2, module2) {
     "use strict";
     module2.exports = decoder;
     var Enum = require_enum2();
@@ -13898,9 +13898,9 @@ var require_decoder = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/verifier.js
+// node_modules/protobufjs/src/verifier.js
 var require_verifier = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/verifier.js"(exports2, module2) {
+  "node_modules/protobufjs/src/verifier.js"(exports2, module2) {
     "use strict";
     module2.exports = verifier;
     var Enum = require_enum2();
@@ -14003,9 +14003,9 @@ var require_verifier = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/converter.js
+// node_modules/protobufjs/src/converter.js
 var require_converter = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/converter.js"(exports2) {
+  "node_modules/protobufjs/src/converter.js"(exports2) {
     "use strict";
     var converter = exports2;
     var Enum = require_enum2();
@@ -14210,9 +14210,9 @@ var require_converter = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/wrappers.js
+// node_modules/protobufjs/src/wrappers.js
 var require_wrappers = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/wrappers.js"(exports2) {
+  "node_modules/protobufjs/src/wrappers.js"(exports2) {
     "use strict";
     var wrappers = exports2;
     var Message = require_message();
@@ -14270,9 +14270,9 @@ var require_wrappers = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/type.js
+// node_modules/protobufjs/src/type.js
 var require_type = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/type.js"(exports2, module2) {
+  "node_modules/protobufjs/src/type.js"(exports2, module2) {
     "use strict";
     module2.exports = Type;
     var Namespace = require_namespace();
@@ -14623,9 +14623,9 @@ var require_type = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/root.js
+// node_modules/protobufjs/src/root.js
 var require_root = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/root.js"(exports2, module2) {
+  "node_modules/protobufjs/src/root.js"(exports2, module2) {
     "use strict";
     module2.exports = Root;
     var Namespace = require_namespace();
@@ -14879,9 +14879,9 @@ var require_root = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/util.js
+// node_modules/protobufjs/src/util.js
 var require_util2 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/util.js"(exports2, module2) {
+  "node_modules/protobufjs/src/util.js"(exports2, module2) {
     "use strict";
     var util2 = module2.exports = require_minimal();
     var roots = require_roots();
@@ -15001,9 +15001,9 @@ var require_util2 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/types.js
+// node_modules/protobufjs/src/types.js
 var require_types2 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/types.js"(exports2) {
+  "node_modules/protobufjs/src/types.js"(exports2) {
     "use strict";
     var types = exports2;
     var util2 = require_util2();
@@ -15180,9 +15180,9 @@ var require_types2 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/field.js
+// node_modules/protobufjs/src/field.js
 var require_field = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/field.js"(exports2, module2) {
+  "node_modules/protobufjs/src/field.js"(exports2, module2) {
     "use strict";
     module2.exports = Field2;
     var ReflectionObject = require_object();
@@ -15377,9 +15377,9 @@ var require_field = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/oneof.js
+// node_modules/protobufjs/src/oneof.js
 var require_oneof = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/oneof.js"(exports2, module2) {
+  "node_modules/protobufjs/src/oneof.js"(exports2, module2) {
     "use strict";
     module2.exports = OneOf;
     var ReflectionObject = require_object();
@@ -15485,9 +15485,9 @@ var require_oneof = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/object.js
+// node_modules/protobufjs/src/object.js
 var require_object = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/object.js"(exports2, module2) {
+  "node_modules/protobufjs/src/object.js"(exports2, module2) {
     "use strict";
     module2.exports = ReflectionObject;
     ReflectionObject.className = "ReflectionObject";
@@ -15689,9 +15689,9 @@ var require_object = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/enum.js
+// node_modules/protobufjs/src/enum.js
 var require_enum2 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/enum.js"(exports2, module2) {
+  "node_modules/protobufjs/src/enum.js"(exports2, module2) {
     "use strict";
     module2.exports = Enum;
     var ReflectionObject = require_object();
@@ -15800,9 +15800,9 @@ var require_enum2 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/encoder.js
+// node_modules/protobufjs/src/encoder.js
 var require_encoder = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/encoder.js"(exports2, module2) {
+  "node_modules/protobufjs/src/encoder.js"(exports2, module2) {
     "use strict";
     module2.exports = encoder2;
     var Enum = require_enum2();
@@ -15849,9 +15849,9 @@ var require_encoder = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/index-light.js
+// node_modules/protobufjs/src/index-light.js
 var require_index_light = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/index-light.js"(exports2, module2) {
+  "node_modules/protobufjs/src/index-light.js"(exports2, module2) {
     "use strict";
     var protobuf = module2.exports = require_index_minimal();
     protobuf.build = "light";
@@ -15895,9 +15895,9 @@ var require_index_light = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/tokenize.js
+// node_modules/protobufjs/src/tokenize.js
 var require_tokenize = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/tokenize.js"(exports2, module2) {
+  "node_modules/protobufjs/src/tokenize.js"(exports2, module2) {
     "use strict";
     module2.exports = tokenize;
     var delimRe = /[\s{}=;:[\],'"()<>]/g;
@@ -16142,9 +16142,9 @@ var require_tokenize = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/parse.js
+// node_modules/protobufjs/src/parse.js
 var require_parse = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/parse.js"(exports2, module2) {
+  "node_modules/protobufjs/src/parse.js"(exports2, module2) {
     "use strict";
     module2.exports = parse3;
     parse3.filename = null;
@@ -16883,9 +16883,9 @@ var require_parse = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/common.js
+// node_modules/protobufjs/src/common.js
 var require_common = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/common.js"(exports2, module2) {
+  "node_modules/protobufjs/src/common.js"(exports2, module2) {
     "use strict";
     module2.exports = common;
     var commonRe = /\/|\./;
@@ -17215,9 +17215,9 @@ var require_common = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/index.js
+// node_modules/protobufjs/src/index.js
 var require_src = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/src/index.js"(exports2, module2) {
+  "node_modules/protobufjs/src/index.js"(exports2, module2) {
     "use strict";
     var protobuf = module2.exports = require_index_light();
     protobuf.build = "full";
@@ -17228,17 +17228,17 @@ var require_src = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/index.js
+// node_modules/protobufjs/index.js
 var require_protobufjs = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/index.js"(exports2, module2) {
+  "node_modules/protobufjs/index.js"(exports2, module2) {
     "use strict";
     module2.exports = require_src();
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/google/protobuf/descriptor.json
+// node_modules/protobufjs/google/protobuf/descriptor.json
 var require_descriptor = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/google/protobuf/descriptor.json"(exports2, module2) {
+  "node_modules/protobufjs/google/protobuf/descriptor.json"(exports2, module2) {
     module2.exports = {
       nested: {
         google: {
@@ -18624,9 +18624,9 @@ var require_descriptor = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/ext/descriptor/index.js
+// node_modules/protobufjs/ext/descriptor/index.js
 var require_descriptor2 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/ext/descriptor/index.js"(exports2, module2) {
+  "node_modules/protobufjs/ext/descriptor/index.js"(exports2, module2) {
     "use strict";
     var $protobuf = require_protobufjs();
     module2.exports = exports2 = $protobuf.descriptor = $protobuf.Root.fromJSON(require_descriptor()).lookup(".google.protobuf");
@@ -19215,9 +19215,9 @@ var require_descriptor2 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/google/protobuf/api.json
+// node_modules/protobufjs/google/protobuf/api.json
 var require_api = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/google/protobuf/api.json"(exports2, module2) {
+  "node_modules/protobufjs/google/protobuf/api.json"(exports2, module2) {
     module2.exports = {
       nested: {
         google: {
@@ -19339,9 +19339,9 @@ var require_api = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/google/protobuf/source_context.json
+// node_modules/protobufjs/google/protobuf/source_context.json
 var require_source_context = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/google/protobuf/source_context.json"(exports2, module2) {
+  "node_modules/protobufjs/google/protobuf/source_context.json"(exports2, module2) {
     module2.exports = {
       nested: {
         google: {
@@ -19365,9 +19365,9 @@ var require_source_context = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/google/protobuf/type.json
+// node_modules/protobufjs/google/protobuf/type.json
 var require_type2 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/protobufjs/google/protobuf/type.json"(exports2, module2) {
+  "node_modules/protobufjs/google/protobuf/type.json"(exports2, module2) {
     module2.exports = {
       nested: {
         google: {
@@ -19573,9 +19573,9 @@ var require_type2 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/proto-loader/build/src/util.js
+// node_modules/@grpc/proto-loader/build/src/util.js
 var require_util3 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/proto-loader/build/src/util.js"(exports2) {
+  "node_modules/@grpc/proto-loader/build/src/util.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.addCommonProtos = exports2.loadProtosWithOptionsSync = exports2.loadProtosWithOptions = void 0;
@@ -19643,9 +19643,9 @@ var require_util3 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/proto-loader/build/src/index.js
+// node_modules/@grpc/proto-loader/build/src/index.js
 var require_src2 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/proto-loader/build/src/index.js"(exports2) {
+  "node_modules/@grpc/proto-loader/build/src/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.loadFileDescriptorSetFromObject = exports2.loadFileDescriptorSetFromBuffer = exports2.fromJSON = exports2.loadSync = exports2.load = exports2.IdempotencyLevel = exports2.isAnyExtension = exports2.Long = void 0;
@@ -19831,9 +19831,9 @@ var require_src2 = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/channelz.js
+// node_modules/@grpc/grpc-js/build/src/channelz.js
 var require_channelz = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/channelz.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/channelz.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ChannelzCallTracker = exports2.ChannelzChildrenTracker = exports2.ChannelzTrace = void 0;
@@ -20401,9 +20401,9 @@ var require_channelz = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/subchannel.js
+// node_modules/@grpc/grpc-js/build/src/subchannel.js
 var require_subchannel = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/subchannel.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/subchannel.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.Subchannel = void 0;
@@ -20691,9 +20691,9 @@ var require_subchannel = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/resolver-dns.js
+// node_modules/@grpc/grpc-js/build/src/resolver-dns.js
 var require_resolver_dns = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/resolver-dns.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/resolver-dns.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.DEFAULT_PORT = void 0;
@@ -20944,9 +20944,9 @@ var require_resolver_dns = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/http_proxy.js
+// node_modules/@grpc/grpc-js/build/src/http_proxy.js
 var require_http_proxy = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/http_proxy.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/http_proxy.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.mapProxyName = mapProxyName;
@@ -21146,9 +21146,9 @@ var require_http_proxy = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/stream-decoder.js
+// node_modules/@grpc/grpc-js/build/src/stream-decoder.js
 var require_stream_decoder = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/stream-decoder.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/stream-decoder.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.StreamDecoder = void 0;
@@ -21231,9 +21231,9 @@ var require_stream_decoder = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/subchannel-call.js
+// node_modules/@grpc/grpc-js/build/src/subchannel-call.js
 var require_subchannel_call = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/subchannel-call.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/subchannel-call.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.Http2SubchannelCall = void 0;
@@ -21584,9 +21584,9 @@ var require_subchannel_call = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/call-number.js
+// node_modules/@grpc/grpc-js/build/src/call-number.js
 var require_call_number = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/call-number.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/call-number.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getNextCallNumber = getNextCallNumber;
@@ -21597,9 +21597,9 @@ var require_call_number = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/transport.js
+// node_modules/@grpc/grpc-js/build/src/transport.js
 var require_transport = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/transport.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/transport.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.Http2SubchannelConnector = void 0;
@@ -22073,9 +22073,9 @@ var require_transport = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/subchannel-pool.js
+// node_modules/@grpc/grpc-js/build/src/subchannel-pool.js
 var require_subchannel_pool = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/subchannel-pool.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/subchannel-pool.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.SubchannelPool = void 0;
@@ -22171,9 +22171,9 @@ var require_subchannel_pool = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/filter-stack.js
+// node_modules/@grpc/grpc-js/build/src/filter-stack.js
 var require_filter_stack = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/filter-stack.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/filter-stack.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.FilterStackFactory = exports2.FilterStack = void 0;
@@ -22242,9 +22242,9 @@ var require_filter_stack = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/compression-algorithms.js
+// node_modules/@grpc/grpc-js/build/src/compression-algorithms.js
 var require_compression_algorithms = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/compression-algorithms.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/compression-algorithms.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CompressionAlgorithms = void 0;
@@ -22257,9 +22257,9 @@ var require_compression_algorithms = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/filter.js
+// node_modules/@grpc/grpc-js/build/src/filter.js
 var require_filter = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/filter.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/filter.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.BaseFilter = void 0;
@@ -22284,9 +22284,9 @@ var require_filter = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/compression-filter.js
+// node_modules/@grpc/grpc-js/build/src/compression-filter.js
 var require_compression_filter = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/compression-filter.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/compression-filter.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CompressionFilterFactory = exports2.CompressionFilter = void 0;
@@ -22546,9 +22546,9 @@ var require_compression_filter = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/deadline.js
+// node_modules/@grpc/grpc-js/build/src/deadline.js
 var require_deadline = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/deadline.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/deadline.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.minDeadline = minDeadline;
@@ -22613,9 +22613,9 @@ var require_deadline = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/control-plane-status.js
+// node_modules/@grpc/grpc-js/build/src/control-plane-status.js
 var require_control_plane_status = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/control-plane-status.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/control-plane-status.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.restrictControlPlaneStatusCode = restrictControlPlaneStatusCode;
@@ -22643,9 +22643,9 @@ var require_control_plane_status = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/load-balancing-call.js
+// node_modules/@grpc/grpc-js/build/src/load-balancing-call.js
 var require_load_balancing_call = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/load-balancing-call.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/load-balancing-call.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.LoadBalancingCall = void 0;
@@ -22856,9 +22856,9 @@ var require_load_balancing_call = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/resolving-call.js
+// node_modules/@grpc/grpc-js/build/src/resolving-call.js
 var require_resolving_call = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/resolving-call.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/resolving-call.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ResolvingCall = void 0;
@@ -23103,9 +23103,9 @@ var require_resolving_call = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/retrying-call.js
+// node_modules/@grpc/grpc-js/build/src/retrying-call.js
 var require_retrying_call = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/retrying-call.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/retrying-call.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.RetryingCall = exports2.MessageBufferTracker = exports2.RetryThrottler = void 0;
@@ -23666,9 +23666,9 @@ var require_retrying_call = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/subchannel-interface.js
+// node_modules/@grpc/grpc-js/build/src/subchannel-interface.js
 var require_subchannel_interface = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/subchannel-interface.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/subchannel-interface.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.BaseSubchannelWrapper = void 0;
@@ -23714,9 +23714,9 @@ var require_subchannel_interface = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/internal-channel.js
+// node_modules/@grpc/grpc-js/build/src/internal-channel.js
 var require_internal_channel = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/internal-channel.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/internal-channel.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.InternalChannel = void 0;
@@ -24168,9 +24168,9 @@ var require_internal_channel = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/channel.js
+// node_modules/@grpc/grpc-js/build/src/channel.js
 var require_channel = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/channel.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/channel.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ChannelImplementation = void 0;
@@ -24225,9 +24225,9 @@ var require_channel = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/server-call.js
+// node_modules/@grpc/grpc-js/build/src/server-call.js
 var require_server_call = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/server-call.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/server-call.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.Http2ServerCallStream = exports2.ServerDuplexStreamImpl = exports2.ServerWritableStreamImpl = exports2.ServerReadableStreamImpl = exports2.ServerUnaryCallImpl = void 0;
@@ -24858,9 +24858,9 @@ var require_server_call = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/server-credentials.js
+// node_modules/@grpc/grpc-js/build/src/server-credentials.js
 var require_server_credentials = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/server-credentials.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/server-credentials.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ServerCredentials = void 0;
@@ -24928,9 +24928,9 @@ var require_server_credentials = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/server.js
+// node_modules/@grpc/grpc-js/build/src/server.js
 var require_server = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/server.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/server.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.Server = void 0;
@@ -25733,9 +25733,9 @@ var require_server = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/status-builder.js
+// node_modules/@grpc/grpc-js/build/src/status-builder.js
 var require_status_builder = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/status-builder.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/status-builder.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.StatusBuilder = void 0;
@@ -25787,9 +25787,9 @@ var require_status_builder = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/duration.js
+// node_modules/@grpc/grpc-js/build/src/duration.js
 var require_duration = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/duration.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/duration.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.msToDuration = msToDuration;
@@ -25810,9 +25810,9 @@ var require_duration = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/load-balancer-outlier-detection.js
+// node_modules/@grpc/grpc-js/build/src/load-balancer-outlier-detection.js
 var require_load_balancer_outlier_detection = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/load-balancer-outlier-detection.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/load-balancer-outlier-detection.js"(exports2) {
     "use strict";
     var _a4;
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -26348,9 +26348,9 @@ var require_load_balancer_outlier_detection = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/experimental.js
+// node_modules/@grpc/grpc-js/build/src/experimental.js
 var require_experimental = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/experimental.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/experimental.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.OutlierDetectionLoadBalancingConfig = exports2.BaseSubchannelWrapper = exports2.registerAdminService = exports2.FilterStackFactory = exports2.BaseFilter = exports2.PickResultType = exports2.QueuePicker = exports2.UnavailablePicker = exports2.ChildLoadBalancerHandler = exports2.subchannelAddressToString = exports2.validateLoadBalancingConfig = exports2.getFirstUsableConfig = exports2.registerLoadBalancerType = exports2.createChildChannelControlHelper = exports2.BackoffTimeout = exports2.durationToMs = exports2.uriToString = exports2.createResolver = exports2.registerResolver = exports2.log = exports2.trace = void 0;
@@ -26434,9 +26434,9 @@ var require_experimental = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/resolver-uds.js
+// node_modules/@grpc/grpc-js/build/src/resolver-uds.js
 var require_resolver_uds = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/resolver-uds.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/resolver-uds.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.setup = setup;
@@ -26472,9 +26472,9 @@ var require_resolver_uds = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/resolver-ip.js
+// node_modules/@grpc/grpc-js/build/src/resolver-ip.js
 var require_resolver_ip = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/resolver-ip.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/resolver-ip.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.setup = setup;
@@ -26561,9 +26561,9 @@ var require_resolver_ip = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/load-balancer-pick-first.js
+// node_modules/@grpc/grpc-js/build/src/load-balancer-pick-first.js
 var require_load_balancer_pick_first = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/load-balancer-pick-first.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/load-balancer-pick-first.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.PickFirstLoadBalancer = exports2.PickFirstLoadBalancingConfig = void 0;
@@ -26862,9 +26862,9 @@ var require_load_balancer_pick_first = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/load-balancer-round-robin.js
+// node_modules/@grpc/grpc-js/build/src/load-balancer-round-robin.js
 var require_load_balancer_round_robin = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/load-balancer-round-robin.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/load-balancer-round-robin.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.RoundRobinLoadBalancer = void 0;
@@ -27015,9 +27015,9 @@ var require_load_balancer_round_robin = __commonJS({
   }
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/index.js
+// node_modules/@grpc/grpc-js/build/src/index.js
 var require_src3 = __commonJS({
-  "../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@grpc/grpc-js/build/src/index.js"(exports2) {
+  "node_modules/@grpc/grpc-js/build/src/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.experimental = exports2.addAdminServicesToServer = exports2.getChannelzHandlers = exports2.getChannelzServiceDefinition = exports2.InterceptorConfigurationError = exports2.InterceptingCall = exports2.RequesterBuilder = exports2.ListenerBuilder = exports2.StatusBuilder = exports2.getClientChannel = exports2.ServerCredentials = exports2.Server = exports2.setLogVerbosity = exports2.setLogger = exports2.load = exports2.loadObject = exports2.CallCredentials = exports2.ChannelCredentials = exports2.waitForClientReady = exports2.closeClient = exports2.Channel = exports2.makeGenericClientConstructor = exports2.makeClientConstructor = exports2.loadPackageDefinition = exports2.Client = exports2.compressionAlgorithms = exports2.propagate = exports2.connectivityState = exports2.status = exports2.logVerbosity = exports2.Metadata = exports2.credentials = void 0;
@@ -27188,7 +27188,7 @@ __export(index_exports, {
 });
 module.exports = __toCommonJS(index_exports);
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v3/helpers/util.js
+// node_modules/zod/v3/helpers/util.js
 var util;
 (function(util2) {
   util2.assertEqual = (_) => {
@@ -27322,7 +27322,7 @@ var getParsedType = (data) => {
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v3/ZodError.js
+// node_modules/zod/v3/ZodError.js
 var ZodIssueCode = util.arrayToEnum([
   "invalid_type",
   "invalid_literal",
@@ -27451,7 +27451,7 @@ ZodError.create = (issues) => {
   return error62;
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v3/locales/en.js
+// node_modules/zod/v3/locales/en.js
 var errorMap = (issue2, _ctx) => {
   let message;
   switch (issue2.code) {
@@ -27554,13 +27554,13 @@ var errorMap = (issue2, _ctx) => {
 };
 var en_default = errorMap;
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v3/errors.js
+// node_modules/zod/v3/errors.js
 var overrideErrorMap = en_default;
 function getErrorMap() {
   return overrideErrorMap;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v3/helpers/parseUtil.js
+// node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
   const { data, path: path12, errorMaps, issueData } = params;
   const fullPath = [...path12, ...issueData.path || []];
@@ -27669,14 +27669,14 @@ var isDirty = (x) => x.status === "dirty";
 var isValid = (x) => x.status === "valid";
 var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v3/helpers/errorUtil.js
+// node_modules/zod/v3/helpers/errorUtil.js
 var errorUtil;
 (function(errorUtil2) {
   errorUtil2.errToObj = (message) => typeof message === "string" ? { message } : message || {};
   errorUtil2.toString = (message) => typeof message === "string" ? message : message?.message;
 })(errorUtil || (errorUtil = {}));
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v3/types.js
+// node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
   constructor(parent, value, path12, key) {
     this._cachedPath = [];
@@ -31083,7 +31083,7 @@ var nullableType = ZodNullable.create;
 var preprocessType = ZodEffects.createWithPreprocess;
 var pipelineType = ZodPipeline.create;
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/index.js
+// node_modules/zod/v4/core/index.js
 var core_exports2 = {};
 __export(core_exports2, {
   $ZodAny: () => $ZodAny,
@@ -31400,7 +31400,7 @@ __export(core_exports2, {
   withParser: () => withParser
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/util.js
+// node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -32256,7 +32256,7 @@ function constantCatch(value) {
   return fn;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/core.js
+// node_modules/zod/v4/core/core.js
 var _a;
 var NEVER = /* @__PURE__ */ Object.freeze({
   status: "aborted"
@@ -32378,7 +32378,7 @@ function config(newConfig) {
   return globalConfig;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/errors.js
+// node_modules/zod/v4/core/errors.js
 function _getMessage() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -32570,7 +32570,7 @@ function prettifyError(error62) {
   return lines.join("\n");
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/parse.js
+// node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -32730,7 +32730,7 @@ var _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
 };
 var safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync($ZodRealError);
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/regexes.js
+// node_modules/zod/v4/core/regexes.js
 var regexes_exports = {};
 __export(regexes_exports, {
   anyString: () => anyString,
@@ -32902,7 +32902,7 @@ var sha512_hex = /^[0-9a-fA-F]{128}$/;
 var sha512_base64 = /* @__PURE__ */ fixedBase64(86, "==");
 var sha512_base64url = /* @__PURE__ */ fixedBase64url(86);
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/checks.js
+// node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a4;
   inst._zod ?? (inst._zod = {});
@@ -33378,7 +33378,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/doc.js
+// node_modules/zod/v4/core/doc.js
 var Doc = class {
   constructor(args = [], closed = {}) {
     this.content = [];
@@ -33419,14 +33419,14 @@ ${content.join("\n")}
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/versions.js
+// node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 6,
   patch: 7
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/schemas.js
+// node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a4;
   inst ?? (inst = {});
@@ -35868,7 +35868,7 @@ function handleRefineResult(result, payload, input2, inst) {
   }
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/memoizer.js
+// node_modules/zod/v4/core/memoizer.js
 var $ZodCyclicError = class extends Error {
   constructor() {
     super(`Cannot parse a reference cycle that closes through a transform`);
@@ -36145,7 +36145,7 @@ function isBackEdge(ctx, value) {
   return backEdges !== void 0 && isRef(value) && backEdges.has(value);
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/index.js
+// node_modules/zod/v4/locales/index.js
 var locales_exports = {};
 __export(locales_exports, {
   ar: () => ar_default,
@@ -36213,7 +36213,7 @@ __export(locales_exports, {
   zhTW: () => zh_TW_default
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ar.js
+// node_modules/zod/v4/locales/ar.js
 var error = () => {
   const Sizable = {
     string: { unit: "\u062D\u0631\u0641", verb: "\u0623\u0646 \u064A\u062D\u0648\u064A" },
@@ -36325,7 +36325,7 @@ function ar_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/az.js
+// node_modules/zod/v4/locales/az.js
 var error2 = () => {
   const Sizable = {
     string: { unit: "simvol", verb: "olmal\u0131d\u0131r" },
@@ -36436,7 +36436,7 @@ function az_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/be.js
+// node_modules/zod/v4/locales/be.js
 function getBelarusianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -36605,7 +36605,7 @@ function be_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/bg.js
+// node_modules/zod/v4/locales/bg.js
 var error4 = () => {
   const Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0430", verb: "\u0434\u0430 \u0441\u044A\u0434\u044A\u0440\u0436\u0430" },
@@ -36731,7 +36731,7 @@ function bg_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/bn.js
+// node_modules/zod/v4/locales/bn.js
 var error5 = () => {
   const Sizable = {
     string: { unit: "\u0985\u0995\u09CD\u09B7\u09B0", verb: "\u09A5\u09BE\u0995\u09A4\u09C7 \u09B9\u09AC\u09C7" },
@@ -36845,7 +36845,7 @@ function bn_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ca.js
+// node_modules/zod/v4/locales/ca.js
 var error6 = () => {
   const Sizable = {
     string: { unit: "car\xE0cters", verb: "contenir" },
@@ -36959,7 +36959,7 @@ function ca_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ckb.js
+// node_modules/zod/v4/locales/ckb.js
 var error7 = () => {
   const Sizable = {
     string: { unit: "\u067E\u06CC\u062A", verb: "\u0628\u06CE\u062A" },
@@ -37092,7 +37092,7 @@ function ckb_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/cs.js
+// node_modules/zod/v4/locales/cs.js
 var error8 = () => {
   const Sizable = {
     string: { unit: "znak\u016F", verb: "m\xEDt" },
@@ -37209,7 +37209,7 @@ function cs_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/da.js
+// node_modules/zod/v4/locales/da.js
 var error9 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "havde" },
@@ -37330,7 +37330,7 @@ function da_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/de.js
+// node_modules/zod/v4/locales/de.js
 var error10 = () => {
   const Sizable = {
     string: { unit: "Zeichen", verb: "zu haben" },
@@ -37444,7 +37444,7 @@ function de_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/el.js
+// node_modules/zod/v4/locales/el.js
 var error11 = () => {
   const Sizable = {
     string: { unit: "\u03C7\u03B1\u03C1\u03B1\u03BA\u03C4\u03AE\u03C1\u03B5\u03C2", verb: "\u03BD\u03B1 \u03AD\u03C7\u03B5\u03B9" },
@@ -37557,7 +37557,7 @@ function el_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/en.js
+// node_modules/zod/v4/locales/en.js
 var error12 = () => {
   const Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -37682,7 +37682,7 @@ function en_default2() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/eo.js
+// node_modules/zod/v4/locales/eo.js
 var error13 = () => {
   const Sizable = {
     string: { unit: "karaktrojn", verb: "havi" },
@@ -37797,7 +37797,7 @@ function eo_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/es.js
+// node_modules/zod/v4/locales/es.js
 var error14 = () => {
   const Sizable = {
     string: { unit: "caracteres", verb: "tener" },
@@ -37934,7 +37934,7 @@ function es_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/fa.js
+// node_modules/zod/v4/locales/fa.js
 var error15 = () => {
   const Sizable = {
     string: { unit: "\u06A9\u0627\u0631\u0627\u06A9\u062A\u0631", verb: "\u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F" },
@@ -38054,7 +38054,7 @@ function fa_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/fi.js
+// node_modules/zod/v4/locales/fi.js
 var error16 = () => {
   const Sizable = {
     string: { unit: "merkki\xE4", subject: "merkkijonon" },
@@ -38172,7 +38172,7 @@ function fi_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/fr.js
+// node_modules/zod/v4/locales/fr.js
 var error17 = () => {
   const Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -38302,7 +38302,7 @@ function fr_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/fr-CA.js
+// node_modules/zod/v4/locales/fr-CA.js
 var error18 = () => {
   const Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -38415,7 +38415,7 @@ function fr_CA_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/gu.js
+// node_modules/zod/v4/locales/gu.js
 var error19 = () => {
   const Sizable = {
     string: { unit: "\u0A85\u0A95\u0ACD\u0AB7\u0AB0", verb: "\u0AB9\u0ACB\u0AB5\u0ABE \u0A9C\u0ACB\u0A88\u0A8F" },
@@ -38529,7 +38529,7 @@ function gu_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/he.js
+// node_modules/zod/v4/locales/he.js
 var error20 = () => {
   const TypeNames = {
     string: { label: "\u05DE\u05D7\u05E8\u05D5\u05D6\u05EA", gender: "f" },
@@ -38731,7 +38731,7 @@ function he_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/hi.js
+// node_modules/zod/v4/locales/hi.js
 var error21 = () => {
   const Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0930\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F" },
@@ -38843,7 +38843,7 @@ function hi_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/hr.js
+// node_modules/zod/v4/locales/hr.js
 var error22 = () => {
   const Sizable = {
     string: { unit: "znakova", verb: "imati" },
@@ -38970,7 +38970,7 @@ function hr_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/hu.js
+// node_modules/zod/v4/locales/hu.js
 var error23 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "legyen" },
@@ -39084,7 +39084,7 @@ function hu_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/hy.js
+// node_modules/zod/v4/locales/hy.js
 function getArmenianPlural(count, one, many) {
   return Math.abs(count) === 1 ? one : many;
 }
@@ -39243,7 +39243,7 @@ function hy_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/id.js
+// node_modules/zod/v4/locales/id.js
 var error25 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "memiliki" },
@@ -39355,7 +39355,7 @@ function id_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/is.js
+// node_modules/zod/v4/locales/is.js
 var error26 = () => {
   const Sizable = {
     string: { unit: "stafi", verb: "a\xF0 hafa" },
@@ -39470,7 +39470,7 @@ function is_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/it.js
+// node_modules/zod/v4/locales/it.js
 var error27 = () => {
   const Sizable = {
     string: { unit: "caratteri", verb: "avere" },
@@ -39584,7 +39584,7 @@ function it_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ja.js
+// node_modules/zod/v4/locales/ja.js
 var error28 = () => {
   const Sizable = {
     string: { unit: "\u6587\u5B57", verb: "\u3067\u3042\u308B" },
@@ -39697,7 +39697,7 @@ function ja_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ka.js
+// node_modules/zod/v4/locales/ka.js
 var error29 = () => {
   const Sizable = {
     string: { unit: "\u10E1\u10D8\u10DB\u10D1\u10DD\u10DA\u10DD", verb: "\u10E3\u10DC\u10D3\u10D0 \u10E8\u10D4\u10D8\u10EA\u10D0\u10D5\u10D3\u10D4\u10E1" },
@@ -39815,7 +39815,7 @@ function ka_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/km.js
+// node_modules/zod/v4/locales/km.js
 var error30 = () => {
   const Sizable = {
     string: { unit: "\u178F\u17BD\u17A2\u1780\u17D2\u179F\u179A", verb: "\u1782\u17BD\u179A\u1798\u17B6\u1793" },
@@ -39931,12 +39931,12 @@ function km_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/kh.js
+// node_modules/zod/v4/locales/kh.js
 function kh_default() {
   return km_default();
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/kn.js
+// node_modules/zod/v4/locales/kn.js
 var error31 = () => {
   const Sizable = {
     string: { unit: "\u0C85\u0C95\u0CCD\u0CB7\u0CB0\u0C97\u0CB3\u0CC1", verb: "\u0CB9\u0CCA\u0C82\u0CA6\u0CB2\u0CC1" },
@@ -40052,7 +40052,7 @@ function kn_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ko.js
+// node_modules/zod/v4/locales/ko.js
 var error32 = () => {
   const Sizable = {
     string: { unit: "\uBB38\uC790", verb: "to have" },
@@ -40169,7 +40169,7 @@ function ko_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/lt.js
+// node_modules/zod/v4/locales/lt.js
 var capitalizeFirstCharacter = (text) => {
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
@@ -40377,7 +40377,7 @@ function lt_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/mk.js
+// node_modules/zod/v4/locales/mk.js
 var error34 = () => {
   const Sizable = {
     string: { unit: "\u0437\u043D\u0430\u0446\u0438", verb: "\u0434\u0430 \u0438\u043C\u0430\u0430\u0442" },
@@ -40492,7 +40492,7 @@ function mk_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ms.js
+// node_modules/zod/v4/locales/ms.js
 var error35 = () => {
   const Sizable = {
     string: { unit: "aksara", verb: "mempunyai" },
@@ -40605,7 +40605,7 @@ function ms_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ne.js
+// node_modules/zod/v4/locales/ne.js
 var error36 = () => {
   const Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0939\u0941\u0928\u0941\u092A\u0930\u094D\u091B" },
@@ -40717,7 +40717,7 @@ function ne_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/nl.js
+// node_modules/zod/v4/locales/nl.js
 var error37 = () => {
   const Sizable = {
     string: { unit: "tekens", verb: "heeft" },
@@ -40833,7 +40833,7 @@ function nl_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/nn.js
+// node_modules/zod/v4/locales/nn.js
 var error38 = () => {
   const Sizable = {
     string: { unit: "teikn", verb: "\xE5 ha" },
@@ -40947,7 +40947,7 @@ function nn_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/no.js
+// node_modules/zod/v4/locales/no.js
 var error39 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "\xE5 ha" },
@@ -41061,7 +41061,7 @@ function no_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ota.js
+// node_modules/zod/v4/locales/ota.js
 var error40 = () => {
   const Sizable = {
     string: { unit: "harf", verb: "olmal\u0131d\u0131r" },
@@ -41176,7 +41176,7 @@ function ota_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ps.js
+// node_modules/zod/v4/locales/ps.js
 var error41 = () => {
   const Sizable = {
     string: { unit: "\u062A\u0648\u06A9\u064A", verb: "\u0648\u0644\u0631\u064A" },
@@ -41296,7 +41296,7 @@ function ps_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/pl.js
+// node_modules/zod/v4/locales/pl.js
 var error42 = () => {
   const Sizable = {
     string: { unit: "znak\xF3w", verb: "mie\u0107" },
@@ -41411,7 +41411,7 @@ function pl_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/pt.js
+// node_modules/zod/v4/locales/pt.js
 var error43 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -41555,7 +41555,7 @@ function pt_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/pt-BR.js
+// node_modules/zod/v4/locales/pt-BR.js
 var error44 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -41700,7 +41700,7 @@ function pt_BR_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ro.js
+// node_modules/zod/v4/locales/ro.js
 var error45 = () => {
   const Sizable = {
     string: { unit: "caractere", verb: "s\u0103 aib\u0103" },
@@ -41823,7 +41823,7 @@ function ro_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ru.js
+// node_modules/zod/v4/locales/ru.js
 function getRussianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -41992,7 +41992,7 @@ function ru_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/sk.js
+// node_modules/zod/v4/locales/sk.js
 var error47 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "ma\u0165" },
@@ -42109,7 +42109,7 @@ function sk_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/sl.js
+// node_modules/zod/v4/locales/sl.js
 var error48 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "imeti" },
@@ -42224,7 +42224,7 @@ function sl_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/sv.js
+// node_modules/zod/v4/locales/sv.js
 var error49 = () => {
   const Sizable = {
     string: { unit: "tecken", verb: "att ha" },
@@ -42340,7 +42340,7 @@ function sv_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ta.js
+// node_modules/zod/v4/locales/ta.js
 var error50 = () => {
   const Sizable = {
     string: { unit: "\u0B8E\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BCD\u0B95\u0BB3\u0BCD", verb: "\u0B95\u0BCA\u0BA3\u0BCD\u0B9F\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD" },
@@ -42456,7 +42456,7 @@ function ta_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/tg.js
+// node_modules/zod/v4/locales/tg.js
 var error51 = () => {
   const Sizable = {
     string: { unit: "\u0430\u043B\u043E\u043C\u0430\u0442", verb: "\u0434\u043E\u0448\u0442\u0430 \u0431\u043E\u0448\u0430\u0434" },
@@ -42573,7 +42573,7 @@ function tg_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/th.js
+// node_modules/zod/v4/locales/th.js
 var error52 = () => {
   const Sizable = {
     string: { unit: "\u0E15\u0E31\u0E27\u0E2D\u0E31\u0E01\u0E29\u0E23", verb: "\u0E04\u0E27\u0E23\u0E21\u0E35" },
@@ -42689,7 +42689,7 @@ function th_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/tk.js
+// node_modules/zod/v4/locales/tk.js
 var error53 = () => {
   const Sizable = {
     string: { unit: "simwol", verb: "bolmaly" },
@@ -42797,7 +42797,7 @@ function tk_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/tr.js
+// node_modules/zod/v4/locales/tr.js
 var error54 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "olmal\u0131" },
@@ -42908,7 +42908,7 @@ function tr_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/uk.js
+// node_modules/zod/v4/locales/uk.js
 var error55 = () => {
   const Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0456\u0432", verb: "\u043C\u0430\u0442\u0438\u043C\u0435" },
@@ -43022,12 +43022,12 @@ function uk_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ua.js
+// node_modules/zod/v4/locales/ua.js
 function ua_default() {
   return uk_default();
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/ur.js
+// node_modules/zod/v4/locales/ur.js
 var error56 = () => {
   const Sizable = {
     string: { unit: "\u062D\u0631\u0648\u0641", verb: "\u06C1\u0648\u0646\u0627" },
@@ -43143,7 +43143,7 @@ function ur_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/uz.js
+// node_modules/zod/v4/locales/uz.js
 var error57 = () => {
   const Sizable = {
     string: { unit: "belgi", verb: "bo\u2018lishi kerak" },
@@ -43257,7 +43257,7 @@ function uz_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/vi.js
+// node_modules/zod/v4/locales/vi.js
 var error58 = () => {
   const Sizable = {
     string: { unit: "k\xFD t\u1EF1", verb: "c\xF3" },
@@ -43371,7 +43371,7 @@ function vi_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/zh-CN.js
+// node_modules/zod/v4/locales/zh-CN.js
 var error59 = () => {
   const Sizable = {
     string: { unit: "\u5B57\u7B26", verb: "\u5305\u542B" },
@@ -43486,7 +43486,7 @@ function zh_CN_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/zh-TW.js
+// node_modules/zod/v4/locales/zh-TW.js
 var error60 = () => {
   const Sizable = {
     string: { unit: "\u5B57\u5143", verb: "\u64C1\u6709" },
@@ -43599,7 +43599,7 @@ function zh_TW_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/locales/yo.js
+// node_modules/zod/v4/locales/yo.js
 var error61 = () => {
   const Sizable = {
     string: { unit: "\xE0mi", verb: "n\xED" },
@@ -43712,7 +43712,7 @@ function yo_default() {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/registries.js
+// node_modules/zod/v4/core/registries.js
 var _a2;
 var $output = /* @__PURE__ */ Symbol("ZodOutput");
 var $input = /* @__PURE__ */ Symbol("ZodInput");
@@ -43762,7 +43762,7 @@ function registry() {
 (_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/compile.js
+// node_modules/zod/v4/core/compile.js
 var INVALID2 = /* @__PURE__ */ Symbol.for("zod.compile.invalid");
 var FALLBACK_FLAG = /* @__PURE__ */ Symbol.for("zod.compile.fallback");
 var ZodCompileAsyncError = class extends Error {
@@ -45372,7 +45372,7 @@ function generateTransformCheck(doc3, ctx, schema, accessor) {
   return accessor;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/api.js
+// node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -46431,7 +46431,7 @@ function _stringFormat(Class2, format, fnOrRegex, _params = {}) {
   return inst;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/to-json-schema.js
+// node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
@@ -46961,7 +46961,7 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
   return finalize(ctx, schema);
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/json-schema-processors.js
+// node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin = (agg, key, value) => {
   if (agg[key] === void 0 || value > agg[key])
     agg[key] = value;
@@ -47709,7 +47709,7 @@ function toJSONSchema(input2, params) {
   return finalize(ctx, input2);
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/json-schema-generator.js
+// node_modules/zod/v4/core/json-schema-generator.js
 var JSONSchemaGenerator = class {
   /** @deprecated Access via ctx instead */
   get metadataRegistry() {
@@ -47787,10 +47787,10 @@ var JSONSchemaGenerator = class {
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/json-schema.js
+// node_modules/zod/v4/core/json-schema.js
 var json_schema_exports = {};
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/mini/schemas.js
+// node_modules/zod/v4/mini/schemas.js
 var ZodMiniType = /* @__PURE__ */ $constructor("ZodMiniType", (inst, def) => {
   if (!inst._zod)
     throw new Error("Uninitialized schema in ZodMiniType.");
@@ -47856,7 +47856,7 @@ function object(shape, params) {
   return new ZodMiniObject(def);
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/core/visit.js
+// node_modules/zod/v4/core/visit.js
 var RESOLVING = /* @__PURE__ */ Symbol("z.visit/resolving");
 function visit(schema, fnOrHandlers) {
   const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node2, rewritten) => {
@@ -48011,7 +48011,7 @@ function visit(schema, fnOrHandlers) {
   return run3(schema);
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
 function isZ4Schema(s) {
   const schema = s;
   return !!schema._zod;
@@ -48171,7 +48171,7 @@ function getLiteralValue(schema) {
   return void 0;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/classic/external.js
+// node_modules/zod/v4/classic/external.js
 var external_exports = {};
 __export(external_exports, {
   $brand: () => $brand,
@@ -48434,7 +48434,7 @@ __export(external_exports, {
   xor: () => xor
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/classic/schemas.js
+// node_modules/zod/v4/classic/schemas.js
 var schemas_exports2 = {};
 __export(schemas_exports2, {
   ZodAny: () => ZodAny2,
@@ -48615,7 +48615,7 @@ __export(schemas_exports2, {
   xor: () => xor
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/classic/checks.js
+// node_modules/zod/v4/classic/checks.js
 var checks_exports2 = {};
 __export(checks_exports2, {
   endsWith: () => _endsWith,
@@ -48650,7 +48650,7 @@ __export(checks_exports2, {
   uppercase: () => _uppercase
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/classic/errors.js
+// node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod(proto, key, make) {
   Object.defineProperty(proto, key, {
@@ -48696,7 +48696,7 @@ var ZodRealError = /* @__PURE__ */ $constructor("ZodError", initializer2, void 0
   Parent: Error
 });
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/classic/parse.js
+// node_modules/zod/v4/classic/parse.js
 var parse2 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse3 = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -48710,7 +48710,7 @@ var safeDecode2 = /* @__PURE__ */ _safeDecode(ZodRealError);
 var safeEncodeAsync2 = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 var safeDecodeAsync2 = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/classic/schemas.js
+// node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale() {
   if (!globalConfig.localeError)
     config(en_default2());
@@ -50175,7 +50175,7 @@ function preprocess(fn, schema) {
   });
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/classic/compat.js
+// node_modules/zod/v4/classic/compat.js
 var ZodIssueCode2 = {
   invalid_type: "invalid_type",
   too_big: "too_big",
@@ -50201,7 +50201,7 @@ var ZodFirstPartyTypeKind2;
 /* @__PURE__ */ (function(ZodFirstPartyTypeKind3) {
 })(ZodFirstPartyTypeKind2 || (ZodFirstPartyTypeKind2 = {}));
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/classic/iso.js
+// node_modules/zod/v4/classic/iso.js
 var iso_exports2 = {};
 __export(iso_exports2, {
   ZodISODate: () => ZodISODate,
@@ -50226,7 +50226,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/classic/from-json-schema.js
+// node_modules/zod/v4/classic/from-json-schema.js
 var z = {
   ...schemas_exports2,
   ...checks_exports2,
@@ -50959,7 +50959,7 @@ function fromJSONSchema(schema, params) {
   return convertSchema(normalized, ctx);
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/classic/deep-partial.js
+// node_modules/zod/v4/classic/deep-partial.js
 function deepPartial(schema) {
   return visit(schema, {
     object: (s) => s.partial(),
@@ -50971,7 +50971,7 @@ function deepPartial(schema) {
   });
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/classic/in-out.js
+// node_modules/zod/v4/classic/in-out.js
 function withChecks(side, checks) {
   if (!checks?.length)
     return side;
@@ -51001,7 +51001,7 @@ function output(schema) {
   });
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod/v4/classic/coerce.js
+// node_modules/zod/v4/classic/coerce.js
 var coerce_exports2 = {};
 __export(coerce_exports2, {
   bigint: () => bigint3,
@@ -51026,7 +51026,7 @@ function date4(params) {
   return _coercedDate(ZodDate2, params);
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
 var LATEST_PROTOCOL_VERSION = "2025-11-25";
 var SUPPORTED_PROTOCOL_VERSIONS = [LATEST_PROTOCOL_VERSION, "2025-06-18", "2025-03-26", "2024-11-05", "2024-10-07"];
 var RELATED_TASK_META_KEY = "io.modelcontextprotocol/related-task";
@@ -52557,12 +52557,12 @@ var UrlElicitationRequiredError = class extends McpError {
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
 function isTerminal(status) {
   return status === "completed" || status === "failed" || status === "cancelled";
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/Options.js
+// node_modules/zod-to-json-schema/dist/esm/Options.js
 var ignoreOverride = /* @__PURE__ */ Symbol("Let zodToJsonSchema decide on which parser to use");
 var defaultOptions = {
   name: void 0,
@@ -52596,7 +52596,7 @@ var getDefaultOptions = (options2) => typeof options2 === "string" ? {
   ...options2
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/Refs.js
+// node_modules/zod-to-json-schema/dist/esm/Refs.js
 var getRefs = (options2) => {
   const _options = getDefaultOptions(options2);
   const currentPath = _options.name !== void 0 ? [..._options.basePath, _options.definitionPath, _options.name] : _options.basePath;
@@ -52617,7 +52617,7 @@ var getRefs = (options2) => {
   };
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/errorMessages.js
+// node_modules/zod-to-json-schema/dist/esm/errorMessages.js
 function addErrorMessage(res, key, errorMessage, refs2) {
   if (!refs2?.errorMessages)
     return;
@@ -52633,7 +52633,7 @@ function setResponseValueAndErrors(res, key, value, errorMessage, refs2) {
   addErrorMessage(res, key, errorMessage, refs2);
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
+// node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
 var getRelativePath = (pathA, pathB) => {
   let i = 0;
   for (; i < pathA.length && i < pathB.length; i++) {
@@ -52643,7 +52643,7 @@ var getRelativePath = (pathA, pathB) => {
   return [(pathA.length - i).toString(), ...pathB.slice(i)].join("/");
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/any.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/any.js
 function parseAnyDef(refs2) {
   if (refs2.target !== "openAi") {
     return {};
@@ -52659,7 +52659,7 @@ function parseAnyDef(refs2) {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/array.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/array.js
 function parseArrayDef(def, refs2) {
   const res = {
     type: "array"
@@ -52683,7 +52683,7 @@ function parseArrayDef(def, refs2) {
   return res;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/bigint.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/bigint.js
 function parseBigintDef(def, refs2) {
   const res = {
     type: "integer",
@@ -52729,24 +52729,24 @@ function parseBigintDef(def, refs2) {
   return res;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/boolean.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/boolean.js
 function parseBooleanDef() {
   return {
     type: "boolean"
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/branded.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/branded.js
 function parseBrandedDef(_def, refs2) {
   return parseDef(_def.type._def, refs2);
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/catch.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/catch.js
 var parseCatchDef = (def, refs2) => {
   return parseDef(def.innerType._def, refs2);
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/date.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/date.js
 function parseDateDef(def, refs2, overrideDateStrategy) {
   const strategy = overrideDateStrategy ?? refs2.dateStrategy;
   if (Array.isArray(strategy)) {
@@ -52805,7 +52805,7 @@ var integerDateParser = (def, refs2) => {
   return res;
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/default.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/default.js
 function parseDefaultDef(_def, refs2) {
   return {
     ...parseDef(_def.innerType._def, refs2),
@@ -52813,12 +52813,12 @@ function parseDefaultDef(_def, refs2) {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/effects.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/effects.js
 function parseEffectsDef(_def, refs2) {
   return refs2.effectStrategy === "input" ? parseDef(_def.schema._def, refs2) : parseAnyDef(refs2);
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/enum.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/enum.js
 function parseEnumDef(def) {
   return {
     type: "string",
@@ -52826,7 +52826,7 @@ function parseEnumDef(def) {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/intersection.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/intersection.js
 var isJsonSchema7AllOfType = (type) => {
   if ("type" in type && type.type === "string")
     return false;
@@ -52868,7 +52868,7 @@ function parseIntersectionDef(def, refs2) {
   } : void 0;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/literal.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/literal.js
 function parseLiteralDef(def, refs2) {
   const parsedType2 = typeof def.value;
   if (parsedType2 !== "bigint" && parsedType2 !== "number" && parsedType2 !== "boolean" && parsedType2 !== "string") {
@@ -52888,7 +52888,7 @@ function parseLiteralDef(def, refs2) {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/string.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/string.js
 var emojiRegex2 = void 0;
 var zodPatterns = {
   /**
@@ -53213,7 +53213,7 @@ function stringifyRegExpWithFlags(regex, refs2) {
   return pattern;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/record.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/record.js
 function parseRecordDef(def, refs2) {
   if (refs2.target === "openAi") {
     console.warn("Warning: OpenAI may not support records in schemas! Try an array of key-value pairs instead.");
@@ -53265,7 +53265,7 @@ function parseRecordDef(def, refs2) {
   return schema;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/map.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/map.js
 function parseMapDef(def, refs2) {
   if (refs2.mapStrategy === "record") {
     return parseRecordDef(def, refs2);
@@ -53290,7 +53290,7 @@ function parseMapDef(def, refs2) {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
 function parseNativeEnumDef(def) {
   const object3 = def.values;
   const actualKeys = Object.keys(def.values).filter((key) => {
@@ -53304,7 +53304,7 @@ function parseNativeEnumDef(def) {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/never.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/never.js
 function parseNeverDef(refs2) {
   return refs2.target === "openAi" ? void 0 : {
     not: parseAnyDef({
@@ -53314,7 +53314,7 @@ function parseNeverDef(refs2) {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/null.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/null.js
 function parseNullDef(refs2) {
   return refs2.target === "openApi3" ? {
     enum: ["null"],
@@ -53324,7 +53324,7 @@ function parseNullDef(refs2) {
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/union.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/union.js
 var primitiveMappings = {
   ZodString: "string",
   ZodNumber: "number",
@@ -53392,7 +53392,7 @@ var asAnyOf = (def, refs2) => {
   return anyOf.length ? { anyOf } : void 0;
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js
 function parseNullableDef(def, refs2) {
   if (["ZodString", "ZodNumber", "ZodBigInt", "ZodBoolean", "ZodNull"].includes(def.innerType._def.typeName) && (!def.innerType._def.checks || !def.innerType._def.checks.length)) {
     if (refs2.target === "openApi3") {
@@ -53424,7 +53424,7 @@ function parseNullableDef(def, refs2) {
   return base && { anyOf: [base, { type: "null" }] };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/number.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/number.js
 function parseNumberDef(def, refs2) {
   const res = {
     type: "number"
@@ -53473,7 +53473,7 @@ function parseNumberDef(def, refs2) {
   return res;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/object.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/object.js
 function parseObjectDef(def, refs2) {
   const forceOptionalIntoNullable = refs2.target === "openAi";
   const result = {
@@ -53543,7 +53543,7 @@ function safeIsOptional(schema) {
   }
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/optional.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/optional.js
 var parseOptionalDef = (def, refs2) => {
   if (refs2.currentPath.toString() === refs2.propertyPath?.toString()) {
     return parseDef(def.innerType._def, refs2);
@@ -53562,7 +53562,7 @@ var parseOptionalDef = (def, refs2) => {
   } : parseAnyDef(refs2);
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/pipeline.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/pipeline.js
 var parsePipelineDef = (def, refs2) => {
   if (refs2.pipeStrategy === "input") {
     return parseDef(def.in._def, refs2);
@@ -53582,12 +53582,12 @@ var parsePipelineDef = (def, refs2) => {
   };
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/promise.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/promise.js
 function parsePromiseDef(def, refs2) {
   return parseDef(def.type._def, refs2);
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/set.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/set.js
 function parseSetDef(def, refs2) {
   const items = parseDef(def.valueType._def, {
     ...refs2,
@@ -53607,7 +53607,7 @@ function parseSetDef(def, refs2) {
   return schema;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
 function parseTupleDef(def, refs2) {
   if (def.rest) {
     return {
@@ -53635,24 +53635,24 @@ function parseTupleDef(def, refs2) {
   }
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/undefined.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/undefined.js
 function parseUndefinedDef(refs2) {
   return {
     not: parseAnyDef(refs2)
   };
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/unknown.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/unknown.js
 function parseUnknownDef(refs2) {
   return parseAnyDef(refs2);
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parsers/readonly.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/readonly.js
 var parseReadonlyDef = (def, refs2) => {
   return parseDef(def.innerType._def, refs2);
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/selectParser.js
+// node_modules/zod-to-json-schema/dist/esm/selectParser.js
 var selectParser = (def, typeName, refs2) => {
   switch (typeName) {
     case ZodFirstPartyTypeKind.ZodString:
@@ -53728,7 +53728,7 @@ var selectParser = (def, typeName, refs2) => {
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/parseDef.js
+// node_modules/zod-to-json-schema/dist/esm/parseDef.js
 function parseDef(def, refs2, forceResolution = false) {
   const seenItem = refs2.seen.get(def);
   if (refs2.override) {
@@ -53784,7 +53784,7 @@ var addMeta = (def, refs2, jsonSchema) => {
   return jsonSchema;
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
+// node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
 var zodToJsonSchema = (schema, options2) => {
   const refs2 = getRefs(options2);
   let definitions = typeof options2 === "object" && options2.definitions ? Object.entries(options2.definitions).reduce((acc, [name6, schema2]) => ({
@@ -53846,7 +53846,7 @@ var zodToJsonSchema = (schema, options2) => {
   return combined;
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
 function mapMiniTarget(t) {
   if (!t)
     return "draft-7";
@@ -53888,7 +53888,7 @@ function parseWithCompat(schema, data) {
   return result.data;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
 var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4;
 var Protocol = class {
   constructor(_options) {
@@ -54865,7 +54865,7 @@ function mergeCapabilities(base, additional) {
   return result;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
 var import_ajv = __toESM(require_ajv(), 1);
 var import_ajv_formats = __toESM(require_dist(), 1);
 function createDefaultAjvInstance() {
@@ -54933,7 +54933,7 @@ var AjvJsonSchemaValidator = class {
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
 var ExperimentalServerTasks = class {
   constructor(_server) {
     this._server = _server;
@@ -55146,7 +55146,7 @@ var ExperimentalServerTasks = class {
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
 function assertToolsCallTaskCapability(requests, method, entityName) {
   if (!requests) {
     throw new Error(`${entityName} does not support task creation (required for ${method})`);
@@ -55181,7 +55181,7 @@ function assertClientRequestTaskCapability(requests, method, entityName) {
   }
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
 var Server = class extends Protocol {
   /**
    * Initializes this server with the given name and version information.
@@ -55552,7 +55552,7 @@ var Server = class extends Protocol {
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/server/completable.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/completable.js
 var COMPLETABLE_SYMBOL = /* @__PURE__ */ Symbol.for("mcp.completable");
 function isCompletable(schema) {
   return !!schema && typeof schema === "object" && COMPLETABLE_SYMBOL in schema;
@@ -55566,7 +55566,7 @@ var McpZodTypeKind;
   McpZodTypeKind2["Completable"] = "McpCompletable";
 })(McpZodTypeKind || (McpZodTypeKind = {}));
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/toolNameValidation.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/toolNameValidation.js
 var TOOL_NAME_REGEX = /^[A-Za-z0-9._-]{1,128}$/;
 function validateToolName(name5) {
   const warnings = [];
@@ -55624,7 +55624,7 @@ function validateAndWarnToolName(name5) {
   return result.isValid;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/mcp-server.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/mcp-server.js
 var ExperimentalMcpServerTasks = class {
   constructor(_mcpServer) {
     this._mcpServer = _mcpServer;
@@ -55639,7 +55639,7 @@ var ExperimentalMcpServerTasks = class {
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js
 function toolInputElementCount(value, max) {
   let count = 0;
   const stack = [value];
@@ -56480,10 +56480,10 @@ var EMPTY_COMPLETION_RESULT = {
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var import_node_process = __toESM(require("node:process"), 1);
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
 var STDIO_DEFAULT_MAX_BUFFER_SIZE = 10 * 1024 * 1024;
 var ReadBuffer = class {
   constructor(options2) {
@@ -56520,7 +56520,7 @@ function serializeMessage(message) {
   return JSON.stringify(message) + "\n";
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var StdioServerTransport = class {
   constructor(_stdin = import_node_process.default.stdin, _stdout = import_node_process.default.stdout, options2) {
     this._stdin = _stdin;
@@ -57058,10 +57058,10 @@ function asAgent(text, name5) {
   return `${text.replace(/[.\s]+$/, "")}, como ${name5}.`;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@firebase/util/dist/postinstall.mjs
+// node_modules/@firebase/util/dist/postinstall.mjs
 var getDefaultsFromPostinstall = () => void 0;
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@firebase/util/dist/node-esm/index.node.esm.js
+// node_modules/@firebase/util/dist/node-esm/index.node.esm.js
 var CONSTANTS = {
   /**
    * @define {boolean} Whether this is the client Node.js SDK.
@@ -57766,7 +57766,7 @@ async function pingServer(endpoint) {
 }
 CONSTANTS.NODE_CLIENT = true;
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@firebase/component/dist/esm/index.esm.js
+// node_modules/@firebase/component/dist/esm/index.esm.js
 var Component = class {
   /**
    *
@@ -58053,7 +58053,7 @@ var ComponentContainer = class {
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@firebase/logger/dist/esm/index.esm.js
+// node_modules/@firebase/logger/dist/esm/index.esm.js
 var instances = [];
 var LogLevel;
 (function(LogLevel2) {
@@ -58159,7 +58159,7 @@ var Logger = class {
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/idb/build/wrap-idb-value.js
+// node_modules/idb/build/wrap-idb-value.js
 var instanceOfAny = (object3, constructors) => constructors.some((c) => object3 instanceof c);
 var idbProxyableTypes;
 var cursorAdvanceMethods;
@@ -58302,7 +58302,7 @@ function wrap(value) {
 }
 var unwrap = (value) => reverseTransformCache.get(value);
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/idb/build/index.js
+// node_modules/idb/build/index.js
 function openDB(name5, version7, { blocked, upgrade, blocking, terminated } = {}) {
   const request = indexedDB.open(name5, version7);
   const openPromise = wrap(request);
@@ -58366,7 +58366,7 @@ replaceTraps((oldTraps) => ({
   has: (target, prop) => !!getMethod(target, prop) || oldTraps.has(target, prop)
 }));
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@firebase/app/dist/esm/index.esm.js
+// node_modules/@firebase/app/dist/esm/index.esm.js
 var PlatformLoggerServiceImpl = class {
   constructor(container) {
     this.container = container;
@@ -58986,12 +58986,12 @@ function registerCoreComponents(variant) {
 }
 registerCoreComponents("");
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/firebase/app/dist/index.mjs
+// node_modules/firebase/app/dist/index.mjs
 var name3 = "firebase";
 var version3 = "13.4.0";
 registerVersion(name3, version3, "app");
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@firebase/auth/dist/node-esm/totp-Cx8BEadN.js
+// node_modules/@firebase/auth/dist/node-esm/totp-Cx8BEadN.js
 function _prodErrorMap() {
   return {
     [
@@ -62714,7 +62714,7 @@ function _isEmptyString(input2) {
   return typeof input2 === "undefined" || input2?.length === 0;
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@firebase/webchannel-wrapper/dist/bloom-blob/esm/bloom_blob_es2018.js
+// node_modules/@firebase/webchannel-wrapper/dist/bloom-blob/esm/bloom_blob_es2018.js
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 var bloom_blob_es2018 = {};
 var Integer;
@@ -63144,22 +63144,22 @@ var Md5;
   Integer = bloom_blob_es2018.Integer = t;
 }).apply(typeof commonjsGlobal !== "undefined" ? commonjsGlobal : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {});
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@firebase/firestore/dist/common-leYbMIxr.node.mjs
+// node_modules/@firebase/firestore/dist/common-leYbMIxr.node.mjs
 var import_util18 = require("util");
 var import_crypto = require("crypto");
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/tslib/tslib.es6.mjs
+// node_modules/tslib/tslib.es6.mjs
 function __classPrivateFieldGet(receiver, state, kind, f) {
   if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
   if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
   return kind === "m" ? f : kind === "a" ? f.call(receiver) : f ? f.value : state.get(receiver);
 }
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@firebase/firestore/dist/common-leYbMIxr.node.mjs
+// node_modules/@firebase/firestore/dist/common-leYbMIxr.node.mjs
 var grpc = __toESM(require_src3(), 1);
 var protoLoader = __toESM(require_src2(), 1);
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/re2js/build/index.js
+// node_modules/re2js/build/index.js
 var RE2Flags = class RE2Flags2 {
   static FOLD_CASE = 1;
   static LITERAL = 2;
@@ -69822,7 +69822,7 @@ var RE2JS = class RE2JS2 {
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@firebase/firestore/dist/common-leYbMIxr.node.mjs
+// node_modules/@firebase/firestore/dist/common-leYbMIxr.node.mjs
 var version5 = "13.3.0";
 var SDK_VERSION2 = version5;
 function setSDKVersion(version7) {
@@ -94583,7 +94583,7 @@ var ExpUserDataWriter = class extends AbstractUserDataWriter {
   }
 };
 
-// ../../../../../../../../../Documents/AsanaClone/mcp/node_modules/@firebase/firestore/dist/index.node.mjs
+// node_modules/@firebase/firestore/dist/index.node.mjs
 var import_grpc_js = __toESM(require_src3(), 1);
 var import_proto_loader = __toESM(require_src2(), 1);
 var name$12 = "@firebase/firestore";
@@ -96412,8 +96412,22 @@ function classifyAssignment(task, activities, who) {
 function canCompleteSubtask(task, taskActivity, parent, parentActivity, who) {
   if (!task.parentTaskId) return { ok: false, reason: "main" };
   if (classifyAssignment(task, taskActivity, who) === "own_subtask") return { ok: true };
-  if (parent && parent.assigneeId === who.agentId && classifyAssignment(parent, parentActivity, who) === "owner") return { ok: true };
+  if (parentGivenByOwner(parent, parentActivity, who)) return { ok: true };
   return { ok: false, reason: task.assigneeId === who.agentId ? "assigned_alone" : "not_your_parent" };
+}
+function parentGivenByOwner(parent, parentActivity, who) {
+  return !!parent && parent.assigneeId === who.agentId && classifyAssignment(parent, parentActivity, who) === "owner";
+}
+function isPackageSubtask(task, parent, parentActivity, who) {
+  return !!task.parentTaskId && !!parent && !parent.completed && parentGivenByOwner(parent, parentActivity, who);
+}
+function packageStartRefusal(task, hasOwnDescription, parentHasDescription) {
+  const name5 = `[${task.id}] ${task.name || "(sem nome)"}`;
+  if (task.completed) return `${name5} j\xE1 est\xE1 conclu\xEDda.`;
+  if (!hasOwnDescription && !parentHasDescription) {
+    return `${name5} e a tarefa principal dela n\xE3o t\xEAm descri\xE7\xE3o. N\xE3o comece: use \`perguntar_ao_dono\` na tarefa principal para perguntar o que deve ser feito.`;
+  }
+  return null;
 }
 function orderAtEnd(items) {
   if (items.length === 0) return 1024;
@@ -96439,9 +96453,16 @@ function classifyTask(t, activity, who) {
     assignedBy: lastAssigned(activity)?.authorId ?? t.ownerId
   };
 }
+function packagedIn(owner) {
+  const mains = new Set(owner.filter((c) => !c.t.completed).map((c) => c.t.id));
+  return (c) => !!c.t.parentTaskId && c.t.parentTaskId !== c.t.id && mains.has(c.t.parentTaskId);
+}
 function groupTasks(assigned, participants) {
+  const owner = assigned.filter((c) => c.kind === "owner");
+  const packaged = packagedIn(owner);
   return {
-    mine: assigned.filter((c) => c.kind === "owner"),
+    mine: owner.filter((c) => !packaged(c)),
+    packaged: owner.filter(packaged),
     others: assigned.filter((c) => c.kind === "other"),
     ownSubtasks: assigned.filter((c) => c.kind === "own_subtask").length,
     called: [...assigned, ...participants].filter((c) => c.kind !== "own_subtask" && c.message.pending).sort((a, b) => (a.message.since ?? 0) - (b.message.since ?? 0))
@@ -96458,10 +96479,11 @@ function item(c, who, reason, eventAt, replied) {
 function pendingWork(groups, who) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
+  const packaged = new Set(groups.packaged.map((c) => c.t.id));
   for (const c of groups.called) {
     seen.add(c.t.id);
     const since = c.message.since ?? 0;
-    out.push(inQueue(c, who) ? item(c, who, "fila", since, true) : item(c, who, "dono_falou", since, false));
+    out.push(inQueue(c, who) && !packaged.has(c.t.id) ? item(c, who, "fila", since, true) : item(c, who, "dono_falou", since, false));
   }
   for (const c of groups.mine) {
     if (seen.has(c.t.id) || !inQueue(c, who) || agentStatusFor(c.t, who.agentId) !== "queued") continue;
@@ -96617,11 +96639,33 @@ function resolveTags(tagIds, tags) {
   const byId2 = new Map((tags ?? []).map((t) => [t.id, t.name]));
   return (tagIds ?? []).flatMap((id2) => byId2.has(id2) ? [byId2.get(id2)] : []);
 }
-function formatDates(startDate, dueDate) {
-  if (startDate && dueDate) return `de ${startDate} at\xE9 ${dueDate}`;
-  if (dueDate) return `entrega ${dueDate}`;
-  if (startDate) return `in\xEDcio ${startDate}`;
-  return "sem data";
+var WEEKDAYS = ["domingo", "segunda", "ter\xE7a", "quarta", "quinta", "sexta", "s\xE1bado"];
+function formatRecurrence(rec) {
+  const days = (ds) => ds && ds.length ? ` (${ds.map((d) => WEEKDAYS[d] ?? "?").join(", ")})` : "";
+  switch (rec.kind) {
+    case "daily":
+      return "repete diariamente";
+    case "weekly":
+      return `repete semanalmente${days(rec.days)}`;
+    case "monthly":
+      if (rec.mode === "day") return `repete mensalmente (dia ${rec.day})`;
+      return `repete mensalmente (${rec.nth === -1 ? "\xFAltima" : `${rec.nth}\xAA`} ${WEEKDAYS[rec.weekday] ?? "?"})`;
+    case "yearly":
+      return "repete anualmente";
+    case "periodic":
+      return `repete ${rec.days} ${rec.days === 1 ? "dia" : "dias"} ap\xF3s a conclus\xE3o`;
+    case "custom": {
+      const names = { day: ["dia", "dias"], week: ["semana", "semanas"], month: ["m\xEAs", "meses"], year: ["ano", "anos"] }[rec.unit];
+      const every = rec.every === 1 ? `a cada ${names[0]}` : `a cada ${rec.every} ${names[1]}`;
+      return `repete ${every}${rec.unit === "week" ? days(rec.days) : ""}`;
+    }
+  }
+}
+function formatDates(startDate, dueDate, extra = {}) {
+  const start = startDate ? `${startDate}${extra.startTime ? ` ${extra.startTime}` : ""}` : null;
+  const due = dueDate ? `${dueDate}${extra.dueTime ? ` ${extra.dueTime}` : ""}` : null;
+  const base = start && due && startDate !== dueDate ? `de ${start} at\xE9 ${due}` : due ? `entrega ${due}` : start ? `in\xEDcio ${start}` : "sem data";
+  return extra.recurrence ? `${base}, ${formatRecurrence(extra.recurrence)}` : base;
 }
 function formatTimestamp(ms) {
   const d = new Date(ms);
@@ -96865,7 +96909,8 @@ var FIXED_RULES = [
   '- Terminou uma mudan\xE7a que est\xE1 salva mas que o dono ainda n\xE3o v\xEA (site, app no ar)? Pergunte com `perguntar_se_publica` se deve publicar e pare at\xE9 ele escolher; a escolha aparece em `ler_tarefa` ("O dono escolheu: ...").',
   "- N\xE3o conclua a tarefa principal. Ao terminar, use `devolver_ao_dono` com um resumo do que foi feito; o dono revisa e conclui.",
   "- Voc\xEA pode comentar, criar subtarefas e concluir subtarefas. N\xE3o h\xE1 como excluir, mover nem alterar projetos, frentes ou se\xE7\xF5es.",
-  "- Quando o dono passa uma tarefa pedindo para voc\xEA fazer as subtarefas dela, marque cada subtarefa com `concluir_subtarefa` assim que termin\xE1-la, sem esperar o fim; s\xF3 a principal fica para o dono. Subtarefa que chegou sozinha para voc\xEA (a principal n\xE3o \xE9 sua) \xE9 devolvida com `devolver_ao_dono`, n\xE3o conclu\xEDda.",
+  '- Escreva tudo o que o dono pode ler (coment\xE1rios, perguntas, resumos e a descri\xE7\xE3o curta de cada comando que voc\xEA roda, que aparece nos pedidos de permiss\xE3o) no idioma em que o dono fala com voc\xEA: o idioma da descri\xE7\xE3o da tarefa e dos coment\xE1rios dele. N\xE3o troque para ingl\xEAs por conta pr\xF3pria: se o dono escreve em portugu\xEAs, \xE9 "Publicar o site no Firebase", n\xE3o "Deploy the site to Firebase hosting".',
+  "- Quando o dono passa uma tarefa pedindo para voc\xEA fazer as subtarefas dela, trabalhe por essa tarefa principal e fa\xE7a as subtarefas uma por vez, na ordem: ao come\xE7ar cada uma, chame `comecar_tarefa` nela (n\xE3o gera aviso ao dono); ao termin\xE1-la, `concluir_subtarefa`, sem esperar o fim. Antes de devolver a principal, releia-a com `ler_tarefa` e fa\xE7a tamb\xE9m as subtarefas que o dono tiver acrescentado no meio; n\xE3o espere abrir outra janela para elas. S\xF3 a principal fica para o dono concluir. Subtarefa que chegou sozinha para voc\xEA (a principal n\xE3o \xE9 sua) \xE9 devolvida com `devolver_ao_dono`, n\xE3o conclu\xEDda.",
   "- Cada coment\xE1rio seu (inclusive os de `comecar_tarefa`, `perguntar_ao_dono` e `devolver_ao_dono`) avisa o dono na caixa de entrada dele: comente quando houver algo a dizer, sem repetir o que j\xE1 disse.",
   "- Quando a tarefa ou um coment\xE1rio citar [imagem N], olhe com `ver_imagens` antes de perguntar ao dono o que ela mostra.",
   "- Se voc\xEA abriu abas ou janelas no navegador (Chrome ou outro), feche todas as que voc\xEA abriu antes de perguntar ao dono ou devolver a tarefa. N\xE3o feche abas que j\xE1 estavam abertas antes de voc\xEA.",
@@ -96901,7 +96946,7 @@ async function taskLine(ctx, lookup, task, extra = []) {
   const open2 = subs.subtasks.filter((s) => !s.completed).length;
   const details = [
     `Local: ${location}`,
-    `Datas: ${formatDates(task.startDate, task.dueDate)}`,
+    `Datas: ${formatDates(task.startDate, task.dueDate, task)}`,
     `Descri\xE7\xE3o: ${hasDescription(task) ? "sim" : "n\xE3o (pergunte ao dono antes de come\xE7ar)"}`,
     `Subtarefas: ${subs.subtasks.length}${subs.subtasks.length ? ` (${open2} abertas)` : ""}${subs.partial ? " \u2014 s\xF3 as que voc\xEA participa" : ""}`,
     ...task.parentTaskId ? [parentLine(task.parentTaskId, parent)] : [],
@@ -96912,6 +96957,25 @@ ${details.map((d) => `  ${d}`).join("\n")}`;
 }
 function stateOf(ctx, task, activity) {
   return task.assigneeId === ctx.uid || task.agentState?.agentId === ctx.uid ? stateLine(task, ctx.uid, activity, ctx.agent.ownerId) : "Estado: a tarefa n\xE3o est\xE1 com voc\xEA";
+}
+function packageLines(mainId, packaged, agentId) {
+  const subs = packaged.filter((c) => c.t.parentTaskId === mainId);
+  if (!subs.length) return [];
+  const list = subs.map((c) => `[${c.t.id}] ${c.t.name || "(sem nome)"} (${statusText(agentStatusFor(c.t, agentId))})`).join("; ");
+  return [
+    `Subtarefas desta tarefa atribu\xEDdas a voc\xEA (${subs.length}): ${list}. Fa\xE7a-as por esta tarefa, uma por vez, na ordem: \`comecar_tarefa\` em cada uma ao come\xE7ar e \`concluir_subtarefa\` ao terminar.`
+  ];
+}
+function subtaskLine(s, assignee, agentId) {
+  const own2 = s.agentState?.agentId === agentId;
+  const state = s.completed ? "conclu\xEDda" : own2 ? statusText(agentStatusFor(s, agentId)) : s.assigneeId === agentId ? "na fila" : "aberta";
+  return `- [${s.completed ? "x" : " "}] [${s.id}] ${s.name || "(sem nome)"} \u2014 ${state}; respons\xE1vel: ${assignee}`;
+}
+function openSubtasksNotice(subtasks, agentId) {
+  const open2 = subtasks.filter((s) => !s.completed && s.assigneeId === agentId);
+  if (!open2.length) return null;
+  const list = open2.map((s) => `[${s.id}] ${s.name || "(sem nome)"}`).join("; ");
+  return `Aten\xE7\xE3o: ${open2.length === 1 ? "ficou aberta 1 subtarefa atribu\xEDda" : `ficaram abertas ${open2.length} subtarefas atribu\xEDdas`} a voc\xEA: ${list}. Se j\xE1 terminou alguma, marque com \`concluir_subtarefa\`; se n\xE3o, conte ao dono num coment\xE1rio o que ficou por fazer.`;
 }
 var NOT_YOURS = "Esta tarefa n\xE3o est\xE1 com voc\xEA: leia e responda, mas s\xF3 volte a trabalhar nela se o dono pedir e atribu\xED-la a voc\xEA de novo.";
 async function listMyTasks(ctx) {
@@ -96931,7 +96995,7 @@ async function listMyTasks(ctx) {
     list.map(async (t) => classifyTask(t, await getActivity(ctx, t.id).catch(() => []), who))
   );
   const [classified, participants] = await Promise.all([withActivity(tasks), withActivity(participating)]);
-  const { mine, others, ownSubtasks, called } = groupTasks(classified, participants);
+  const { mine, packaged, others, ownSubtasks, called } = groupTasks(classified, participants);
   const calledLines = await Promise.all(
     called.map((c) => {
       const extra = [stateOf(ctx, c.t, c.activity), `Mensagem do dono em ${formatTimestamp(c.message.since ?? 0)}`];
@@ -96941,7 +97005,9 @@ async function listMyTasks(ctx) {
     })
   );
   const mineStates = mine.map((c) => stateLine(c.t, ctx.uid, c.activity, ctx.agent.ownerId));
-  const mineLines = await Promise.all(mine.map((c, i) => taskLine(ctx, lookup, c.t, [mineStates[i]])));
+  const mineLines = await Promise.all(
+    mine.map((c, i) => taskLine(ctx, lookup, c.t, [mineStates[i], ...packageLines(c.t.id, packaged, ctx.uid)]))
+  );
   const otherLines = await Promise.all(
     others.map(async (c) => taskLine(ctx, lookup, c.t, [`Atribu\xEDda por: ${await lookup.person(c.t.projectId, c.assignedBy)}`]))
   );
@@ -97061,7 +97127,7 @@ async function readTask(ctx, taskId) {
     `- ${stateOf(ctx, task, activity)}`,
     `- ${autonomyLine(task, ctx.agent)}`,
     `- Criada por: ${await lookup.person(task.projectId, task.ownerId)}`,
-    `- Datas: ${formatDates(task.startDate, task.dueDate)}`
+    `- Datas: ${formatDates(task.startDate, task.dueDate, task)}`
   );
   const fields = resolveFields(task.fieldValues, frente?.customFields);
   if (fields.length) out.push(`- Campos: ${fields.map((f) => `${f.name}: ${f.value}`).join("; ")}`);
@@ -97073,7 +97139,7 @@ async function readTask(ctx, taskId) {
   );
   out.push("", `## Subtarefas (${subs.subtasks.length})${subs.partial ? " \u2014 s\xF3 as que voc\xEA participa" : ""}`);
   if (subs.subtasks.length === 0) out.push("(nenhuma)");
-  for (const s of subs.subtasks) out.push(`- [${s.completed ? "x" : " "}] [${s.id}] ${s.name || "(sem nome)"}`);
+  for (const s of subs.subtasks) out.push(subtaskLine(s, await lookup.person(task.projectId, s.assigneeId), ctx.uid));
   const view = filterComments(activity, {
     ownerId: ctx.agent.ownerId,
     agentId: ctx.uid,
@@ -97174,6 +97240,13 @@ async function ownerMemberName(ctx, task) {
 }
 async function startTask(ctx, taskId, where3) {
   const task = await getTask(ctx, taskId);
+  if (task.parentTaskId) {
+    const parent = await getTask(ctx, task.parentTaskId).catch(() => null);
+    const parentActivity = parent ? await getActivity(ctx, parent.id).catch(() => []) : [];
+    if (parent && isPackageSubtask(task, parent, parentActivity, { ownerId: ctx.agent.ownerId, agentId: ctx.uid })) {
+      return startPackageSubtask(ctx, task, parent);
+    }
+  }
   const activity = await getActivity(ctx, task.id);
   const kind = classifyAssignment(task, activity, { ownerId: ctx.agent.ownerId, agentId: ctx.uid });
   const refusal = startRefusal(task, ctx.uid, kind, hasDescription(task));
@@ -97187,6 +97260,21 @@ async function startTask(ctx, taskId, where3) {
     "marcar a tarefa como come\xE7ada"
   );
   return `Tarefa [${task.id}] ${task.name} marcada como "Agente trabalhando", com o registro de onde voc\xEA est\xE1 trabalhando. ${autonomyLine(task, ctx.agent)}`;
+}
+async function startPackageSubtask(ctx, task, parent) {
+  const refusal = packageStartRefusal(task, hasDescription(task), hasDescription(parent));
+  if (refusal) throw new ToolError(refusal);
+  const name5 = `[${task.id}] ${task.name || "(sem nome)"}`;
+  const now = Date.now();
+  const batch = writeBatch(ctx.db);
+  batch.update(doc(tasksCol(ctx), task.id), { agentState: { agentId: ctx.uid, status: "working", at: now }, updatedAt: now });
+  try {
+    await batch.commit();
+  } catch (e) {
+    if (firestoreCode(e) !== "permission-denied") throw new ToolError(`N\xE3o foi poss\xEDvel marcar a subtarefa como em andamento: ${describe3(e)}.`);
+    return `Subtarefa ${name5}: pode seguir nela, como parte da tarefa [${parent.id}]. (O Frentes n\xE3o deixou marcar "Agente trabalhando" nela; nada muda no trabalho.) Ao termin\xE1-la, chame \`concluir_subtarefa\`.`;
+  }
+  return `Subtarefa ${name5} marcada como em andamento, sem aviso ao dono. Ao termin\xE1-la, chame \`concluir_subtarefa\`.`;
 }
 async function waitForOwner(ctx, task, markdown, what, mark = {}) {
   const ownerName = await ownerMemberName(ctx, task);
@@ -97305,7 +97393,8 @@ async function completeSubtask(ctx, taskId, completed) {
   }
   const now = Date.now();
   const batch = writeBatch(ctx.db);
-  batch.update(doc(tasksCol(ctx), task.id), { completed, completedAt: completed ? now : null, updatedAt: now });
+  const clearState = completed && task.agentState?.agentId === ctx.uid ? { agentState: null } : {};
+  batch.update(doc(tasksCol(ctx), task.id), { completed, completedAt: completed ? now : null, ...clearState, updatedAt: now });
   batch.set(doc(activityCol(ctx, task.id)), { type: completed ? "completed" : "uncompleted", authorId: ctx.uid, createdAt: now });
   await commit(batch, completed ? "concluir a subtarefa" : "reabrir a subtarefa");
   return `Subtarefa [${task.id}] ${task.name} ${completed ? "conclu\xEDda" : "reaberta"}.`;
@@ -97338,7 +97427,12 @@ async function returnToOwner(ctx, taskId, summary) {
       createdAt: now + 1
     });
   });
-  return `Tarefa [${task.id}] ${task.name} devolvida a ${ownerName}, com o resumo nos coment\xE1rios.`;
+  const done = `Tarefa [${task.id}] ${task.name} devolvida a ${ownerName}, com o resumo nos coment\xE1rios.`;
+  const subs = await getSubtasks(ctx, task).catch(() => null);
+  const notice = subs ? openSubtasksNotice(subs.subtasks, ctx.uid) : null;
+  return notice ? `${done}
+
+${notice}` : done;
 }
 
 // src/plantao/cli.ts
@@ -97845,6 +97939,11 @@ function patchFiles(patch) {
   }
   return out;
 }
+var PT_MARK = /[ãõçáéíóúâêô]|\b(o|os|as|do|da|dos|das|de|para|com|no|na|nos|nas|um|uma|e|que|em|pelo|pela)\b/i;
+var EN_MARK = /\b(the|to|and|for|of|with|from|into|is|are|this|that|on|in|it|by)\b/i;
+function looksPortuguese(text) {
+  return PT_MARK.test(text) && !EN_MARK.test(text);
+}
 var PATCH_VERB = { add: "criar", update: "alterar", delete: "apagar" };
 var PATCH_NAMES_MAX = 5;
 function permissionWhat(p) {
@@ -97859,7 +97958,8 @@ function permissionWhat(p) {
         return `acessar a internet${target ? ` (${lit(target, 200)})` : ""} para rodar este comando: ${code(input2.command, 300)}`;
       }
       const host = cleanText(p.host, 60);
-      return `rodar este comando ${host ? `no computador ${lit(host, 60)}` : "no seu computador"}: ${code(input2.command, 300)}${desc ? `, para ${lit(desc, 200)}` : ""}`;
+      const why = desc && looksPortuguese(desc) ? `, para ${lit(desc, 200)}` : "";
+      return `rodar este comando ${host ? `no computador ${lit(host, 60)}` : "no seu computador"}: ${code(input2.command, 300)}${why}`;
     }
     case "apply_patch": {
       const files = patchFiles(input2.command);
@@ -100833,7 +100933,7 @@ function onTask(taskId, wanted, write, fn) {
 var id = (what) => external_exports.string().trim().min(1).describe(what);
 var agentParam = (what) => external_exports.string().trim().min(1).optional().describe(what);
 var AGENTE_TAREFA = "Opcional. Nome ou id do agente que deve agir, quando h\xE1 mais de um agente do Frentes conectado e a ferramenta pedir. Normalmente n\xE3o \xE9 preciso: a ferramenta age sozinha como o agente da tarefa.";
-var VERSION = "0.6.18";
+var VERSION = "0.6.19";
 var server = new McpServer({ name: "frentes", version: VERSION });
 var migration = Promise.resolve("");
 var migrationShown = false;
@@ -100956,7 +101056,7 @@ server.registerTool(
   "comecar_tarefa",
   {
     title: "Come\xE7ar tarefa",
-    description: 'Avisa o dono que voc\xEA come\xE7ou a trabalhar numa tarefa: a tarefa passa a mostrar "Agente trabalhando" e ganha um registro dizendo onde voc\xEA est\xE1 trabalhando. Chame antes de trabalhar em qualquer tarefa. S\xF3 vale para tarefa (ou subtarefa) atribu\xEDda a voc\xEA pelo dono e com descri\xE7\xE3o, n\xE3o para as subtarefas que voc\xEA mesmo criou; sem descri\xE7\xE3o, use `perguntar_ao_dono`.',
+    description: 'Avisa o dono que voc\xEA come\xE7ou a trabalhar numa tarefa: a tarefa passa a mostrar "Agente trabalhando" e ganha um registro dizendo onde voc\xEA est\xE1 trabalhando. Chame antes de trabalhar em qualquer tarefa. S\xF3 vale para tarefa (ou subtarefa) atribu\xEDda a voc\xEA pelo dono e com descri\xE7\xE3o, n\xE3o para as subtarefas que voc\xEA mesmo criou; sem descri\xE7\xE3o, use `perguntar_ao_dono`. Nas subtarefas da tarefa que o dono passou a voc\xEA, chame ao come\xE7ar cada uma: ela s\xF3 passa a "Agente trabalhando", sem coment\xE1rio nem aviso ao dono (basta a descri\xE7\xE3o da principal).',
     inputSchema: {
       taskId: id("Id da tarefa principal."),
       onde: external_exports.string().trim().max(300).optional().describe('Opcional. Onde voc\xEA est\xE1 trabalhando, em poucas palavras (ex.: a pasta do projeto, ou "nesta conversa").'),
@@ -101028,7 +101128,7 @@ server.registerTool(
   "concluir_subtarefa",
   {
     title: "Concluir subtarefa",
-    description: "Marca uma subtarefa como conclu\xEDda (ou reaberta, com concluida=false). Vale para as subtarefas que voc\xEA criou e para as subtarefas da tarefa que o dono passou a voc\xEA: conclua cada uma assim que terminar. A tarefa principal voc\xEA n\xE3o conclui: devolva-a ao dono com `devolver_ao_dono`. Subtarefa que chegou sozinha para voc\xEA (a principal n\xE3o \xE9 sua) tamb\xE9m \xE9 devolvida, n\xE3o conclu\xEDda.",
+    description: "Marca uma subtarefa como conclu\xEDda (ou reaberta, com concluida=false). Vale para as subtarefas que voc\xEA criou e para as subtarefas da tarefa que o dono passou a voc\xEA: fa\xE7a-as uma por vez e conclua cada uma assim que terminar (a etiqueta de agente some dela). A tarefa principal voc\xEA n\xE3o conclui: devolva-a ao dono com `devolver_ao_dono`. Subtarefa que chegou sozinha para voc\xEA (a principal n\xE3o \xE9 sua) tamb\xE9m \xE9 devolvida, n\xE3o conclu\xEDda.",
     inputSchema: {
       taskId: id("Id da subtarefa."),
       concluida: external_exports.boolean().optional().describe("true para concluir (padr\xE3o), false para reabrir."),
@@ -101042,7 +101142,7 @@ server.registerTool(
   "devolver_ao_dono",
   {
     title: "Devolver ao dono",
-    description: 'Encerra a sua parte numa tarefa atribu\xEDda a voc\xEA: grava um coment\xE1rio com o resumo do que foi feito (e do que ficou pendente ou foi assumido) e atribui a tarefa de volta ao dono, que revisa e conclui. A tarefa passa a mostrar "Em revis\xE3o" e o dono \xE9 avisado na caixa de entrada dele.',
+    description: 'Encerra a sua parte numa tarefa atribu\xEDda a voc\xEA: grava um coment\xE1rio com o resumo do que foi feito (e do que ficou pendente ou foi assumido) e atribui a tarefa de volta ao dono, que revisa e conclui. A tarefa passa a mostrar "Em revis\xE3o" e o dono \xE9 avisado na caixa de entrada dele. Antes, releia a tarefa com `ler_tarefa` e fa\xE7a as subtarefas que o dono tiver acrescentado; se alguma atribu\xEDda a voc\xEA ficar aberta, a resposta avisa.',
     inputSchema: {
       taskId: id("Id da tarefa."),
       resumo: external_exports.string().min(1).describe("Resumo do que foi feito, em Markdown simples."),
